@@ -27,6 +27,11 @@ class Topic:
     owid_scale: float = 1.0  # multiplies OWID values into this topic's unit
     min_population: int = 1_000_000
     tags: tuple = field(default_factory=tuple)
+    unit_label: str | None = None  # overrides UNIT_LABEL when the generic label would be wrong
+
+    @property
+    def unit_text(self):
+        return self.unit_label or UNIT_LABEL[self.unit]
 
     @property
     def world_label(self):
@@ -44,7 +49,7 @@ TOPICS = [
           "Where is the average income <span class='hl'>highest</span>?",
           "GDP per person, adjusted for local prices (international $)",
           "Highest 10", "Lowest 5", "usd", (300, 250_000), 0.35,
-          tags=("economy", "income", "gdp")),
+          tags=("economy", "income", "gdp"), unit_label="international $"),
     Topic("unemployment", "Money", "SL.UEM.TOTL.ZS",
           "Where is it <span class='hl'>hardest</span> to find a job?",
           "Unemployment rate, % of labor force (ILO estimate)",

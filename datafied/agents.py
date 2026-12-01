@@ -137,6 +137,7 @@ def review(slide_paths, facts, caption):
 First open every slide image listed below with the Read tool and look at it carefully.
 Then compare the slides and caption against the fact sheet, which is the ground truth. Reject the post if any of these is true:
 - any number, country name, rank, year or unit on a slide or in the caption differs from the fact sheet
+- a unit label contradicts the measure (e.g. "US$" shown for a value the fact sheet gives in international $)
 - the ranking order on a slide is wrong, or a bar length clearly contradicts its value
 - a headline or caption claims more than the data shows, or implies a cause the data does not show
 - text is cut off, overlaps, or is unreadable

@@ -25,7 +25,7 @@ from .flags import flag_file
 from .publish import publish_carousel
 from .render import html_to_png
 from .sources import owid, worldbank
-from .topics import BY_ID, TOPICS, UNIT_LABEL, fmt
+from .topics import BY_ID, TOPICS, fmt
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "output"
@@ -121,7 +121,7 @@ def fact_sheet(topic, ds):
     return {
         "question": re.sub(r"<[^>]+>", "", topic.title_html),
         "measure": topic.subtitle,
-        "unit": UNIT_LABEL[topic.unit] or topic.subtitle,
+        "unit": topic.unit_text or topic.subtitle,
         "source": f"{worldbank.SOURCE_NAME}, {ds['indicator_name']} ({years_label(ds)})",
         "countries_ranked": ds["total"],
         "included": f"Countries with at least {topic.min_population / 1e6:g} million people and data from {ds['latest_year'] - RECENT_WINDOW} or later",
@@ -142,7 +142,7 @@ def build_slides(topic, ds, out):
     scale = max(r["value"] for r in ds["top"])
     top = ds["top"][0]
     hero = {"country": top["country"], "flag": flag_file(top["iso2"]), "value": f(top["value"]),
-            "unit": "" if topic.unit in ("pct", "count", "area") else UNIT_LABEL[topic.unit]}
+            "unit": "" if topic.unit in ("pct", "count", "area") else topic.unit_text}
     count = f"Out of {ds['total']} countries with at least {topic.min_population / 1e6:g} million people"
     world = None
     if ds["world"] is not None:
@@ -245,6 +245,9 @@ def prepare(day, slot):
         log(f"{day} {slot} already published; nothing to do.")
         return 0
     out_root = slot_dir(day, slot)
+    if (out_root / "post.json").exists():  # a retry after a failed publish reuses the approved post
+        log(f"{day} {slot} already prepared and approved; reusing it.")
+        return 0
     report = {"date": day.isoformat(), "slot": slot, "candidates": {}, "attempts": []}
     pool, days, previous_theme = candidates(day, slot, history)
     log(f"{day} {slot}. Previous theme: {previous_theme}. Candidates: {[t.id for t in pool]}")

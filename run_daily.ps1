@@ -13,7 +13,7 @@ $Log = Join-Path $Repo ("logs\" + (Get-Date -Format "yyyy-MM-dd") + ".log")
 Start-Transcript -Path $Log -Append | Out-Null
 
 function Push-Changes($message) {
-    git -C $Repo add output data brand/flags
+    git -C $Repo add -A
     git -C $Repo diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
         git -C $Repo commit -q -m $message
