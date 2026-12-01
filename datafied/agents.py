@@ -65,7 +65,7 @@ def _ask(instructions, content, schema, read_dir=None):
     return result["structured_output"]
 
 
-def choose_topic(candidates, theme):
+def choose_topic(candidates, previous_theme):
     """candidates: [{"id", "title", "theme", "days_since_posted", "preview"}]. Returns (id, reason)."""
     schema = {
         "type": "object",
@@ -75,9 +75,10 @@ def choose_topic(candidates, theme):
     }
     instructions = ("You are the editor of Datafied, an Instagram page that publishes one data ranking a day. "
                     "Choose the candidate most likely to interest a general international audience today: "
-                    "clear, surprising or relatable rankings beat technical ones. Prefer today's theme. "
-                    "Prefer topics not posted recently. Answer with one candidate id and a one-sentence reason.")
-    content = f"Today's theme: {theme}\n\nCandidates:\n{json.dumps(candidates, indent=1)}"
+                    "clear, surprising or relatable rankings beat technical ones. Keep the feed varied: "
+                    "avoid the theme of the previous post. Prefer topics not posted recently. "
+                    "Answer with one candidate id and a one-sentence reason.")
+    content = f"Previous post's theme: {previous_theme}\n\nCandidates:\n{json.dumps(candidates, indent=1)}"
     result = _ask(instructions, content, schema)
     ids = {c["id"] for c in candidates}
     if result["topic_id"] not in ids:
@@ -102,7 +103,8 @@ def write_caption(facts, feedback=None):
 
 Structure:
 1. One line restating the question on the cover.
-2. Two or three short sentences with the key facts: the #1 country, the world average if given, the lowest country.
+2. Two or three short sentences with the key facts: the #1 country, the world figure if given (call it exactly
+   what its label says: a "World total" is not an average), the lowest country.
 3. One short line inviting comments, e.g. asking where the reader's country ranks.
 Do not write a source line; it is added automatically.
 

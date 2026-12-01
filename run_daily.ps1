@@ -1,17 +1,19 @@
-# Daily Datafied run on this PC. Started by Windows Task Scheduler (see register_task.ps1).
+# Datafied run on this PC, started by Windows Task Scheduler (see register_task.ps1) at each post time
+# and at logon, so a post missed during a restart still goes out if it is less than 4 hours late.
+# Manual run for a specific slot: run_daily.ps1 -Date 2026-12-01 -Slot am
 # 1. prepare: data checks, agents, review   2. push slides to GitHub (Instagram downloads them from there)
 # 3. publish to Instagram   4. push the publish history
+param([string]$Date, [string]$Slot)
 
 $ErrorActionPreference = "Stop"
 $Repo = $PSScriptRoot
 $Secrets = Join-Path $env:USERPROFILE ".datafied\secrets.json"
-$Today = Get-Date -Format "yyyy-MM-dd"
 New-Item -ItemType Directory -Force (Join-Path $Repo "logs") | Out-Null
-$Log = Join-Path $Repo "logs\$Today.log"
+$Log = Join-Path $Repo ("logs\" + (Get-Date -Format "yyyy-MM-dd") + ".log")
 Start-Transcript -Path $Log -Append | Out-Null
 
 function Push-Changes($message) {
-    git -C $Repo add output data
+    git -C $Repo add output data brand/flags
     git -C $Repo diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
         git -C $Repo commit -q -m $message
@@ -25,20 +27,25 @@ try {
     $env:PYTHONIOENCODING = "utf-8"
     git pull -q --ff-only
 
-    py -m datafied.pipeline prepare
-    $prepared = $LASTEXITCODE
-    Push-Changes "Post for $Today"
-    if ($prepared -ne 0) { throw "No post approved today (see output\$Today\report.json)" }
-
-    if (Test-Path $Secrets) {
-        $s = Get-Content $Secrets -Raw | ConvertFrom-Json
-        $env:IG_ACCESS_TOKEN = $s.IG_ACCESS_TOKEN
-        $env:IG_USER_ID = $s.IG_USER_ID
-        $env:PUBLIC_BASE_URL = "https://raw.githubusercontent.com/WaleedOH/datafied/main"
+    if (-not $Slot) {
+        $due = (py -m datafied.pipeline due).Trim()
+        if ($due -eq "none") { Write-Output "Nothing due."; exit 0 }
+        $Date, $Slot = $due -split " "
     }
-    py -m datafied.pipeline publish
+    Write-Output "Running $Date $Slot"
+
+    py -m datafied.pipeline prepare $Date $Slot
+    $prepared = $LASTEXITCODE
+    Push-Changes "Post for $Date $Slot"
+    if ($prepared -ne 0) { throw "No post approved (see output\$Date-$Slot\report.json)" }
+
+    $s = Get-Content $Secrets -Raw | ConvertFrom-Json
+    $env:IG_ACCESS_TOKEN = $s.IG_ACCESS_TOKEN
+    $env:IG_USER_ID = $s.IG_USER_ID
+    $env:PUBLIC_BASE_URL = "https://raw.githubusercontent.com/WaleedOH/datafied/main"
+    py -m datafied.pipeline publish $Date $Slot
     if ($LASTEXITCODE -ne 0) { throw "Publish failed" }
-    Push-Changes "Publish history $Today"
+    Push-Changes "Publish history $Date $Slot"
     Write-Output "Done."
 }
 catch {

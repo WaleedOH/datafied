@@ -9,9 +9,6 @@ Every topic declares the checks its data must pass:
 
 from dataclasses import dataclass, field
 
-# Python weekday() -> theme
-THEMES = {0: "Money", 1: "People", 2: "Education", 3: "Health", 4: "Technology", 5: "Planet", 6: "Society"}
-
 
 @dataclass(frozen=True)
 class Topic:
@@ -22,7 +19,7 @@ class Topic:
     subtitle: str            # what is measured, plainly
     top_heading: str
     bottom_heading: str
-    unit: str                # years | pct | usd | per1000 | children
+    unit: str                # one of the units handled by fmt() below
     value_range: tuple
     max_jump: float | None
     owid: str | None = None
@@ -30,6 +27,15 @@ class Topic:
     owid_scale: float = 1.0  # multiplies OWID values into this topic's unit
     min_population: int = 1_000_000
     tags: tuple = field(default_factory=tuple)
+
+    @property
+    def world_label(self):
+        """The World Bank's world value is a sum for totals and an average for rates."""
+        return "World total" if self.indicator in WORLD_TOTALS else "World average"
+
+
+# Indicators whose world value is the sum over countries, not an average.
+WORLD_TOTALS = {"NY.GDP.MKTP.CD", "SP.POP.TOTL", "AG.LND.TOTL.K2", "IP.PAT.RESD", "IP.JRN.ARTC.SC"}
 
 
 TOPICS = [
@@ -127,6 +133,235 @@ TOPICS = [
           "Share of seats in national parliament held by women, %",
           "Highest 10", "Lowest 5", "pct", (0, 100), None,
           tags=("women", "politics", "equality")),
+
+    # Money (more)
+    Topic("gdp-total", "Money", "NY.GDP.MKTP.CD",
+          "Which are the world's <span class='hl'>biggest</span> economies?",
+          "Gross domestic product, current US$",
+          "Highest 10", "Lowest 5", "usd_big", (1e8, 4e13), 0.40,
+          tags=("economy", "gdp", "worldeconomy")),
+    Topic("youth-unemployment", "Money", "SL.UEM.1524.ZS",
+          "Where is it hardest for <span class='hl'>young people</span> to find work?",
+          "Unemployment, % of labor force aged 15-24 (ILO estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 90), None,
+          tags=("jobs", "youth", "unemployment")),
+    Topic("remittances", "Money", "BX.TRF.PWKR.DT.GD.ZS",
+          "Which economies rely most on money sent <span class='hl'>home</span>?",
+          "Personal remittances received, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 70), None,
+          tags=("remittances", "migration", "economy")),
+    Topic("exports-share", "Money", "NE.EXP.GNFS.ZS",
+          "Which economies live on <span class='hl'>exports</span>?",
+          "Exports of goods and services, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 250), 0.40,
+          tags=("trade", "exports", "economy")),
+    Topic("tax-revenue", "Money", "GC.TAX.TOTL.GD.ZS",
+          "Where do governments collect the most <span class='hl'>tax</span>?",
+          "Tax revenue, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 60), 0.40,
+          tags=("tax", "government", "economy")),
+    Topic("women-labor-force", "Money", "SL.TLF.CACT.FE.ZS",
+          "Where do the most <span class='hl'>women</span> work?",
+          "Labor force participation rate, female, % of women aged 15+ (ILO estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.15,
+          tags=("women", "jobs", "equality")),
+    Topic("agriculture-gdp", "Money", "NV.AGR.TOTL.ZS",
+          "Where does <span class='hl'>farming</span> drive the economy?",
+          "Agriculture, forestry and fishing, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 80), 0.40,
+          tags=("agriculture", "farming", "economy")),
+    Topic("manufacturing-gdp", "Money", "NV.IND.MANF.ZS",
+          "Which countries <span class='hl'>make</span> the most?",
+          "Manufacturing, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 60), 0.40,
+          tags=("manufacturing", "industry", "economy")),
+    Topic("savings-rate", "Money", "NY.GNS.ICTR.ZS",
+          "Which countries <span class='hl'>save</span> the most?",
+          "Gross savings, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (-50, 90), None,
+          tags=("savings", "economy", "finance")),
+
+    # People (more)
+    Topic("population", "People", "SP.POP.TOTL",
+          "Where do the most <span class='hl'>people</span> live?",
+          "Total population",
+          "Highest 10", "Lowest 5", "count", (1e5, 2e9), 0.08, "population", 0.05,
+          tags=("population", "demographics", "worldpopulation")),
+    Topic("population-density", "People", "EN.POP.DNST",
+          "Which countries are the most <span class='hl'>crowded</span>?",
+          "People per square kilometer of land",
+          "Highest 10", "Lowest 5", "density", (0.1, 25_000), 0.15,
+          tags=("population", "density", "demographics")),
+    Topic("population-65", "People", "SP.POP.65UP.TO.ZS",
+          "Which countries are the <span class='hl'>oldest</span>?",
+          "Population aged 65 and over, % of total",
+          "Highest 10", "Lowest 5", "pct", (0, 45), 0.10,
+          tags=("aging", "population", "demographics")),
+    Topic("population-under-15", "People", "SP.POP.0014.TO.ZS",
+          "Which countries are the <span class='hl'>youngest</span>?",
+          "Population aged 0-14, % of total",
+          "Highest 10", "Lowest 5", "pct", (5, 60), 0.10,
+          tags=("youth", "population", "demographics")),
+    Topic("birth-rate", "People", "SP.DYN.CBRT.IN",
+          "Where are the most <span class='hl'>babies</span> born?",
+          "Births per 1,000 people per year",
+          "Highest 10", "Lowest 5", "per1000", (3, 60), 0.15,
+          tags=("births", "population", "demographics")),
+    Topic("population-growth", "People", "SP.POP.GROW",
+          "Which populations are <span class='hl'>growing</span> fastest?",
+          "Annual population growth, %",
+          "Highest 10", "Lowest 5", "pct", (-10, 15), None,
+          tags=("population", "growth", "demographics")),
+
+    # Education (more)
+    Topic("secondary-enrollment", "Education", "SE.SEC.ENRR",
+          "Where do the most teenagers stay in <span class='hl'>school</span>?",
+          "Gross enrollment ratio in secondary education, %",
+          "Highest 10", "Lowest 5", "pct", (0, 200), 0.30,
+          tags=("education", "school", "students")),
+    Topic("pupils-per-teacher", "Education", "SE.PRM.ENRL.TC.ZS",
+          "Where are primary <span class='hl'>classes</span> the biggest?",
+          "Pupils per teacher in primary school",
+          "Highest 10", "Lowest 5", "ratio", (3, 120), 0.30,
+          tags=("education", "teachers", "school")),
+    Topic("education-share-budget", "Education", "SE.XPD.TOTL.GB.ZS",
+          "Which governments put the biggest share of their budget into <span class='hl'>education</span>?",
+          "Public education spending, % of total government spending",
+          "Highest 10", "Lowest 5", "pct", (0, 50), 0.40,
+          tags=("education", "government", "spending")),
+
+    # Health (more)
+    Topic("under5-mortality", "Health", "SH.DYN.MORT",
+          "Where do the most children die before age <span class='hl'>five</span>?",
+          "Deaths of children under 5 per 1,000 live births",
+          "Highest 10", "Lowest 5", "per1000", (1, 250), 0.25, "child-mortality", 0.15, owid_scale=10.0,
+          tags=("health", "childhealth", "mortality")),
+    Topic("maternal-mortality", "Health", "SH.STA.MMRT",
+          "Where is giving birth the most <span class='hl'>dangerous</span>?",
+          "Maternal deaths per 100,000 live births (modeled estimate)",
+          "Highest 10", "Lowest 5", "per100k", (0.5, 2000), 0.40,
+          tags=("health", "maternalhealth", "mothers")),
+    Topic("health-spending-gdp", "Health", "SH.XPD.CHEX.GD.ZS",
+          "Which countries put the most of their economy into <span class='hl'>health</span>?",
+          "Current health expenditure, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0.5, 25), 0.40,
+          tags=("health", "healthcare", "spending")),
+    Topic("out-of-pocket", "Health", "SH.XPD.OOPC.CH.ZS",
+          "Where do patients pay the most <span class='hl'>out of pocket</span>?",
+          "Out-of-pocket spending, % of current health expenditure",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.40,
+          tags=("health", "healthcare", "costs")),
+    Topic("smoking", "Health", "SH.PRV.SMOK",
+          "Where do the most adults <span class='hl'>smoke</span>?",
+          "Tobacco use, % of adults aged 15+",
+          "Highest 10", "Lowest 5", "pct", (0, 80), 0.20,
+          tags=("health", "smoking", "tobacco")),
+    Topic("alcohol", "Health", "SH.ALC.PCAP.LI",
+          "Where do people drink the most <span class='hl'>alcohol</span>?",
+          "Liters of pure alcohol per person aged 15+ per year",
+          "Highest 10", "Lowest 5", "liters", (0, 25), 0.30,
+          tags=("health", "alcohol", "lifestyle")),
+    Topic("measles-vaccination", "Health", "SH.IMM.MEAS",
+          "Where are the most children <span class='hl'>vaccinated</span>?",
+          "Measles immunization, % of children aged 12-23 months",
+          "Highest 10", "Lowest 5", "pct", (0, 100), None,
+          tags=("health", "vaccines", "childhealth")),
+    Topic("diabetes", "Health", "SH.STA.DIAB.ZS",
+          "Where is <span class='hl'>diabetes</span> most common?",
+          "Diabetes prevalence, % of population aged 20-79",
+          "Highest 10", "Lowest 5", "pct", (0, 40), 0.30,
+          tags=("health", "diabetes", "disease")),
+
+    # Technology (more)
+    Topic("broadband", "Technology", "IT.NET.BBND.P2",
+          "Where is home <span class='hl'>broadband</span> most widespread?",
+          "Fixed broadband subscriptions per 100 people",
+          "Highest 10", "Lowest 5", "per100", (0, 80), 0.40,
+          tags=("internet", "broadband", "technology")),
+    Topic("research-spending", "Technology", "GB.XPD.RSDV.GD.ZS",
+          "Who invests the most in <span class='hl'>research</span>?",
+          "Research and development spending, % of GDP",
+          "Highest 10", "Lowest 5", "pct", (0, 8), 0.40,
+          tags=("research", "science", "innovation")),
+    Topic("high-tech-exports", "Technology", "TX.VAL.TECH.MF.ZS",
+          "Whose factories export the most <span class='hl'>high tech</span>?",
+          "High-technology exports, % of manufactured exports",
+          "Highest 10", "Lowest 5", "pct", (0, 100), None,
+          tags=("technology", "exports", "innovation")),
+    Topic("patents", "Technology", "IP.PAT.RESD",
+          "Where are the most <span class='hl'>inventions</span> patented?",
+          "Patent applications filed by residents",
+          "Highest 10", "Lowest 5", "count", (1, 3e6), 0.50,
+          tags=("patents", "innovation", "technology")),
+    Topic("science-articles", "Technology", "IP.JRN.ARTC.SC",
+          "Which countries publish the most <span class='hl'>science</span>?",
+          "Scientific and technical journal articles",
+          "Highest 10", "Lowest 5", "count", (1, 1.5e6), 0.40,
+          tags=("science", "research", "academia")),
+
+    # Planet (more)
+    Topic("electricity-access", "Planet", "EG.ELC.ACCS.ZS",
+          "Where do people still live without <span class='hl'>electricity</span>?",
+          "Access to electricity, % of population",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.30,
+          tags=("energy", "electricity", "development")),
+    Topic("co2-per-person", "Planet", "EN.GHG.CO2.PC.CE.AR5",
+          "Who emits the most <span class='hl'>CO2</span> per person?",
+          "Carbon dioxide emissions per person, tonnes",
+          "Highest 10", "Lowest 5", "tonnes", (0, 60), 0.25,
+          tags=("climate", "co2", "emissions")),
+    Topic("agricultural-land", "Planet", "AG.LND.AGRI.ZS",
+          "Which countries are mostly <span class='hl'>farmland</span>?",
+          "Agricultural land, % of land area",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.10,
+          tags=("agriculture", "land", "environment")),
+    Topic("protected-areas", "Planet", "ER.PTD.TOTL.ZS",
+          "Which countries <span class='hl'>protect</span> the most nature?",
+          "Terrestrial and marine protected areas, % of territory",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.50,
+          tags=("nature", "conservation", "environment")),
+    Topic("land-area", "Planet", "AG.LND.TOTL.K2",
+          "Which are the world's <span class='hl'>largest</span> countries?",
+          "Land area, square kilometers",
+          "Highest 10", "Lowest 5", "area", (1, 2e7), 0.05,
+          tags=("geography", "countries", "maps")),
+    Topic("cereal-yield", "Planet", "AG.YLD.CREL.KG",
+          "Where do farms grow the most grain per <span class='hl'>hectare</span>?",
+          "Cereal yield, kg per hectare",
+          "Highest 10", "Lowest 5", "kg_ha", (50, 15_000), 0.50,
+          tags=("agriculture", "food", "farming")),
+
+    # Society (more)
+    Topic("armed-forces", "Society", "MS.MIL.TOTL.TF.ZS",
+          "Which countries have the largest share of people in <span class='hl'>uniform</span>?",
+          "Armed forces personnel, % of total labor force",
+          "Highest 10", "Lowest 5", "pct", (0, 30), 0.50,
+          tags=("military", "defense", "society")),
+    Topic("services-jobs", "Society", "SL.SRV.EMPL.ZS",
+          "Where do most people work in <span class='hl'>services</span>?",
+          "Employment in services, % of total employment (ILO estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.15,
+          tags=("jobs", "services", "economy")),
+    Topic("farm-jobs", "Society", "SL.AGR.EMPL.ZS",
+          "Where do the most people still work in <span class='hl'>farming</span>?",
+          "Employment in agriculture, % of total employment (ILO estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.20,
+          tags=("jobs", "agriculture", "economy")),
+    Topic("self-employed", "Society", "SL.EMP.SELF.ZS",
+          "Where are the most people their own <span class='hl'>boss</span>?",
+          "Self-employed, % of total employment (ILO estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.15,
+          tags=("jobs", "entrepreneurship", "work")),
+    Topic("basic-water", "Society", "SH.H2O.BASW.ZS",
+          "Where is clean <span class='hl'>drinking water</span> hardest to get?",
+          "People using at least basic drinking water services, % of population",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.20,
+          tags=("water", "development", "health")),
+    Topic("basic-sanitation", "Society", "SH.STA.BASS.ZS",
+          "Where does everyone have a <span class='hl'>toilet</span>?",
+          "People using at least basic sanitation services, % of population",
+          "Highest 10", "Lowest 5", "pct", (0, 100), 0.20,
+          tags=("sanitation", "development", "health")),
 ]
 
 BY_ID = {t.id: t for t in TOPICS}
@@ -141,8 +376,28 @@ def fmt(unit, v):
         return f"{v:.1f}%"
     if unit == "usd":
         return f"${v:,.0f}"
-    if unit in ("years", "per1000", "per100"):
+    if unit in ("years", "per1000", "per100", "ratio", "liters", "tonnes"):
         return f"{v:.1f}"
     if unit == "children":
         return f"{v:.2f}"
+    if unit in ("per100k", "density", "kg_ha"):
+        return f"{v:,.0f}"
+    if unit == "usd_big":
+        for div, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+            if abs(v) >= div:
+                return f"${v / div:.1f}{suffix}"
+        return f"${v:,.0f}"
+    if unit in ("count", "area"):
+        for div, suffix in ((1e9, "B"), (1e6, "M")):
+            if abs(v) >= div:
+                return f"{v / div:.1f}{suffix}" + (" km²" if unit == "area" else "")
+        return f"{v:,.0f}" + (" km²" if unit == "area" else "")
     raise ValueError(f"Unknown unit {unit}")
+
+
+# What each unit means, shown under the value column and given to the writer.
+UNIT_LABEL = {
+    "years": "years", "pct": "%", "usd": "US$", "usd_big": "US$", "per1000": "per 1,000", "per100": "per 100",
+    "children": "children per woman", "ratio": "pupils per teacher", "liters": "liters", "tonnes": "tonnes",
+    "per100k": "per 100,000", "density": "people per km²", "kg_ha": "kg per hectare", "count": "", "area": "",
+}

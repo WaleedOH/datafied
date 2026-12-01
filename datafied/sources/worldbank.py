@@ -42,10 +42,18 @@ DISPLAY_NAMES = {
 
 
 @cache
+def _country_rows():
+    return [r for r in _get("country?format=json&per_page=400") if r["region"]["value"] != "Aggregates"]
+
+
 def countries():
     """ISO3 code -> display name, real countries only (regions and income groups are dropped)."""
-    rows = _get("country?format=json&per_page=400")
-    return {r["id"]: DISPLAY_NAMES.get(r["name"], r["name"]) for r in rows if r["region"]["value"] != "Aggregates"}
+    return {r["id"]: DISPLAY_NAMES.get(r["name"], r["name"]) for r in _country_rows()}
+
+
+def iso2():
+    """ISO3 code -> lowercase ISO2 code, used for flags."""
+    return {r["id"]: r["iso2Code"].lower() for r in _country_rows()}
 
 
 def series(indicator, start, end):

@@ -18,7 +18,9 @@ MIN_COUNTRIES = 80
 MAX_DATA_AGE = 4  # years
 
 # Absolute differences small enough to ignore regardless of relative size, per unit.
-ABS_FLOOR = {"pct": 1.0, "years": 0.5, "per1000": 1.0, "per100": 3.0, "children": 0.1, "usd": 100.0}
+ABS_FLOOR = {"pct": 1.0, "years": 0.5, "per1000": 1.0, "per100": 3.0, "children": 0.1, "usd": 100.0,
+             "usd_big": 1e8, "count": 1000.0, "area": 10.0, "density": 1.0, "per100k": 2.0, "tonnes": 0.2,
+             "liters": 0.2, "ratio": 1.0, "kg_ha": 50.0}
 
 BANNED = [
     "delve", "fascinating", "intriguing", "captivating", "unveil", "unlock", "journey", "landscape",
@@ -65,8 +67,9 @@ def history(ds, topic):
     for r in ds["top"] + ds["bottom"]:
         if r["prev"] is None:
             continue
-        change = abs(r["value"] - r["prev"]) / max(abs(r["prev"]), 1e-9)
-        if change > topic.max_jump:
+        diff = abs(r["value"] - r["prev"])
+        change = diff / max(abs(r["prev"]), 1e-9)
+        if change > topic.max_jump and diff > ABS_FLOOR[topic.unit]:  # tiny values (3 -> 1 patents) are not jumps
             flagged.append(f"{r['country']} {r['prev_year']}->{r['year']}: {r['prev']:.2f}->{r['value']:.2f} ({change:.0%})")
     return [Check("history", not flagged,
                   f"no year-over-year change above {topic.max_jump:.0%}" if not flagged else
@@ -82,7 +85,7 @@ def second_source(ds, topic, other):
     shown = ds["top"] + ds["bottom"]
     for r in shown:
         years = other.get(r["code"], {})
-        year = next((y for y in (r["year"], r["year"] - 1) if y in years), None)
+        year = next((y for y in (r["year"], r["year"] - 1, r["year"] - 2) if y in years), None)
         if year is None:
             missing.append(r["country"])
             continue
