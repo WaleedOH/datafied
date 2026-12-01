@@ -24,8 +24,11 @@ Every run saves the slides, caption, data snapshot and a full check report to `o
 
 ## Where it runs
 
-On the owner's always-on Windows PC. Windows Task Scheduler starts `run_daily.ps1` once a day
-(`register_task.ps1` sets this up). The agents run through Claude Code in headless mode (`claude -p`),
+On the owner's always-on Windows PC. Windows Task Scheduler (task "Datafied posts", set up by
+`register_task.ps1`) starts `run_daily.ps1` at 09:00 and 21:00 and at every logon. The script asks
+`pipeline due` which slot is due; a slot missed during a restart still posts if it is at most 4 hours late,
+so the two posts stay roughly 12 hours apart. Topics are not tied to weekdays: the editor picks from
+candidates not posted in 30 days, avoiding the previous post's theme. The agents run through Claude Code in headless mode (`claude -p`),
 using the signed-in Claude account, so no API key is needed. Charts are drawn by code (`slides.py`)
 and rendered to images with the Edge browser already on the PC.
 
