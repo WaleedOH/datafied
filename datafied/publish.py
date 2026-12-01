@@ -1,6 +1,7 @@
-"""Publishes an approved carousel through the Instagram Graph API (Instagram Login flow).
+"""Publishes an approved carousel through the Instagram Graph API.
 
-Needs a professional (Creator/Business) account, its user id and a long-lived access token.
+Uses a never-expiring system-user token from the Datafied business portfolio, which goes through
+graph.facebook.com, and the Instagram account id it is assigned to.
 Instagram downloads images itself, so every slide must already be reachable at a public HTTPS URL.
 """
 
@@ -10,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-GRAPH = "https://graph.instagram.com/v23.0"
+GRAPH = "https://graph.facebook.com/v23.0"
 
 
 class PublishError(RuntimeError):

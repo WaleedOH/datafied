@@ -48,7 +48,9 @@ Kept outside the repository in `%USERPROFILE%\.datafied\secrets.json`:
 { "IG_ACCESS_TOKEN": "...", "IG_USER_ID": "..." }
 ```
 
-The Instagram token expires after 60 days and must be refreshed. Logs are in `logs/` (not committed).
+The token is a system-user token from the Datafied business portfolio (system user `datafied-publisher`,
+assigned the app and @thedatafied). It does not expire; revoke it in Business settings > System users
+if it ever leaks. Logs are in `logs/` (not committed).
 
 ## Adding a topic
 
