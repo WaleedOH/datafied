@@ -1,0 +1,77 @@
+"""Publishes an approved carousel through the Instagram Graph API (Instagram Login flow).
+
+Needs a professional (Creator/Business) account, its user id and a long-lived access token.
+Instagram downloads images itself, so every slide must already be reachable at a public HTTPS URL.
+"""
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+GRAPH = "https://graph.instagram.com/v23.0"
+
+
+class PublishError(RuntimeError):
+    pass
+
+
+def _call(method, path, token, **params):
+    params["access_token"] = token
+    data = urllib.parse.urlencode(params).encode()
+    url = f"{GRAPH}/{path}"
+    if method == "GET":
+        req = urllib.request.Request(f"{url}?{data.decode()}")
+    else:
+        req = urllib.request.Request(url, data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace").replace(token, "***")
+        raise PublishError(f"{method} {path} failed ({e.code}): {body}") from None
+
+
+def _wait_ready(container_id, token, timeout=300):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        status = _call("GET", container_id, token, fields="status_code")["status_code"]
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise PublishError(f"Container {container_id} status {status}")
+        time.sleep(5)
+    raise PublishError(f"Container {container_id} not ready after {timeout}s")
+
+
+def check_urls(urls, wait=300):
+    """Guard: refuse to publish unless every image is live and is a JPEG. Waits for a fresh push to appear."""
+    deadline = time.time() + wait
+    for url in urls:
+        while True:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as resp:
+                    ctype = resp.headers.get("Content-Type", "")
+                    if "jpeg" not in ctype:
+                        raise PublishError(f"{url} is not a JPEG ({ctype})")
+                    break
+            except urllib.error.HTTPError as e:
+                if e.code != 404 or time.time() > deadline:
+                    raise PublishError(f"{url} is not reachable ({e.code})") from None
+                time.sleep(15)
+
+
+def publish_carousel(user_id, token, image_urls, caption):
+    if not 2 <= len(image_urls) <= 10:
+        raise PublishError("A carousel needs 2-10 images")
+    check_urls(image_urls)
+    children = []
+    for url in image_urls:
+        child = _call("POST", f"{user_id}/media", token, image_url=url, is_carousel_item="true")["id"]
+        _wait_ready(child, token)
+        children.append(child)
+    carousel = _call("POST", f"{user_id}/media", token,
+                     media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
+    _wait_ready(carousel, token)
+    return _call("POST", f"{user_id}/media_publish", token, creation_id=carousel)["id"]

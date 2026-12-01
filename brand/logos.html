@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #1a1a1a; font-family: Segoe UI, sans-serif; color: #eee; }
+  .sheet { display: flex; gap: 48px; padding: 48px; }
+  .opt { text-align: center; font-size: 28px; font-weight: 600; }
+  .opt svg { width: 360px; height: 360px; border-radius: 50%; display: block; margin-bottom: 20px; }
+  .single svg { width: 1080px; height: 1080px; display: block; }
+</style>
+</head>
+<body>
+<script>
+const BG = '#0B1B2B', FG = '#EAF2F8', ACCENT = '#2EE6A6';
+
+// A: a "D" built from horizontal bars whose ends trace the curve
+function logoA() {
+  const left = 330, x0 = 494, R = 256, h = 56, step = 76, top = 284;
+  let bars = '';
+  for (let i = 0; i < 7; i++) {
+    const y = top + i * step, dy = y + h / 2 - 540;
+    const right = x0 + Math.sqrt(R * R - dy * dy);
+    const fill = i === 3 ? ACCENT : FG;
+    bars += `<rect x="${left}" y="${y}" width="${right - left}" height="${h}" rx="${h / 2}" fill="${fill}"/>`;
+  }
+  return bars;
+}
+
+// B: a lowercase "d" whose bowl is a donut chart
+function logoB() {
+  const cx = 540, cy = 630, r = 140, w = 80;
+  const arc = (a0, a1) => {
+    const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+  };
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${FG}" stroke-width="${w}"/>
+    <path d="${arc(180, 270)}" fill="none" stroke="${ACCENT}" stroke-width="${w}"/>
+    <rect x="${cx + r - w / 2}" y="270" width="${w}" height="${cy + r + w / 2 - 270}" rx="${w / 2}" fill="${FG}"/>`;
+}
+
+// C: rising bar chart, the newest bar highlighted
+function logoC() {
+  const heights = [160, 250, 340, 450], w = 90, gap = 40, base = 760;
+  return heights.map((hgt, i) =>
+    `<rect x="${300 + i * (w + gap)}" y="${base - hgt}" width="${w}" height="${hgt}" rx="24" fill="${i === 3 ? ACCENT : FG}"/>`
+  ).join('');
+}
+
+const svg = inner => `<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg"><rect width="1080" height="1080" fill="${BG}"/>${inner}</svg>`;
+const logos = { a: logoA, b: logoB, c: logoC };
+const only = new URLSearchParams(location.search).get('only');
+
+if (only) {
+  document.body.className = 'single';
+  document.body.insertAdjacentHTML('beforeend', svg(logos[only]()));
+} else {
+  document.body.insertAdjacentHTML('beforeend', '<div class="sheet">' +
+    Object.entries(logos).map(([k, f]) => `<div class="opt">${svg(f())}Option ${k.toUpperCase()}</div>`).join('') +
+    '</div>');
+}
+</script>
+</body>
+</html>

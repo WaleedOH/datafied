@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+output/test/
+# PNGs are only used for the reviewer; the JPEGs are what Instagram downloads.
+output/**/*.png
+logs/
