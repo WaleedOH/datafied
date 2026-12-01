@@ -1,0 +1,107 @@
+{
+ "question": "Where is the average income highest?",
+ "measure": "GDP per person, adjusted for local prices (international $)",
+ "unit": "international $",
+ "source": "World Bank, GDP per capita, PPP (current international $) (2024-2025)",
+ "countries_ranked": 153,
+ "included": "Countries with at least 1 million people and data from 2023 or later",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Singapore",
+   "value": "$163,354",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Ireland",
+   "value": "$155,089",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Qatar",
+   "value": "$128,883",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Norway",
+   "value": "$104,044",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Switzerland",
+   "value": "$102,513",
+   "year": 2025
+  },
+  {
+   "rank": 6,
+   "country": "United States",
+   "value": "$90,027",
+   "year": 2025
+  },
+  {
+   "rank": 7,
+   "country": "Netherlands",
+   "value": "$87,320",
+   "year": 2025
+  },
+  {
+   "rank": 8,
+   "country": "Denmark",
+   "value": "$83,218",
+   "year": 2025
+  },
+  {
+   "rank": 9,
+   "country": "Hong Kong",
+   "value": "$80,423",
+   "year": 2025
+  },
+  {
+   "rank": 10,
+   "country": "United Arab Emirates",
+   "value": "$79,344",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 149,
+   "country": "Malawi",
+   "value": "$1,899",
+   "year": 2025
+  },
+  {
+   "rank": 150,
+   "country": "Mozambique",
+   "value": "$1,698",
+   "year": 2025
+  },
+  {
+   "rank": 151,
+   "country": "Somalia",
+   "value": "$1,643",
+   "year": 2025
+  },
+  {
+   "rank": 152,
+   "country": "Central African Republic",
+   "value": "$1,314",
+   "year": 2025
+  },
+  {
+   "rank": 153,
+   "country": "Burundi",
+   "value": "$1,248",
+   "year": 2025
+  }
+ ],
+ "world_figure": {
+  "label": "World average",
+  "value": "$25,704",
+  "year": 2025
+ }
+}
