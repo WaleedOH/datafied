@@ -1,0 +1,112 @@
+{
+ "question": "Where is giving birth the most dangerous?",
+ "measure": "Maternal deaths per 100,000 live births (modeled estimate)",
+ "unit": "per 100,000",
+ "source": "World Bank, Maternal mortality ratio (modeled estimate, per 100,000 live births) (2023)",
+ "countries_compared": 158,
+ "included": "Countries with at least 1 million people and recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "197",
+  "year": 2023
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Nigeria",
+   "value": "993",
+   "year": 2023
+  },
+  {
+   "rank": 2,
+   "country": "Chad",
+   "value": "748",
+   "year": 2023
+  },
+  {
+   "rank": 3,
+   "country": "Central African Republic",
+   "value": "692",
+   "year": 2023
+  },
+  {
+   "rank": 3,
+   "country": "South Sudan",
+   "value": "692",
+   "year": 2023
+  },
+  {
+   "rank": 5,
+   "country": "Liberia",
+   "value": "628",
+   "year": 2023
+  },
+  {
+   "rank": 6,
+   "country": "Somalia",
+   "value": "563",
+   "year": 2023
+  },
+  {
+   "rank": 7,
+   "country": "Afghanistan",
+   "value": "521",
+   "year": 2023
+  },
+  {
+   "rank": 8,
+   "country": "Benin",
+   "value": "518",
+   "year": 2023
+  },
+  {
+   "rank": 9,
+   "country": "Guinea-Bissau",
+   "value": "505",
+   "year": 2023
+  },
+  {
+   "rank": 10,
+   "country": "Guinea",
+   "value": "494",
+   "year": 2023
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 154,
+   "country": "Australia",
+   "value": "2",
+   "year": 2023
+  },
+  {
+   "rank": 154,
+   "country": "Israel",
+   "value": "2",
+   "year": 2023
+  },
+  {
+   "rank": 154,
+   "country": "Poland",
+   "value": "2",
+   "year": 2023
+  },
+  {
+   "rank": 157,
+   "country": "Belarus",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 157,
+   "country": "Norway",
+   "value": "1",
+   "year": 2023
+  }
+ ],
+ "cover": {
+  "country": "Nigeria",
+  "value": "993"
+ }
+}
