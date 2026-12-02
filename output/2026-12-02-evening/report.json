@@ -1,0 +1,437 @@
+{
+ "date": "2026-12-02",
+ "slot": "evening",
+ "kind": "ai",
+ "scope": null,
+ "candidates": {
+  "ai-models-per-year": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "16 years (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (336 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-compute-trend": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "15 years (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (22 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-simpleqa": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-20 (12 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-countries": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "5 items (minimum 5)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (22 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-chess-puzzles": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-20 (12 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-biggest-models": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (22 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-research": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "153 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 80%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "153 of 153 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "ai-genai-investment": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "7 years (minimum 5)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (336 days old, maximum 800)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Our World in Data (Quid, AI Index) only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "ai-countries",
+   "format": "leaders",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "860 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "ai-countries",
+  "format": "leaders",
+  "reason": "This moves the feed off money and onto a fresh, easy-to-grasp question with an international angle: the US built 66 notable AI models in the past year, nearly twice China's 36, while South Korea is a surprising third with 10."
+ },
+ "reel_animated": {
+  "problems": [],
+  "seconds": 21.2,
+  "frames": 636,
+  "mb": 4.2,
+  "sound": {
+   "audio_seconds": 21.2,
+   "peak": 0.73,
+   "rms": 0.14,
+   "mood": "tech",
+   "problems": []
+  }
+ },
+ "post": {
+  "topic": "ai-countries",
+  "format": "leaders",
+  "scope": "world",
+  "dir": "output/2026-12-02-evening/ai-countries",
+  "caption": "Where are the most notable AI models built?\n\nThis ranking counts the notable AI models released in the past 12 months by developers based in each country, out of 116 notable models released since Dec 2025. A model built by labs in two countries counts for both.\n\nThe United States leads with 66 models, followed by China with 36. South Korea is third with 10. France has 2 and Singapore has 1.\n\nModel development is concentrated where the largest AI companies, investors and computing clusters are, and access to advanced chips and research talent shapes which countries can build frontier models.\n\nWhich country do you expect to move up this list next year?\n\nSource: Epoch AI, Notable AI models released in the past 12 months, by the developer's country (Dec 2025 to Nov 2026)\n\n#ai #artificialintelligence #machinelearning #datavisualization #technology #data",
+  "slides": 4,
+  "reel": "output/2026-12-02-evening/ai-countries/reel.mp4"
+ },
+ "failure": null
+}

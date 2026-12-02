@@ -1,0 +1,50 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-11-10",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Notable AI models released in the past 12 months, by the developer's country",
+ "count_line": "Out of 116 notable models released since Dec 2025; a model built by labs in two countries counts for both",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "United States",
+   "value": 66,
+   "iso2": "us",
+   "country": "United States",
+   "sub": null
+  },
+  {
+   "label": "China",
+   "value": 36,
+   "iso2": "cn",
+   "country": "China",
+   "sub": null
+  },
+  {
+   "label": "South Korea",
+   "value": 10,
+   "iso2": "kr",
+   "country": "South Korea",
+   "sub": null
+  },
+  {
+   "label": "France",
+   "value": 2,
+   "iso2": "fr",
+   "country": "France",
+   "sub": null
+  },
+  {
+   "label": "Singapore",
+   "value": 1,
+   "iso2": "sg",
+   "country": "Singapore",
+   "sub": null
+  }
+ ],
+ "period": "Dec 2025 to Nov 2026",
+ "total": 5
+}

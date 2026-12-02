@@ -1,0 +1,13 @@
+Where are the most notable AI models built?
+
+This ranking counts the notable AI models released in the past 12 months by developers based in each country, out of 116 notable models released since Dec 2025. A model built by labs in two countries counts for both.
+
+The United States leads with 66 models, followed by China with 36. South Korea is third with 10. France has 2 and Singapore has 1.
+
+Model development is concentrated where the largest AI companies, investors and computing clusters are, and access to advanced chips and research talent shapes which countries can build frontier models.
+
+Which country do you expect to move up this list next year?
+
+Source: Epoch AI, Notable AI models released in the past 12 months, by the developer's country (Dec 2025 to Nov 2026)
+
+#ai #artificialintelligence #machinelearning #datavisualization #technology #data

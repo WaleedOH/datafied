@@ -1,0 +1,51 @@
+{
+ "question": "Where are the most notable AI models built?",
+ "measure": "Notable AI models released in the past 12 months, by the developer's country",
+ "unit": "Notable AI models released in the past 12 months, by the developer's country",
+ "source": "Epoch AI, Notable AI models released in the past 12 months, by the developer's country (Dec 2025 to Nov 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-11-10",
+ "included": "Out of 116 notable models released since Dec 2025; a model built by labs in two countries counts for both",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "United States",
+   "value": "66",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "China",
+   "value": "36",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 3,
+   "name": "South Korea",
+   "value": "10",
+   "flag_shown": "South Korea"
+  },
+  {
+   "rank": 4,
+   "name": "France",
+   "value": "2",
+   "flag_shown": "France"
+  },
+  {
+   "rank": 5,
+   "name": "Singapore",
+   "value": "1",
+   "flag_shown": "Singapore"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "United States",
+  "value": "66"
+ },
+ "what_it_measures": "How many notable AI models were released in the past 12 months by developers based in each country. A model built by labs in two countries counts for both.",
+ "why_it_varies": "Model development is concentrated where the largest AI companies, investors and computing clusters are. Access to advanced chips and to research talent shapes which countries can build frontier models."
+}
