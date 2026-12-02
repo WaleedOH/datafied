@@ -87,8 +87,12 @@ with a summary of what each would show. Guidance:
 - income: when the gap between rich and poor countries is the point
 - change: when the long-run trend since 2000 is the most striking thing
 - distribution: when most countries bunch together, or a few outliers stand far apart
-- giants: when the most populous countries tell a relatable story
-- ranking: when the extremes and the order of countries are the story
+- giants: when the most populous countries (or states) tell a relatable story
+- ranking: when the extremes and the order of countries (or states) are the story
+- us_peers: when where the US stands among other rich democracies is the surprising part
+
+Some candidates are about US states (from the Census Bureau); for them, map means a map of the US.
+All candidates you see already match the US/world balance the page aims for.
 
 Answer with one topic id, one of its listed formats, and a one-sentence reason."""
     content = f"Previous post's theme: {previous_theme}\n\nCandidates:\n{json.dumps(candidates, indent=1)}"
@@ -121,10 +125,14 @@ income groups, the spread of all countries, or the 10 most populous countries). 
 
 Structure:
 1. One line restating the question on the cover ("question" in the fact sheet).
-2. Two or three short sentences with the key facts the post shows, e.g. the leader and the lowest, the biggest
+2. One plain sentence saying what the number measures, based on "what_it_measures", so a reader knows what
+   the ranking is based on.
+3. Two or three short sentences with the key facts the post shows, e.g. the leader and the lowest, the biggest
    change, or the gap between groups. If you mention the world figure, call it exactly what its label says:
    a "World total" is not an average.
-3. One short line inviting comments, e.g. asking where the reader's country stands.
+4. One sentence on why places differ, based only on "why_it_varies". Do not add reasons of your own and do not
+   apply them to a specific country unless the context names it.
+5. One short line inviting comments, e.g. asking where the reader's country (or state) stands.
 Do not write a source line; it is added automatically.
 
 Numbers: use only numbers that appear in the fact sheet, written exactly as formatted there.
@@ -158,7 +166,8 @@ Then compare the slides and caption against the fact sheet, which is the ground 
 - a unit label contradicts the measure (e.g. "US$" shown for a value the fact sheet gives in international $)
 - the order on a slide is wrong, or a bar length, dot position, map colour or legend clearly contradicts the values
 - a chart could mislead: e.g. a map legend that does not match the colours, or a chart missing its scale or labels
-- a headline or caption claims more than the data shows, or implies a cause the data does not show
+- a headline or caption claims more than the data shows, or gives a cause that is not in "why_it_varies"
+- the "Behind the numbers" slide or the caption contradicts what the slides show
 - text is cut off, overlaps, or is unreadable
 - the source is missing or wrong
 - the tone is sensational, mocking, or insensitive toward any country or group

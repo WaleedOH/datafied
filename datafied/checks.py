@@ -14,12 +14,14 @@ from dataclasses import dataclass
 from datetime import date
 
 MIN_COUNTRIES = 80
+MIN_STATES = 50  # of 51 (50 states and DC)
 MAX_DATA_AGE = 4  # years
 
 # Absolute differences small enough to ignore regardless of relative size, per unit.
 ABS_FLOOR = {"pct": 1.0, "years": 0.5, "per1000": 1.0, "per100": 3.0, "children": 0.1, "usd": 100.0,
              "usd_big": 1e8, "count": 1000.0, "area": 10.0, "density": 1.0, "per100k": 2.0, "tonnes": 0.2,
-             "liters": 0.2, "ratio": 1.0, "kg_ha": 50.0}
+             "liters": 0.2, "ratio": 1.0, "kg_ha": 50.0, "score": 0.15, "kcal": 50.0, "kg": 1.0,
+             "index": 0.01, "minutes": 0.5, "persons": 0.05}
 
 BANNED = [
     "delve", "fascinating", "intriguing", "captivating", "unveil", "unlock", "journey", "landscape",
@@ -32,7 +34,7 @@ BANNED = [
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⬀-⯿]")
 MAX_EMOJI = 1
 HASHTAGS = (3, 6)
-MAX_CAPTION = 1100
+MAX_CAPTION = 1600  # room for the "what it measures" and "why it varies" sentences
 
 
 @dataclass
@@ -45,7 +47,8 @@ class Check:
 def source_integrity(ds, topic):
     out = []
     n = len(ds["rows"])
-    out.append(Check("source", n >= MIN_COUNTRIES, f"{n} countries with recent data (minimum {MIN_COUNTRIES})"))
+    minimum = MIN_STATES if topic.scope == "us" else MIN_COUNTRIES
+    out.append(Check("source", n >= minimum, f"{n} {ds['noun']} with recent data (minimum {minimum})"))
     age = date.today().year - ds["latest_year"]
     out.append(Check("source", age <= MAX_DATA_AGE, f"latest data year {ds['latest_year']} ({age} years old, maximum {MAX_DATA_AGE})"))
     lo, hi = topic.value_range

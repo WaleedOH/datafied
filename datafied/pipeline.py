@@ -20,18 +20,22 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import agents, checks
-from .formats import FORMATS
+from . import agents, checks, slides
+from .context import CONTEXT
+from .formats import FORMATS, post_scope
 from .publish import publish_carousel
 from .render import html_to_png
-from .sources import owid, worldbank
+from .sources import census, owid, worldbank
 from .topics import BY_ID, TOPICS, fmt
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "output"
 HISTORY = ROOT / "data" / "history.json"
-# Local post times. 9 am, 12 pm and 6 pm are the strongest slots in Buffer's 2026 study of 9.6M posts.
-SLOTS = {"morning": 9, "midday": 12, "evening": 18}
+# Local post times. 9 am, 12 pm and 6 pm are the strongest slots in Buffer's 2026 study of 9.6M posts;
+# 3 pm sits inside Sprout Social's strongest midweek window (roughly noon to 7 pm).
+SLOTS = {"morning": 9, "midday": 12, "afternoon": 15, "evening": 18}
+US_SHARE = 0.4      # about 4 in 10 posts are about the US (states, or the US next to its peers)
+SHARE_WINDOW = 10   # measured over the last 10 posts
 CATCH_UP_HOURS = 2            # after a restart, a missed slot still posts if it is at most this late
 LEAD_MINUTES = 45             # building and reviewing a post takes ~40 min, so runs start this early
 REPEAT_DAYS = 30
@@ -100,45 +104,70 @@ def _latest(years, newest):
     return (years[max(recent)], max(recent)) if recent else (None, None)
 
 
-def build_dataset(topic):
-    y = date.today().year
-    name, s = worldbank.series(topic.indicator, HISTORY_FROM, y)
-    names, iso2, region = worldbank.countries(), worldbank.iso2(), worldbank.regions()
-    pop = population()
-    rows = []
-    for code, years in s.items():
-        if pop.get(code, 0) < topic.min_population:
-            continue
-        latest = max(years)
-        earlier = [yr for yr in years if latest - 3 <= yr < latest]
-        prev_year = max(earlier) if earlier else None
-        start_year = next((yr for yr in (2000, 2001, 2002) if yr in years), None)
-        rows.append({"code": code, "iso2": iso2[code], "country": names[code], "region": region[code],
-                     "population": pop[code], "value": years[latest], "year": latest,
-                     "prev": years[prev_year] if prev_year else None, "prev_year": prev_year,
-                     "start": years[start_year] if start_year else None, "start_year": start_year})
+def _row(code, years, **extra):
+    latest = max(years)
+    earlier = [yr for yr in years if latest - 3 <= yr < latest]
+    prev_year = max(earlier) if earlier else None
+    start_year = next((yr for yr in (2000, 2001, 2002) if yr in years), None)
+    return {"code": code, "value": years[latest], "year": latest,
+            "prev": years[prev_year] if prev_year else None, "prev_year": prev_year,
+            "start": years[start_year] if start_year else None, "start_year": start_year, **extra}
+
+
+def _finish(topic, rows, world_series, **ds):
+    """Keeps recent rows, ranks them (equal printed values share a rank), and adds the world/national figure."""
     if not rows:
         raise RuntimeError(f"No rows for {topic.id}")
     newest = max(r["year"] for r in rows)
     rows = [r for r in rows if r["year"] >= newest - RECENT_WINDOW]
     rows.sort(key=lambda r: r["value"], reverse=True)
     for i, r in enumerate(rows, 1):
-        # Countries whose printed values are equal share a rank (1, 1, 1, 4, ...).
         tied = i > 1 and fmt(topic.unit, r["value"]) == fmt(topic.unit, rows[i - 2]["value"])
         r["rank"] = rows[i - 2]["rank"] if tied else i
-    world_series = worldbank.world(topic.indicator, HISTORY_FROM, y)
     world_year = max(world_series) if world_series else None
-    groups = {}
-    for code, (official, years) in worldbank.aggregates(
-            topic.indicator, worldbank.REGIONS + worldbank.INCOME_GROUPS, y - 6, y).items():
-        value, year = _latest(years, newest)
-        if value is not None:
-            groups[code] = {"code": code, "name": worldbank.SHORT_NAMES.get(code, official), "official": official,
-                            "value": value, "year": year}
-    return {"indicator": topic.indicator, "indicator_name": name, "rows": rows, "total": len(rows),
-            "latest_year": newest, "top": rows[:10], "bottom": rows[-5:],
-            "world": world_series.get(world_year), "world_year": world_year, "world_series": world_series,
-            "groups": groups}
+    return {"indicator": topic.indicator, "rows": rows, "total": len(rows), "latest_year": newest,
+            "top": rows[:10], "bottom": rows[-5:], "world": world_series.get(world_year), "world_year": world_year,
+            "world_series": world_series, **ds}
+
+
+def build_dataset(topic):
+    if topic.source == "census":
+        return build_us_dataset(topic)
+    y = date.today().year
+    if topic.source == "owid":
+        s, world_series = owid.series(topic.indicator), owid.world(topic.indicator)
+        name, source_name = topic.subtitle, topic.source_name or "Our World in Data"
+    else:
+        name, s = worldbank.series(topic.indicator, HISTORY_FROM, y)
+        world_series, source_name = worldbank.world(topic.indicator, HISTORY_FROM, y), worldbank.SOURCE_NAME
+    names, iso2, region = worldbank.countries(), worldbank.iso2(), worldbank.regions()
+    pop = population()
+    rows = [_row(code, years, iso2=iso2[code], country=names[code], region=region[code], population=pop[code])
+            for code, years in s.items()
+            if years and code in names and pop.get(code, 0) >= topic.min_population]
+    ds = _finish(topic, rows, world_series, indicator_name=name, source_name=source_name,
+                 noun="countries", unit_noun="country",
+                 filter_note=f"countries with at least {topic.min_population / 1e6:g} million people",
+                 pop_order=sorted(pop, key=lambda c: -pop[c]), groups={})
+    if topic.source == "worldbank":
+        for code, (official, years) in worldbank.aggregates(
+                topic.indicator, worldbank.REGIONS + worldbank.INCOME_GROUPS, y - 6, y).items():
+            value, year = _latest(years, ds["latest_year"])
+            if value is not None:
+                ds["groups"][code] = {"code": code, "name": worldbank.SHORT_NAMES.get(code, official),
+                                      "official": official, "value": value, "year": year}
+    return ds
+
+
+def build_us_dataset(topic):
+    """50 states and DC from the Census ACS. The national figure stands in for the 'world' figure."""
+    states, nation = census.series(topic.indicator)
+    pop = census.population()
+    rows = [_row(fips, st["years"], iso2=None, abbr=st["abbr"], country=st["name"], region=None,
+                 population=pop.get(fips, 0)) for fips, st in states.items() if st["years"]]
+    return _finish(topic, rows, nation, indicator_name=topic.subtitle, source_name=census.SOURCE_NAME,
+                   noun="states", unit_noun="state", filter_note="states and DC",
+                   pop_order=sorted(pop, key=lambda c: -pop[c]), groups={})
 
 
 def run_data_checks(topic):
@@ -159,6 +188,23 @@ def run_data_checks(topic):
 
 
 # ---------- content ----------
+
+def post_facts(fmt_cls, topic, ds):
+    """The format's fact sheet plus the topic's hand-written context."""
+    facts = fmt_cls.facts(topic, ds)
+    measures, why = CONTEXT[topic.id]
+    facts["what_it_measures"] = measures
+    facts["why_it_varies"] = why
+    return facts
+
+
+def post_pages(fmt_cls, topic, ds, facts):
+    """The format's slides with a "Behind the numbers" slide before the closing one."""
+    pages = fmt_cls.pages(topic, ds, facts)
+    behind = slides.behind(topic.theme, topic.subtitle, facts["what_it_measures"], facts["why_it_varies"],
+                           f"{ds['source_name']} ({ds['latest_year']})", 0, 0)
+    return slides.renumber(pages[:-1] + [behind, pages[-1]])
+
 
 def render(pages, out):
     paths = []
@@ -196,26 +242,44 @@ def write_caption(topic, fmt_cls, facts):
 
 # ---------- daily run ----------
 
-def candidates(day, slot, history):
-    """Up to MAX_CANDIDATES topics: not posted in REPEAT_DAYS, least recently used first, mixed themes,
-    avoiding the theme of the previous post."""
+def wanted_scope(history):
+    """'us' if US posts are under US_SHARE of the last SHARE_WINDOW posts, else 'world'."""
+    recent = [h for h in history if h.get("status") == "published"][-SHARE_WINDOW:]
+    us = sum(h.get("scope") == "us" for h in recent)
+    return "us" if us < US_SHARE * (len(recent) + 1) else "world"
+
+
+def _serves(topic, scope):
+    return any(post_scope(topic, f) == scope for f in topic.formats)
+
+
+def candidates(day, slot, history, scope):
+    """Up to MAX_CANDIDATES topics that can make a `scope` post: not posted in REPEAT_DAYS, least recently
+    used first, mixed themes, avoiding the theme of the previous post."""
     posts = [h for h in history if h.get("status") == "published"]
     last = {}
     for h in posts:
         last[h["topic"]] = max(last.get(h["topic"], ""), h["date"])
     days = lambda t: (day - date.fromisoformat(last[t.id])).days if t.id in last else None
-    fresh = [t for t in TOPICS if days(t) is None or days(t) >= REPEAT_DAYS]
+    topics = [t for t in TOPICS if _serves(t, scope) and (t.source != "census" or census.has_key())]
+    if scope == "us":  # state topics first, so US posts are not all "US vs peers"
+        topics.sort(key=lambda t: t.scope != "us")
+    fresh = [t for t in topics if days(t) is None or days(t) >= REPEAT_DAYS]
     if len(fresh) < MAX_CANDIDATES:  # catalog nearly exhausted: fall back to least recently used
-        fresh = sorted(TOPICS, key=lambda t: last.get(t.id, ""))
+        fresh = sorted(topics, key=lambda t: last.get(t.id, ""))
     previous_theme = BY_ID[posts[-1]["topic"]].theme if posts and posts[-1]["topic"] in BY_ID else None
     rng = random.Random(f"{day}-{slot}")
     rng.shuffle(fresh)
-    fresh.sort(key=lambda t: (t.theme == previous_theme, last.get(t.id, "")))  # stable: keeps the shuffle within ties
-    pool, per_theme = [], {}
+    # Stable sort keeps the shuffle within ties. For US posts, up to half the pool is state topics.
+    fresh.sort(key=lambda t: (scope == "us" and t.scope != "us", t.theme == previous_theme, last.get(t.id, "")))
+    pool, per_theme, states = [], {}, 0
     for t in fresh:
+        if t.scope == "us" and states >= MAX_CANDIDATES // 2:
+            continue
         if per_theme.get(t.theme, 0) < MAX_PER_THEME:
             pool.append(t)
             per_theme[t.theme] = per_theme.get(t.theme, 0) + 1
+            states += t.scope == "us"
         if len(pool) == MAX_CANDIDATES:
             break
     return pool, days, previous_theme
@@ -244,6 +308,24 @@ def editor_menu(passing, days):
     return menu
 
 
+def check_pool(pool, scope, report):
+    """Guardrail layers 1-3 for every candidate plus each format's checks, keeping only formats that serve
+    `scope` (None = any). The editor only ever sees options that passed. Returns {topic id: (ds, formats)}."""
+    passing = {}
+    for topic in pool:
+        ds, base, per_format = run_data_checks(topic)
+        ok_formats = [n for n, cs in per_format.items() if all(c.passed for c in cs)
+                      and (scope is None or post_scope(topic, n) == scope)]
+        ok = all(c.passed for c in base) and ok_formats
+        report["candidates"][topic.id] = {"passed": bool(ok), "checks": [asdict(c) for c in base],
+                                          "formats": {n: [asdict(c) for c in cs] for n, cs in per_format.items()}}
+        failed = [c.detail for c in base if not c.passed]
+        log(f"  {topic.id}: {'PASS ' + ', '.join(ok_formats) if ok else 'FAIL - ' + '; '.join(failed or ['no format passed'])}")
+        if ok:
+            passing[topic.id] = (ds, ok_formats)
+    return passing
+
+
 def prepare(day, slot, force=None):
     """force: optional (topic_id, format) to skip the editor, for testing."""
     history = load_history()
@@ -254,23 +336,20 @@ def prepare(day, slot, force=None):
     if (out_root / "post.json").exists():  # a retry after a failed publish reuses the approved post
         log(f"{day} {slot} already prepared and approved; reusing it.")
         return 0
-    report = {"date": day.isoformat(), "slot": slot, "candidates": {}, "attempts": []}
-    pool = [BY_ID[force[0]]] if force else None
-    pool, days, previous_theme = (pool, lambda t: None, None) if force else candidates(day, slot, history)
-    log(f"{day} {slot}. Previous theme: {previous_theme}. Candidates: {[t.id for t in pool]}")
-
-    # Guardrail layers 1-3 for every candidate, plus each format's checks, so the editor only sees sound options.
-    passing = {}
-    for topic in pool:
-        ds, base, per_format = run_data_checks(topic)
-        ok_formats = [n for n, cs in per_format.items() if all(c.passed for c in cs)]
-        ok = all(c.passed for c in base) and ok_formats
-        report["candidates"][topic.id] = {"passed": bool(ok), "checks": [asdict(c) for c in base],
-                                          "formats": {n: [asdict(c) for c in cs] for n, cs in per_format.items()}}
-        failed = [c.detail for c in base if not c.passed]
-        log(f"  {topic.id}: {'PASS ' + ', '.join(ok_formats) if ok else 'FAIL - ' + '; '.join(failed or ['no format passed'])}")
-        if ok:
-            passing[topic.id] = (ds, ok_formats)
+    scope = wanted_scope(history)
+    report = {"date": day.isoformat(), "slot": slot, "scope": scope, "candidates": {}, "attempts": []}
+    if force:
+        passing, days, previous_theme = check_pool([BY_ID[force[0]]], None, report), (lambda t: None), None
+    else:
+        pool, days, previous_theme = candidates(day, slot, history, scope)
+        log(f"{day} {slot}: a {scope.upper()} post. Previous theme: {previous_theme}. Candidates: {[t.id for t in pool]}")
+        passing = check_pool(pool, scope, report)
+        if not passing:  # e.g. no US option passed today: post about the world rather than skip the slot
+            scope = "world" if scope == "us" else "us"
+            report["scope"] = scope
+            pool, days, previous_theme = candidates(day, slot, history, scope)
+            log(f"Nothing passed; trying a {scope.upper()} post instead: {[t.id for t in pool]}")
+            passing = check_pool(pool, scope, report)
     if not passing:
         return finish(out_root, report, None, "no topic passed the data checks")
 
@@ -294,8 +373,8 @@ def prepare(day, slot, force=None):
         out.mkdir(parents=True, exist_ok=True)
         attempt = {"topic": tid, "format": name}
         try:
-            facts = fmt_cls.facts(topic, ds)
-            paths = render(fmt_cls.pages(topic, ds, facts), out)
+            facts = post_facts(fmt_cls, topic, ds)
+            paths = render(post_pages(fmt_cls, topic, ds, facts), out)
             caption, cap_checks, origin = write_caption(topic, fmt_cls, facts)
             attempt["caption_origin"] = origin
             attempt["caption_checks"] = [asdict(c) for c in cap_checks]
@@ -314,7 +393,8 @@ def prepare(day, slot, force=None):
         report["attempts"].append(attempt)
         log(f"  {tid} ({name}): {attempt['result']}")
         if attempt["result"] == "approved":
-            return finish(out_root, report, {"topic": tid, "format": name, "dir": out.relative_to(ROOT).as_posix(),
+            return finish(out_root, report, {"topic": tid, "format": name, "scope": post_scope(topic, name),
+                                             "dir": out.relative_to(ROOT).as_posix(),
                                              "caption": caption, "slides": len(paths)}, None)
     return finish(out_root, report, None, "no candidate passed caption checks and review")
 
@@ -351,6 +431,7 @@ def publish(day, slot):
         wait_for_slot(day, slot)
     media_id = publish_carousel(user_id, token, urls, post["caption"])
     history.append({"date": day.isoformat(), "slot": slot, "topic": post["topic"], "format": post.get("format"),
+                    "scope": post.get("scope", "world"),
                     "status": "published", "media_id": media_id,
                     "published_at": datetime.now().isoformat(timespec="seconds")})
     save_history(history)
@@ -384,9 +465,9 @@ def preview(topic_id, name):
     for c in base + per_format.get(name, []):
         if not c.passed:
             log(f"  check failed - {c.layer}: {c.detail}")
-    facts = FORMATS[name].facts(topic, ds)
+    facts = post_facts(FORMATS[name], topic, ds)
     out = OUTPUT / "preview" / f"{topic_id}-{name}"
-    for p in render(FORMATS[name].pages(topic, ds, facts), out):
+    for p in render(post_pages(FORMATS[name], topic, ds, facts), out):
         log(str(p))
     (out / "facts.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
     return 0

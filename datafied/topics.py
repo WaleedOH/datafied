@@ -28,25 +28,42 @@ class Topic:
     min_population: int = 1_000_000
     tags: tuple = field(default_factory=tuple)
     unit_label: str | None = None  # overrides UNIT_LABEL when the generic label would be wrong
+    # Where the numbers come from. "worldbank": World Bank indicator code. "owid": Our World in Data chart slug
+    # (countries). "census": US Census Bureau ACS 1-year variable (US states).
+    source: str = "worldbank"
+    source_name: str | None = None  # credit line for non-World Bank sources, e.g. "Our World in Data (FAO)"
 
     @property
     def unit_text(self):
         return self.unit_label or UNIT_LABEL[self.unit]
 
     @property
+    def scope(self):
+        """'us' for US state topics, 'world' for country topics."""
+        return "us" if self.source == "census" else "world"
+
+    @property
     def formats(self):
-        """Post formats this topic supports (see formats.py). Region and income-group comparisons need averages,
-        so totals like GDP are left out; only indicators with a meaningful long-run trend get 'change'."""
+        """Post formats this topic supports (see formats.py). Region and income-group comparisons use World Bank
+        group averages, so they need a World Bank rate (not a total like GDP); 'change' needs a long-run trend;
+        'us_peers' puts the US next to other large rich democracies."""
         out = ["ranking", "map", "distribution", "giants"]
-        if self.indicator not in WORLD_TOTALS:  # group figures are averages; sums would need different wording
+        if self.source == "census":
+            return tuple(out)
+        if self.source == "worldbank" and self.indicator not in WORLD_TOTALS:
             out += ["regions", "income"]
         if self.id in CHANGE_NOUNS:
             out.append("change")
+        if self.indicator not in WORLD_TOTALS:
+            out.append("us_peers")
         return tuple(out)
 
     @property
     def world_label(self):
-        """The World Bank's world value is a sum for totals and an average for rates."""
+        """The World Bank's world value is a sum for totals and an average for rates. For US states, the
+        reference figure is the national one."""
+        if self.scope == "us":
+            return "United States"
         return "World total" if self.indicator in WORLD_TOTALS else "World average"
 
 
@@ -64,6 +81,9 @@ CHANGE_NOUNS = {
     "women-labor-force": "women's labor force participation", "measles-vaccination": "measles vaccination",
     "agriculture-gdp": "farming's share of the economy", "farm-jobs": "farm employment",
     "population-under-15": "the share of children", "co2-per-person": "CO2 emissions per person",
+    "obesity": "obesity", "calories": "the food supply", "meat": "meat consumption",
+    "human-development": "human development", "dpt-vaccination": "childhood vaccination",
+    "hiv": "HIV prevalence", "tuberculosis": "tuberculosis", "doctors": "the number of doctors",
 }
 
 # Indicators whose world value is the sum over countries, not an average.
@@ -394,6 +414,177 @@ TOPICS = [
           "People using at least basic sanitation services, % of population",
           "Highest 10", "Lowest 5", "pct", (0, 100), 0.20,
           tags=("sanitation", "development", "health")),
+
+    # Medicine
+    Topic("doctors", "Medicine", "SH.MED.PHYS.ZS",
+          "Where are <span class='hl'>doctors</span> easiest to find?",
+          "Physicians per 1,000 people",
+          "Highest 10", "Lowest 5", "per1000", (0.01, 10), 0.40, unit_label="doctors per 1,000 people",
+          tags=("medicine", "doctors", "healthcare")),
+    Topic("nurses", "Medicine", "SH.MED.NUMW.P3",
+          "Where are there the most <span class='hl'>nurses</span>?",
+          "Nurses and midwives per 1,000 people",
+          "Highest 10", "Lowest 5", "per1000", (0.02, 25), 0.40, unit_label="per 1,000 people",
+          tags=("medicine", "nurses", "healthcare")),
+    Topic("hospital-beds", "Medicine", "SH.MED.BEDS.ZS",
+          "Where are there the most <span class='hl'>hospital beds</span>?",
+          "Hospital beds per 1,000 people",
+          "Highest 10", "Lowest 5", "per1000", (0.05, 15), 0.40, unit_label="beds per 1,000 people",
+          tags=("medicine", "hospitals", "healthcare")),
+    Topic("hiv", "Medicine", "SH.DYN.AIDS.ZS",
+          "Where is <span class='hl'>HIV</span> most common?",
+          "HIV prevalence, % of people aged 15-49",
+          "Highest 10", "Lowest 5", "pct", (0, 35), 0.30,
+          tags=("medicine", "hiv", "publichealth")),
+    Topic("tuberculosis", "Medicine", "SH.TBS.INCD",
+          "Where is <span class='hl'>tuberculosis</span> most common?",
+          "New tuberculosis cases per 100,000 people per year",
+          "Highest 10", "Lowest 5", "per100k", (0, 1500), 0.40,
+          tags=("medicine", "tuberculosis", "publichealth")),
+    Topic("malaria", "Medicine", "SH.MLR.INCD.P3",
+          "Where does <span class='hl'>malaria</span> strike most often?",
+          "New malaria cases per 1,000 people at risk per year",
+          "Highest 10", "Lowest 5", "per1000", (0, 800), None, unit_label="per 1,000 at risk",
+          tags=("medicine", "malaria", "publichealth")),
+    Topic("dpt-vaccination", "Medicine", "SH.IMM.IDPT",
+          "Where do the most babies get their <span class='hl'>first vaccines</span>?",
+          "DTP3 (diphtheria, tetanus, whooping cough) immunization, % of children aged 12-23 months",
+          "Highest 10", "Lowest 5", "pct", (0, 100), None,
+          tags=("medicine", "vaccines", "childhealth")),
+    Topic("road-deaths", "Medicine", "SH.STA.TRAF.P5",
+          "Where are the <span class='hl'>roads</span> the most deadly?",
+          "Road traffic deaths per 100,000 people",
+          "Highest 10", "Lowest 5", "per100k", (0, 80), 0.30,
+          tags=("roadsafety", "health", "transport")),
+    Topic("obesity", "Medicine", "share-of-adults-defined-as-obese",
+          "Where is <span class='hl'>obesity</span> most common?",
+          "Adults with obesity (BMI of 30 or more), %",
+          "Highest 10", "Lowest 5", "pct", (0, 85), 0.15,
+          source="owid", source_name="WHO via Our World in Data",
+          tags=("obesity", "health", "nutrition")),
+
+    # Food
+    Topic("calories", "Food", "daily-per-capita-caloric-supply",
+          "Where is the most <span class='hl'>food</span> on the table?",
+          "Calories available per person per day",
+          "Highest 10", "Lowest 5", "kcal", (1200, 4300), 0.10,
+          source="owid", source_name="FAO via Our World in Data",
+          tags=("food", "nutrition", "calories")),
+    Topic("meat", "Food", "meat-supply-per-person",
+          "Where do people eat the most <span class='hl'>meat</span>?",
+          "Meat available per person per year, kg",
+          "Highest 10", "Lowest 5", "kg", (0, 170), 0.25,
+          source="owid", source_name="FAO via Our World in Data",
+          tags=("food", "meat", "diet")),
+    Topic("undernourishment", "Food", "SN.ITK.DEFC.ZS",
+          "Where is <span class='hl'>hunger</span> most widespread?",
+          "Prevalence of undernourishment, % of population",
+          "Highest 10", "Lowest 5", "pct", (0, 75), 0.40,
+          tags=("hunger", "food", "development")),
+
+    # Life
+    Topic("happiness", "Life", "happiness-cantril-ladder",
+          "Where are people the <span class='hl'>happiest</span>?",
+          "Life satisfaction, average score from 0 to 10",
+          "Highest 10", "Lowest 5", "score", (0.5, 8.5), 0.15,
+          source="owid", source_name="World Happiness Report via Our World in Data",
+          tags=("happiness", "wellbeing", "life")),
+    Topic("human-development", "Life", "human-development-index",
+          "Where is <span class='hl'>human development</span> highest?",
+          "Human Development Index: health, education and income combined, 0 to 1",
+          "Highest 10", "Lowest 5", "index", (0.25, 1.0), 0.05,
+          source="owid", source_name="UNDP via Our World in Data",
+          tags=("development", "hdi", "wellbeing")),
+    Topic("homicide", "Society", "VC.IHR.PSRC.P5",
+          "Where is <span class='hl'>homicide</span> most common?",
+          "Intentional homicides per 100,000 people",
+          "Highest 10", "Lowest 5", "per100k", (0, 150), None,  # real surges happen (Ecuador, Haiti in 2023)
+          tags=("safety", "crime", "society")),
+
+    # Travel
+    Topic("tourist-arrivals", "Travel", "international-tourist-trips",
+          "Which countries welcome the most <span class='hl'>tourists</span>?",
+          "International overnight tourist arrivals per year",
+          "Highest 10", "Lowest 5", "count", (1e3, 2.5e8), None,
+          source="owid", source_name="UN Tourism via Our World in Data",
+          tags=("travel", "tourism", "vacation")),
+    Topic("air-passengers", "Travel", "IS.AIR.PSGR",
+          "Which countries' airlines fly the most <span class='hl'>passengers</span>?",
+          "Air passengers carried by airlines registered in the country, per year",
+          "Highest 10", "Lowest 5", "count", (1e3, 1.5e9), None,
+          tags=("travel", "aviation", "flights")),
+
+    # United States (Census Bureau ACS 1-year, 50 states and DC)
+    Topic("us-household-income", "Money", "B19013_001E",
+          "Which states earn the <span class='hl'>most</span>?",
+          "Median household income, US$",
+          "Highest 10", "Lowest 5", "usd", (20_000, 200_000), 0.15, source="census",
+          tags=("usa", "income", "states")),
+    Topic("us-home-value", "Housing", "B25077_001E",
+          "Where are <span class='hl'>homes</span> the most expensive?",
+          "Median value of owner-occupied homes, US$",
+          "Highest 10", "Lowest 5", "usd", (50_000, 1_500_000), 0.20, source="census",
+          tags=("usa", "housing", "realestate")),
+    Topic("us-rent", "Housing", "B25064_001E",
+          "Where is <span class='hl'>rent</span> the highest?",
+          "Median gross rent, US$ per month",
+          "Highest 10", "Lowest 5", "usd", (300, 4_000), 0.20, source="census", unit_label="US$ per month",
+          tags=("usa", "rent", "housing")),
+    Topic("us-homeownership", "Housing", "B25003_002E/B25003_001E",
+          "Where do the most people <span class='hl'>own</span> their home?",
+          "Owner-occupied homes, % of occupied homes",
+          "Highest 10", "Lowest 5", "pct", (30, 90), 0.10, source="census",
+          tags=("usa", "housing", "homeownership")),
+    Topic("us-median-age", "People", "B01002_001E",
+          "Which states are the <span class='hl'>oldest</span>?",
+          "Median age, years",
+          "Highest 10", "Lowest 5", "years", (25, 55), 0.05, source="census",
+          tags=("usa", "age", "demographics")),
+    Topic("us-population", "People", "B01003_001E",
+          "Where do the most <span class='hl'>Americans</span> live?",
+          "Population",
+          "Highest 10", "Lowest 5", "count", (400_000, 45_000_000), 0.05, source="census",
+          tags=("usa", "population", "states")),
+    Topic("us-foreign-born", "People", "B05002_013E/B05002_001E",
+          "Where do the most <span class='hl'>immigrants</span> live?",
+          "Foreign-born residents, % of population",
+          "Highest 10", "Lowest 5", "pct", (0, 40), 0.15, source="census",
+          tags=("usa", "immigration", "demographics")),
+    Topic("us-household-size", "People", "B25010_001E",
+          "Where are <span class='hl'>households</span> the biggest?",
+          "Average number of people per household",
+          "Highest 10", "Lowest 5", "persons", (1.8, 3.6), 0.05, source="census",
+          tags=("usa", "households", "family")),
+    Topic("us-veterans", "Society", "B21001_002E/B21001_001E",
+          "Where do the most <span class='hl'>veterans</span> live?",
+          "Veterans, % of civilians aged 18 and over",
+          "Highest 10", "Lowest 5", "pct", (1, 20), 0.15, source="census",
+          tags=("usa", "veterans", "military")),
+    Topic("us-work-from-home", "Work", "B08301_021E/B08301_001E",
+          "Where do the most people <span class='hl'>work from home</span>?",
+          "Workers who work from home, % of workers aged 16 and over",
+          "Highest 10", "Lowest 5", "pct", (1, 40), 0.50, source="census",
+          tags=("usa", "remotework", "jobs")),
+    Topic("us-commute", "Work", "S0801_C01_046E",
+          "Where is the <span class='hl'>commute</span> the longest?",
+          "Average travel time to work, minutes",
+          "Highest 10", "Lowest 5", "minutes", (10, 45), 0.10, source="census",
+          tags=("usa", "commute", "work")),
+    Topic("us-degrees", "Education", "S1501_C02_015E",
+          "Which states have the most <span class='hl'>college graduates</span>?",
+          "Adults 25 and over with a bachelor's degree or higher, %",
+          "Highest 10", "Lowest 5", "pct", (15, 70), 0.10, source="census",
+          tags=("usa", "education", "college")),
+    Topic("us-poverty", "Money", "S1701_C03_001E",
+          "Where is <span class='hl'>poverty</span> highest?",
+          "People below the poverty line, %",
+          "Highest 10", "Lowest 5", "pct", (4, 30), 0.25, source="census",
+          tags=("usa", "poverty", "economy")),
+    Topic("us-uninsured", "Medicine", "S2701_C05_001E",
+          "Where do the most people lack <span class='hl'>health insurance</span>?",
+          "People without health insurance, %",
+          "Highest 10", "Lowest 5", "pct", (1, 25), 0.30, source="census",
+          tags=("usa", "healthinsurance", "healthcare")),
 ]
 
 BY_ID = {t.id: t for t in TOPICS}
@@ -416,11 +607,13 @@ def fmt(unit, v):
         return f"{v:.1f}%"
     if unit == "usd":
         return f"${v:,.0f}"
-    if unit in ("years", "per1000", "per100", "ratio", "liters", "tonnes"):
+    if unit in ("years", "per1000", "per100", "ratio", "liters", "tonnes", "kg", "minutes"):
         return f"{v:.1f}"
-    if unit == "children":
+    if unit in ("children", "score", "persons"):
         return f"{v:.2f}"
-    if unit in ("per100k", "density", "kg_ha"):
+    if unit == "index":
+        return f"{v:.3f}"
+    if unit in ("per100k", "density", "kg_ha", "kcal"):
         return f"{v:,.0f}"
     if unit == "usd_big":
         for div, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
@@ -440,4 +633,6 @@ UNIT_LABEL = {
     "years": "years", "pct": "%", "usd": "US$", "usd_big": "US$", "per1000": "per 1,000", "per100": "per 100",
     "children": "children per woman", "ratio": "pupils per teacher", "liters": "liters", "tonnes": "tonnes",
     "per100k": "per 100,000", "density": "people per km²", "kg_ha": "kg per hectare", "count": "", "area": "",
+    "score": "out of 10", "kcal": "kcal per person per day", "kg": "kg per person per year",
+    "index": "index, 0 to 1", "minutes": "minutes", "persons": "people per household",
 }
