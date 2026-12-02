@@ -74,7 +74,7 @@ def choose_post(candidates, previous_theme):
         "required": ["topic_id", "format", "reason"],
         "additionalProperties": False,
     }
-    instructions = """You are the editor of Datafied, an Instagram page that publishes data visuals about the world.
+    instructions = """You are the editor of Datafied, an Instagram page that publishes data visuals about the world and about AI.
 Pick one topic and the one format that tells its story best.
 
 Topic: choose what will interest a general international audience: clear, surprising or relatable beats technical.
@@ -90,8 +90,12 @@ with a summary of what each would show. Guidance:
 - giants: when the most populous countries (or states) tell a relatable story
 - ranking: when the extremes and the order of countries (or states) are the story
 - us_peers: when where the US stands among other rich democracies is the surprising part
+- leaders: a top-10 list of named things (AI models, labs, supercomputers, regions); the only format for those stories
+- trend: a line over time; the only format for long-run history and AI growth stories
 
-Some candidates are about US states (from the Census Bureau); for them, map means a map of the US.
+Some candidates are about US states (from the Census Bureau or the CDC); for them, map means a map of the US.
+Some slots are reserved for AI posts: then every candidate is about AI; prefer fresh data ("data_as_of") and a
+different "group" from the previous AI post (models, benchmarks, compute, money).
 All candidates you see already match the US/world balance the page aims for.
 
 Answer with one topic id, one of its listed formats, and a one-sentence reason."""
@@ -121,7 +125,10 @@ def write_caption(facts, feedback=None):
 {VOICE}
 
 The fact sheet's "format" says what the post shows (a ranking, a world map, change since 2000, world regions,
-income groups, the spread of all countries, or the 10 most populous countries). Write for that format.
+income groups, the spread of all countries, the 10 most populous countries, the US next to its peers, a top-10
+list of named items such as AI models ("leaders"), or a line over time ("trend")). Write for that format.
+For AI posts, name models and labs exactly as the fact sheet writes them, and say what the benchmark or measure
+tests in plain words; do not describe any model as better overall than the measure shows.
 
 Structure:
 1. One line restating the question on the cover ("question" in the fact sheet).
@@ -132,7 +139,8 @@ Structure:
    a "World total" is not an average.
 4. One sentence on why places differ, based only on "why_it_varies". Do not add reasons of your own and do not
    apply them to a specific country unless the context names it.
-5. One short line inviting comments, e.g. asking where the reader's country (or state) stands.
+5. One short line inviting comments, e.g. asking where the reader's country (or state) stands, or for AI and
+   history posts, what surprised them or what they expect next.
 Do not write a source line; it is added automatically.
 
 Numbers: use only numbers that appear in the fact sheet, written exactly as formatted there.

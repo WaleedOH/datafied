@@ -1,20 +1,28 @@
 # Datafied
 
-Automated Instagram page (@thedatafied) that publishes four data visuals a day from public sources: about 4 in 10 on the United States, 6 in 10 on the world.
+Automated Instagram page (@thedatafied) that publishes eight data visuals a day from public sources. Three are
+about AI; of the other five, about 4 in 10 are on the United States and 6 in 10 on the world.
 
 ## How a post is made
 
-1. **US or world**: if fewer than 40% of the last 10 posts were about the US, this post is a US post (a US state
-   topic, or the US next to its peers); otherwise a world post. If nothing passes, it switches rather than skips.
-   **Candidates**: up to 8 topics not posted in the last 30 days, mixed themes, avoiding the previous post's theme.
+1. **AI or general**: the 11:00, 15:00 and 19:00 slots are AI posts; the others are general.
+   **US or world** (general slots): if fewer than 40% of the last 10 general posts were about the US, this post is a
+   US post (a US state topic, or the US next to its peers); otherwise a world post. If nothing passes, it switches
+   rather than skips. **Candidates**: up to 8 topics or stories not posted in the last 30 days, mixed themes (for AI:
+   models, benchmarks, compute, money), avoiding the previous post's theme.
 2. **Data guardrails** (code, no AI) on every candidate:
-   - source integrity: at least 80 countries, data at most 4 years old, values inside the topic's plausible range
+   - source integrity: at least 80 countries (50 states), data at most 4 years old, values inside a plausible range
    - history: no implausible year-over-year jump for any country shown
-   - second source: shown values must agree with Our World in Data where it covers the topic
+   - second source: shown values must agree with Our World in Data where it covers the topic; IMF figures are
+     compared with the World Bank on a year both publish, countries where they disagree are left out (and the
+     slide says how many), and the topic fails if more than 15% disagree
+   - stories (AI and history): minimum items, freshness in days, ranges, order and duplicates; Epoch AI estimates
+     marked "Speculative" are never used; long-run world series are checked against the World Bank
    - each format's own checks (map coverage, a 2000 baseline for "change", group figures for regions, ...)
 3. **Editor agent** picks the topic and the format that tells its story best, from the formats its data supports.
    Formats (see `datafied/formats.py`): ranking, map (world or US states), change since 2000, regions,
-   income groups, distribution, the 10 most populous countries or states, and the US next to its peers.
+   income groups, distribution, the 10 most populous countries or states, the US next to its peers, and for
+   stories (`datafied/stories.py`) a top-10 leaderboard or a line over time (log scale for AI compute).
    Every post also gets a "Behind the numbers" slide: what the figure measures and why it varies, from
    hand-written text in `datafied/context.py` (never generated).
 4. **Slides** are rendered by code straight from the dataset. No AI touches a number on a slide.
@@ -27,13 +35,18 @@ Automated Instagram page (@thedatafied) that publishes four data visuals a day f
 
 Every run saves the slides, caption, data snapshot and a full check report to `output/<date>-<slot>/`.
 
+**Reels**: the 13:00 and 19:00 posts go out as Reels. `reel.py` turns the reviewed slides (unchanged) into a
+vertical video and `music.py` composes its background music in code, so there is no copyright risk. The video
+is uploaded straight to Instagram and never stored in this repository. If the Reel fails to render, fails its
+checks (length, size, frame size) or fails to upload, that slot posts the carousel instead.
+
 ## Where it runs
 
 On the owner's always-on Windows PC. Windows Task Scheduler (task "Datafied posts", set up by
-`register_task.ps1`) starts `run_daily.ps1` at 08:15, 11:15, 14:15 and 17:15 and at every logon. Posts go out at
-09:00, 12:00, 15:00 and 18:00 (Buffer's and Sprout Social's 2026 studies): preparation takes about 40 minutes and
-the publisher waits for the exact time. `pipeline due` decides which slot is due; one missed during a restart
-still posts if it is at most 2 hours late.
+`register_task.ps1`) starts `run_daily.ps1` 45 minutes before each post and at every logon. Posts go out every
+two hours from 07:00 to 21:00: preparation takes about 40 minutes and the publisher waits for the exact time.
+`pipeline due` decides which slot is due; one missed during a restart still posts if it is at most 1 hour late,
+and a run that overruns checks once more for a slot that came due meanwhile.
 
 The agents run through Claude Code in headless mode (`claude -p`), using the signed-in Claude account, so
 no API key is needed. Charts are drawn by code (`slides.py`, with d3 for maps) and rendered to images with the
@@ -67,10 +80,12 @@ if it ever leaks. Logs are in `logs/` (not committed).
 
 ## Credits
 
-Data: World Bank, Our World in Data (and the agencies it credits), US Census Bureau ACS. Country shapes: Natural
+Data: World Bank, IMF World Economic Outlook, WHO Global Health Observatory, CDC BRFSS, US Census Bureau ACS,
+Epoch AI (CC BY), METR, Our World in Data (and the agencies it credits). Country shapes: Natural
 Earth (public domain). US state shapes: us-atlas (ISC), from Census Bureau boundaries. Flags: flag-icons (MIT). Charts: d3 (ISC). Font: Inter (OFL).
 
 ## Adding a topic
 
-Add a `Topic` to `datafied/topics.py` (and its noun to `CHANGE_NOUNS` if it has a long-run trend), then run
-`audit` to confirm it passes.
+Add a `Topic` to `datafied/topics.py` (and its noun to `CHANGE_NOUNS` if it has a long-run trend), or a `Story`
+to `datafied/stories.py`, write its "Behind the numbers" text in `datafied/context_more.py`, then run `audit` to
+confirm it passes.

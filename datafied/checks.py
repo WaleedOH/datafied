@@ -21,7 +21,8 @@ MAX_DATA_AGE = 4  # years
 ABS_FLOOR = {"pct": 1.0, "years": 0.5, "per1000": 1.0, "per100": 3.0, "children": 0.1, "usd": 100.0,
              "usd_big": 1e8, "count": 1000.0, "area": 10.0, "density": 1.0, "per100k": 2.0, "tonnes": 0.2,
              "liters": 0.2, "ratio": 1.0, "kg_ha": 50.0, "score": 0.15, "kcal": 50.0, "kg": 1.0,
-             "index": 0.01, "minutes": 0.5, "persons": 0.05}
+             "index": 0.01, "minutes": 0.5, "persons": 0.05, "ug": 1.0, "per100k1": 1.0, "index100": 2.0,
+             "flop": 0.0, "hours": 0.0, "tonnes_big": 1e7}
 
 BANNED = [
     "delve", "fascinating", "intriguing", "captivating", "unveil", "unlock", "journey", "landscape",
@@ -79,27 +80,29 @@ def history(rows, topic):
                   "implausible jumps: " + "; ".join(flagged))]
 
 
-def second_source(points, topic, other, what="shown values"):
-    """points: [{"code", "country", "value", "year"}] to verify. other: {iso3: {year: value}} or None."""
+def second_source(points, topic, other, what="shown values", names=("World Bank", "OWID"), same_year=False):
+    """points: [{"code", "country", "value", "year"}] to verify. other: {iso3: {year: value}} or None.
+    names: (this source, the other source) for the messages. same_year: compare only the exact year."""
     if other is None:
         return [Check("second-source", True, "skipped: no independent source for this indicator")]
     floor = ABS_FLOOR[topic.unit]
     mismatches, missing = [], []
     for r in points:
         years = other.get(r["code"], {})
-        year = next((y for y in (r["year"], r["year"] - 1, r["year"] - 2) if y in years), None)
+        tries = (r["year"],) if same_year else (r["year"], r["year"] - 1, r["year"] - 2)
+        year = next((y for y in tries if y in years), None)
         if year is None:
             missing.append(r["country"])
             continue
         theirs = years[year] * topic.owid_scale
         diff = abs(r["value"] - theirs)
         if diff > floor and diff / max(abs(theirs), 1e-9) > topic.tolerance:
-            mismatches.append(f"{r['country']}: World Bank {r['value']:.2f} ({r['year']}) vs OWID {theirs:.2f} ({year})")
+            mismatches.append(f"{r['country']}: {names[0]} {r['value']:.2f} ({r['year']}) vs {names[1]} {theirs:.2f} ({year})")
     out = [Check("second-source", not mismatches,
                  f"{len(points) - len(missing)} {what} agree within {topic.tolerance:.0%}" if not mismatches else
                  "disagreement: " + "; ".join(mismatches))]
     out.append(Check("second-source", len(missing) <= len(points) * 0.4,
-                     f"{len(missing)} of {len(points)} {what} not covered by OWID" +
+                     f"{len(missing)} of {len(points)} {what} not covered by {names[1]}" +
                      (f" ({', '.join(missing)})" if missing else "")))
     return out
 
@@ -135,10 +138,88 @@ def style(caption):
     return out
 
 
+US_PEERS = ("USA", "CAN", "GBR", "FRA", "DEU", "ITA", "JPN", "KOR", "AUS")
+
+
+def overlap_points(ds, other, rows):
+    """For IMF topics: each country's IMF value in the latest year the World Bank also publishes, so the two
+    sources are compared on the same year (the IMF's current-year figures are estimates)."""
+    pts = []
+    series = ds["_series"]
+    for r in rows:
+        common = sorted(set(series.get(r["code"], {})) & set(other.get(r["code"], {})))
+        if common:
+            pts.append({"code": r["code"], "country": r["country"], "value": series[r["code"]][common[-1]],
+                        "year": common[-1]})
+    return pts
+
+
+def shown_rows(ds):
+    """Every country a post can show: top 10, bottom 5, the 10 most populous, the US and its peers."""
+    codes = {r["code"] for r in ds["top"] + ds["bottom"]} | set(ds["pop_order"][:12]) | set(US_PEERS)
+    return [r for r in ds["rows"] if r["code"] in codes]
+
+
 def data_checks(ds, topic, other):
     """Layers 1-3 on the ranked lists every format draws from (top 10 and bottom 5)."""
     shown = ds["top"] + ds["bottom"]
-    return source_integrity(ds, topic) + history(shown, topic) + second_source(shown, topic, other)
+    if topic.cross_wb and other is not None:
+        names = ("IMF", "World Bank")
+        pts = overlap_points(ds, other, shown_rows(ds))
+        cross = second_source(pts, topic, other, "shown countries (same year)", names, same_year=True)
+        # Disputed countries were left out when the dataset was built; if many disagree, the series itself
+        # (or how it is read) is suspect, so the whole topic fails.
+        c = ds["_cross"]
+        share = 1 - len(c["disputed"]) / max(c["compared"], 1)
+        cross.append(Check("second-source", share >= 0.85 and c["compared"] >= MIN_COUNTRIES,
+                           f"{share:.0%} of {c['compared']} countries agree with the World Bank on a shared year "
+                           f"(minimum 85%); {len(c['disputed'])} left out"))
+    else:
+        cross = second_source(shown, topic, other, names=(ds["source_name"], "OWID"))
+    return source_integrity(ds, topic) + history(shown, topic) + cross
+
+
+def story_checks(story, ds, cross=None):
+    """Layers 1-3 for a story (stories.py). cross: {year: value} from the World Bank, or None."""
+    out = []
+    values = [it["value"] for it in ds["items"]] if ds["kind"] == "leaders" else [v for _, v in ds["points"]]
+    n = len(values)
+    out.append(Check("source", n >= story.min_items, f"{n} {'items' if ds['kind'] == 'leaders' else 'years'} "
+                                                     f"(minimum {story.min_items})"))
+    age = (date.today() - date.fromisoformat(ds["as_of"])).days
+    out.append(Check("source", age <= story.max_age_days,
+                     f"newest data from {ds['as_of']} ({age} days old, maximum {story.max_age_days})"))
+    lo, hi = story.value_range
+    bad = [v for v in values if not lo <= v <= hi]
+    out.append(Check("source", not bad, "all values inside plausible range" if not bad else
+                     f"out of range {story.value_range}: {bad[:5]}"))
+    if ds["kind"] == "leaders":
+        labels = [it["label"] for it in ds["items"]]
+        out.append(Check("source", len(set(labels)) == len(labels) and all(labels), "names are unique and present"))
+        out.append(Check("source", values == sorted(values, reverse=True), "items are in descending order"))
+    else:
+        years = [y for y, _ in ds["points"]]
+        out.append(Check("source", years == sorted(set(years)), "years are unique and in order"))
+        if story.max_step is None:
+            out.append(Check("history", True, "skipped: steep growth is expected for this measure"))
+        else:
+            jumps = [f"{a[0]}->{b[0]}: {a[1]:.3g}->{b[1]:.3g}" for a, b in zip(ds["points"], ds["points"][1:])
+                     if abs(b[1] - a[1]) / max(abs(a[1]), 1e-9) > story.max_step]
+            out.append(Check("history", not jumps, f"no step above {story.max_step:.0%}" if not jumps else
+                             "implausible steps: " + "; ".join(jumps[:5])))
+    if story.cross and cross is not None:
+        _, scale, tol = story.cross
+        # The most recent 25 shared years: older estimates get revised (e.g. the UN's 2024 revision of the 1960s),
+        # and the point is to confirm the series and its units, not to referee old revisions.
+        shared = [(y, v, cross[y] * scale) for y, v in ds["points"] if y in cross][-25:]
+        bad = [f"{y}: {v:.3g} vs World Bank {w:.3g}" for y, v, w in shared if abs(v - w) / max(abs(w), 1e-9) > tol]
+        out.append(Check("second-source", len(shared) >= 5 and len(bad) <= len(shared) * 0.1 and
+                         (not shared or abs(shared[-1][1] - shared[-1][2]) / max(abs(shared[-1][2]), 1e-9) <= tol),
+                         f"{len(shared) - len(bad)} of {len(shared)} shared years agree with the World Bank within "
+                         f"{tol:.0%}" + (f"; differ: {'; '.join(bad[:4])}" if bad else "")))
+    else:
+        out.append(Check("second-source", True, f"skipped: no second source is checked for this measure ({story.source_name} only)"))
+    return out
 
 
 def caption_checks(caption, facts):

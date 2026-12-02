@@ -2,11 +2,13 @@
 Pages are rendered from brand/, so asset paths (fonts/, flags/) are relative to it."""
 
 import json
+import math
 import re
 from html import escape
 
 NAVY, SURFACE, INK, MINT, MUTED, TRACK = "#0B1B2B", "#12283D", "#EAF2F8", "#2EE6A6", "#8A9BB0", "rgba(234,242,248,.08)"
 HANDLE = "@thedatafied"
+SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 NODATA = "#3D4450"  # neutral grey, so "no data" never reads as a low value
 # Map colour bins, low to high: from a clear blue to the brand mint.
 MAP_SCALE = ["#1A4B70", "#1D6976", "#23897C", "#29AB8E", "#2EE6A6"]
@@ -264,26 +266,37 @@ def dumbbell(kicker, heading, count_line, rows, lo, hi, start_year, end_year, so
     return _page(kicker, head + items, source, page_no, total)
 
 
-def world_line(kicker, heading, points, fmt, source, page_no, total, label):
-    """points: [(year, value)] for the world. A line chart with the first and last values called out."""
+def world_line(kicker, heading, points, fmt, source, page_no, total, label, log=False):
+    """points: [(year, value)] for the world. A line chart with the first and last values called out.
+    log: plot on a log scale, with a labelled gridline at each power of ten so the scale is visible."""
     (y0, v0), (y1, v1) = points[0], points[-1]
-    vals = [v for _, v in points]
+    tf = (lambda v: math.log10(v)) if log else (lambda v: v)
+    vals = [tf(v) for _, v in points]
     lo, hi = min(vals), max(vals)
     pad = (hi - lo) * 0.15 or abs(hi) * 0.1 or 1
     lo, hi = lo - pad, hi + pad
     W, H = 920, 440
-    x = lambda yr: 20 + (W - 40) * (yr - y0) / max(y1 - y0, 1)
-    y = lambda v: H - 30 - (H - 60) * (v - lo) / (hi - lo)
+    left = 90 if log else 20
+    x = lambda yr: left + (W - left - 20) * (yr - y0) / max(y1 - y0, 1)
+    y = lambda v: H - 30 - (H - 60) * (tf(v) - lo) / (hi - lo)
+    grid = ""
+    if log:
+        powers = list(range(math.ceil(lo), math.floor(hi) + 1))
+        step = max(1, math.ceil(len(powers) / 5))
+        for p in powers[::step]:
+            gy = H - 30 - (H - 60) * (p - lo) / (hi - lo)
+            grid += (f"<line x1='{left}' x2='{W - 20}' y1='{gy:.1f}' y2='{gy:.1f}' stroke='{TRACK}' stroke-width='2'/>"
+                     f"<text x='0' y='{gy + 8:.1f}' fill='{MUTED}' font-size='24'>10{str(p).translate(SUP)}</text>")
     line = " ".join(f"{'M' if i == 0 else 'L'}{x(yr):.1f},{y(v):.1f}" for i, (yr, v) in enumerate(points))
     area = line + f" L{x(y1):.1f},{H - 30} L{x(y0):.1f},{H - 30} Z"
     svg = (f"<svg width='{W}' height='{H}' viewBox='0 0 {W} {H}'>"
            f"<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='{MINT}' stop-opacity='.35'/>"
            f"<stop offset='1' stop-color='{MINT}' stop-opacity='0'/></linearGradient></defs>"
-           f"<line x1='20' x2='{W - 20}' y1='{H - 30}' y2='{H - 30}' stroke='{TRACK}' stroke-width='2'/>"
+           f"{grid}<line x1='{left}' x2='{W - 20}' y1='{H - 30}' y2='{H - 30}' stroke='{TRACK}' stroke-width='2'/>"
            f"<path d='{area}' fill='url(#g)'/><path d='{line}' fill='none' stroke='{MINT}' stroke-width='6' stroke-linejoin='round'/>"
            f"<circle cx='{x(y0):.1f}' cy='{y(v0):.1f}' r='10' fill='{NAVY}' stroke='{INK}' stroke-width='4'/>"
            f"<circle cx='{x(y1):.1f}' cy='{y(v1):.1f}' r='12' fill='{MINT}'/>"
-           f"<text x='20' y='{H - 2}' fill='{MUTED}' font-size='24'>{y0}</text>"
+           f"<text x='{left}' y='{H - 2}' fill='{MUTED}' font-size='24'>{y0}</text>"
            f"<text x='{W - 20}' y='{H - 2}' fill='{MUTED}' font-size='24' text-anchor='end'>{y1}</text></svg>")
     nums = (f"<div class='then-now'><div><span>{y0}</span><b>{escape(fmt(v0))}</b></div>"
             f"<div class='arrow'>→</div><div><span>{y1}</span><b class='hl'>{escape(fmt(v1))}</b></div></div>")
@@ -370,5 +383,5 @@ def outro(kicker, line_html, source, page_no, total):
     body = (f"<h1 style='font-size:88px'>{line_html}</h1>"
             "<p class='sub'>Tell us in the comments.</p>"
             f"<div class='follow'>{_logo(96)}<div>Follow <span class='hl'>{HANDLE}</span><br>"
-            "<span style='color:#8A9BB0'>A new ranking every morning and evening.</span></div></div>")
+            "<span style='color:#8A9BB0'>New data, every day.</span></div></div>")
     return _page(kicker, body, source, page_no, total, arc=True)

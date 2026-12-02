@@ -4,3 +4,7 @@ output/test/
 # PNGs are only used for the reviewer; the JPEGs are what Instagram downloads.
 output/**/*.png
 logs/
+# Reels are uploaded straight to Instagram, never hosted in the repo.
+output/**/*.mp4
+output/**/*.wav
+output/preview/

@@ -145,7 +145,8 @@ CONTEXT = {
         "New malaria cases per 1,000 people at risk in a year.",
         "Malaria is spread by mosquitoes, so it depends on climate. Bed nets, spraying and treatment reduce it; most cases and deaths are in sub-Saharan Africa."),
     "road-deaths": (
-        "People killed in road crashes per 100,000 people.",
+        "People killed in road crashes per 100,000 people, as estimated by WHO (many countries undercount road "
+        "deaths in their own records).",
         "Deaths are highest where roads are unsafe, speed and seatbelt laws are weakly enforced, and many people travel on motorbikes or on foot."),
     "obesity": (
         "Adults with a body mass index of 30 or more.",
@@ -298,3 +299,7 @@ CONTEXT = {
         "People without any health insurance, public or private.",
         "Uninsured rates are higher in states that did not expand Medicaid and in states with many low-wage jobs that do not offer coverage."),
 }
+
+from .context_more import MORE  # noqa: E402  (WHO, IMF, CDC, AI and history additions)
+
+CONTEXT.update(MORE)

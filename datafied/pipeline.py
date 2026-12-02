@@ -1,6 +1,6 @@
-"""Three posts a day (SLOTS), each on the topic and format the editor judges best.
+"""Eight posts a day (SLOTS), three of them about AI, each on the topic and format the editor judges best.
 
-  py -m datafied.pipeline due                    prints the slot that should run now, e.g. "2026-12-02 midday", or "none"
+  py -m datafied.pipeline due                    prints the slot that should run now, e.g. "2026-12-02 lunch", or "none"
   py -m datafied.pipeline prepare <date> <slot>  build, check and review that post; writes output/<date>-<slot>/
   py -m datafied.pipeline publish <date> <slot>  publish it to Instagram
   py -m datafied.pipeline audit                  data guardrails on every topic and format, no AI calls
@@ -20,23 +20,34 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import agents, checks, slides
+from . import agents, checks, reel, slides
 from .context import CONTEXT
 from .formats import FORMATS, post_scope
-from .publish import publish_carousel
+from .publish import PublishError, publish_carousel, publish_reel
 from .render import html_to_png
-from .sources import census, owid, worldbank
-from .topics import BY_ID, TOPICS, fmt
+from .sources import cdc, census, imf, owid, who, worldbank
+from .stories import STORIES, Story
+from .stories import BY_ID as STORY_BY_ID
+from .topics import BY_ID as TOPIC_BY_ID
+from .topics import TOPICS, fmt
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "output"
 HISTORY = ROOT / "data" / "history.json"
-# Local post times. 9 am, 12 pm and 6 pm are the strongest slots in Buffer's 2026 study of 9.6M posts;
-# 3 pm sits inside Sprout Social's strongest midweek window (roughly noon to 7 pm).
-SLOTS = {"morning": 9, "midday": 12, "afternoon": 15, "evening": 18}
-US_SHARE = 0.4      # about 4 in 10 posts are about the US (states, or the US next to its peers)
-SHARE_WINDOW = 10   # measured over the last 10 posts
-CATCH_UP_HOURS = 2            # after a restart, a missed slot still posts if it is at most this late
+ITEMS = TOPICS + STORIES                 # everything the editor can choose from
+BY_ID = {**TOPIC_BY_ID, **STORY_BY_ID}
+# Eight posts a day, every two hours from 7 am to 9 pm local time: Buffer's 2026 study of 9.6M posts and Sprout
+# Social both find engagement high through the whole working day into the evening, with 9 am, noon and 6 pm
+# strongest. Three of the eight are about AI.
+SLOTS = {"early": 7, "morning": 9, "late-morning": 11, "lunch": 13, "afternoon": 15, "late-afternoon": 17,
+         "evening": 19, "night": 21}
+AI_SLOTS = {"late-morning", "afternoon", "evening"}
+# These slots post as a Reel: the same reviewed slides as a short video with music composed by code (music.py).
+# Reels reach people who do not follow the page yet. If a Reel fails, the slot posts the carousel instead.
+REEL_SLOTS = {"lunch", "evening"}
+US_SHARE = 0.4      # about 4 in 10 of the other posts are about the US (states, or the US next to its peers)
+SHARE_WINDOW = 10   # measured over the last 10 of those posts
+CATCH_UP_HOURS = 1            # a missed slot still posts if at most this late (slots are 2 hours apart)
 LEAD_MINUTES = 45             # building and reviewing a post takes ~40 min, so runs start this early
 REPEAT_DAYS = 30
 MAX_CANDIDATES = 8
@@ -130,13 +141,44 @@ def _finish(topic, rows, world_series, **ds):
             "world_series": world_series, **ds}
 
 
+def build_story_dataset(story):
+    """A story's data (stories.py) in the shape the formats and checks expect."""
+    data = story.build()
+    cross = None
+    if story.cross:
+        cross = worldbank.world(story.cross[0], 1960, date.today().year)
+        if story.trim_to_cross and cross:
+            data["points"] = [(y, v) for y, v in data["points"] if y <= max(cross)]
+            data["as_of"] = date(data["points"][-1][0], 12, 31)
+    last = data["as_of"]
+    ds = {"story": True, "kind": data["kind"], "as_of": last.isoformat(), "latest_year": last.year,
+          "source_name": story.source_name, "indicator_name": story.subtitle, "count_line": data["count_line"],
+          "noun": "entries", "unit_noun": "entry", "_cross": cross}
+    if data["kind"] == "leaders":
+        ds.update(items=data["items"], period=data["period"], total=len(data["items"]))
+    else:
+        ds.update(points=data["points"], labels=data["labels"], total=len(data["points"]))
+    return ds
+
+
 def build_dataset(topic):
-    if topic.source == "census":
+    if topic.source in ("census", "cdc"):
         return build_us_dataset(topic)
     y = date.today().year
     if topic.source == "owid":
         s, world_series = owid.series(topic.indicator), owid.world(topic.indicator)
         name, source_name = topic.subtitle, topic.source_name or "Our World in Data"
+    elif topic.source == "who":
+        s, world_series = who.series(topic.indicator), who.world(topic.indicator)
+        name, source_name = topic.subtitle, topic.source_name or who.SOURCE_NAME
+    elif topic.source == "imf":
+        # Only up to the year the topic is about: the WEO also holds projections several years ahead.
+        target = y + topic.year_offset
+        s = {c: ys for c, ys in imf.series(topic.indicator, target).items() if target in ys}
+        world_series = imf.world(topic.indicator, target)
+        name, source_name = topic.subtitle, imf.SOURCE_NAME
+        if topic.cross_wb:
+            s, cross = _drop_disputed(topic, s)
     else:
         name, s = worldbank.series(topic.indicator, HISTORY_FROM, y)
         world_series, source_name = worldbank.world(topic.indicator, HISTORY_FROM, y), worldbank.SOURCE_NAME
@@ -145,10 +187,16 @@ def build_dataset(topic):
     rows = [_row(code, years, iso2=iso2[code], country=names[code], region=region[code], population=pop[code])
             for code, years in s.items()
             if years and code in names and pop.get(code, 0) >= topic.min_population]
+    note = f"countries with at least {topic.min_population / 1e6:g} million people"
+    extra = {}
+    if topic.source == "imf" and topic.cross_wb:
+        extra["_cross"] = cross
+        dropped = [c for c in cross["disputed"] if pop.get(c, 0) >= topic.min_population]
+        if dropped:
+            note += f" ({len(dropped)} left out where IMF and World Bank figures disagree)"
     ds = _finish(topic, rows, world_series, indicator_name=name, source_name=source_name,
-                 noun="countries", unit_noun="country",
-                 filter_note=f"countries with at least {topic.min_population / 1e6:g} million people",
-                 pop_order=sorted(pop, key=lambda c: -pop[c]), groups={})
+                 noun="countries", unit_noun="country", filter_note=note,
+                 pop_order=sorted(pop, key=lambda c: -pop[c]), groups={}, _series=s, **extra)
     if topic.source == "worldbank":
         for code, (official, years) in worldbank.aggregates(
                 topic.indicator, worldbank.REGIONS + worldbank.INCOME_GROUPS, y - 6, y).items():
@@ -159,29 +207,66 @@ def build_dataset(topic):
     return ds
 
 
+def _drop_disputed(topic, s):
+    """IMF topics: compares each country with the World Bank on the latest year both publish, and leaves out
+    countries where they disagree, so every number shown is backed by two sources."""
+    other = worldbank.series(topic.cross_wb, HISTORY_FROM, date.today().year)[1]
+    floor = checks.ABS_FLOOR[topic.unit]
+    kept, disputed, compared = {}, [], 0
+    for code, years in s.items():
+        common = sorted(set(years) & set(other.get(code, {})))
+        if not common:
+            kept[code] = years  # no shared year: nothing to compare (most such countries are tiny)
+            continue
+        compared += 1
+        ours, theirs = years[common[-1]], other[code][common[-1]]
+        diff = abs(ours - theirs)
+        if diff <= floor or diff / max(abs(theirs), 1e-9) <= topic.tolerance:
+            kept[code] = years
+        else:
+            disputed.append(code)
+    return kept, {"compared": compared, "disputed": disputed, "other": other}
+
+
 def build_us_dataset(topic):
-    """50 states and DC from the Census ACS. The national figure stands in for the 'world' figure."""
-    states, nation = census.series(topic.indicator)
-    pop = census.population()
+    """50 states and DC from the Census ACS or CDC BRFSS. The national figure stands in for the 'world' figure."""
+    if topic.source == "cdc":
+        states, nation = cdc.series(topic.indicator)
+        pop, source_name = (census.population() if census.has_key() else {}), cdc.SOURCE_NAME
+    else:
+        states, nation = census.series(topic.indicator)
+        pop, source_name = census.population(), census.SOURCE_NAME
     rows = [_row(fips, st["years"], iso2=None, abbr=st["abbr"], country=st["name"], region=None,
                  population=pop.get(fips, 0)) for fips, st in states.items() if st["years"]]
-    return _finish(topic, rows, nation, indicator_name=topic.subtitle, source_name=census.SOURCE_NAME,
-                   noun="states", unit_noun="state", filter_note="states and DC",
+    return _finish(topic, rows, nation, indicator_name=topic.subtitle, source_name=source_name,
+                   noun="states", unit_noun="state", filter_note="states (counting DC as one)",
                    pop_order=sorted(pop, key=lambda c: -pop[c]), groups={})
 
 
 def run_data_checks(topic):
     """Layers 1-3 for a topic, then each format's own checks. Returns (dataset, base checks, {format: checks})."""
+    if isinstance(topic, Story):
+        try:
+            ds = build_story_dataset(topic)
+        except Exception as e:
+            return None, [checks.Check("source", False, f"fetch failed: {e}")], {}
+        return ds, checks.story_checks(topic, ds, ds["_cross"]), {topic.kind: []}
     try:
         ds = build_dataset(topic)
-        other = owid.series(topic.owid) if topic.owid else None
+        if topic.cross_wb:
+            other = ds["_cross"]["other"]
+        else:
+            other = owid.series(topic.owid) if topic.owid else None
     except Exception as e:
         return None, [checks.Check("source", False, f"fetch failed: {e}")], {}
     base = checks.data_checks(ds, topic, other)
+    # IMF topics were cross-checked above on a shared year for every country a format can show; the formats'
+    # own checks would compare an IMF estimate with an older World Bank year, so they skip the second source.
+    format_other = None if topic.cross_wb else other
     per_format = {}
     for name in topic.formats:
         try:
-            per_format[name] = FORMATS[name].checks(topic, ds, other)
+            per_format[name] = FORMATS[name].checks(topic, ds, format_other)
         except Exception as e:
             per_format[name] = [checks.Check(name, False, f"check failed: {e}")]
     return ds, base, per_format
@@ -201,9 +286,18 @@ def post_facts(fmt_cls, topic, ds):
 def post_pages(fmt_cls, topic, ds, facts):
     """The format's slides with a "Behind the numbers" slide before the closing one."""
     pages = fmt_cls.pages(topic, ds, facts)
+    if ds.get("story"):  # the same period the story's other slides show
+        period = ds["period"] if ds["kind"] == "leaders" else f"{ds['points'][0][0]}-{ds['points'][-1][0]}"
+    else:
+        period = ds["latest_year"]
     behind = slides.behind(topic.theme, topic.subtitle, facts["what_it_measures"], facts["why_it_varies"],
-                           f"{ds['source_name']} ({ds['latest_year']})", 0, 0)
+                           f"{ds['source_name']} ({period})", 0, 0)
     return slides.renumber(pages[:-1] + [behind, pages[-1]])
+
+
+def public(ds):
+    """The dataset without working fields (keys starting with "_")."""
+    return {k: v for k, v in ds.items() if not k.startswith("_")}  # (working fields can hold whole series)
 
 
 def render(pages, out):
@@ -242,43 +336,57 @@ def write_caption(topic, fmt_cls, facts):
 
 # ---------- daily run ----------
 
+def is_ai(entry):
+    t = BY_ID.get(entry["topic"])
+    return bool(t) and t.theme == "AI"
+
+
 def wanted_scope(history):
-    """'us' if US posts are under US_SHARE of the last SHARE_WINDOW posts, else 'world'."""
-    recent = [h for h in history if h.get("status") == "published"][-SHARE_WINDOW:]
+    """'us' if US posts are under US_SHARE of the last SHARE_WINDOW non-AI posts, else 'world'."""
+    recent = [h for h in history if h.get("status") == "published" and not is_ai(h)][-SHARE_WINDOW:]
     us = sum(h.get("scope") == "us" for h in recent)
     return "us" if us < US_SHARE * (len(recent) + 1) else "world"
 
 
 def _serves(topic, scope):
-    return any(post_scope(topic, f) == scope for f in topic.formats)
+    return scope is None or any(post_scope(topic, f) == scope for f in topic.formats)
+
+
+def _group(t):
+    """What "variety" means: themes for general posts; for AI posts, the kind of AI story."""
+    return t.group if isinstance(t, Story) and t.theme == "AI" else ("AI research" if t.theme == "AI" else t.theme)
 
 
 def candidates(day, slot, history, scope):
-    """Up to MAX_CANDIDATES topics that can make a `scope` post: not posted in REPEAT_DAYS, least recently
-    used first, mixed themes, avoiding the theme of the previous post."""
+    """Up to MAX_CANDIDATES items for this slot (AI items in AI slots, the rest elsewhere) that can make a
+    `scope` post (None = any): not posted in REPEAT_DAYS, least recently used first, mixed groups, avoiding the
+    group of the previous post of the same kind."""
+    ai = slot in AI_SLOTS
     posts = [h for h in history if h.get("status") == "published"]
     last = {}
     for h in posts:
         last[h["topic"]] = max(last.get(h["topic"], ""), h["date"])
     days = lambda t: (day - date.fromisoformat(last[t.id])).days if t.id in last else None
-    topics = [t for t in TOPICS if _serves(t, scope) and (t.source != "census" or census.has_key())]
+    topics = [t for t in ITEMS if (t.theme == "AI") == ai and _serves(t, scope)
+              and (t.source != "census" or census.has_key())]
     if scope == "us":  # state topics first, so US posts are not all "US vs peers"
         topics.sort(key=lambda t: t.scope != "us")
     fresh = [t for t in topics if days(t) is None or days(t) >= REPEAT_DAYS]
     if len(fresh) < MAX_CANDIDATES:  # catalog nearly exhausted: fall back to least recently used
         fresh = sorted(topics, key=lambda t: last.get(t.id, ""))
-    previous_theme = BY_ID[posts[-1]["topic"]].theme if posts and posts[-1]["topic"] in BY_ID else None
+    same_kind = [h for h in posts if is_ai(h) == ai and h["topic"] in BY_ID]
+    previous_theme = _group(BY_ID[same_kind[-1]["topic"]]) if same_kind else None
     rng = random.Random(f"{day}-{slot}")
     rng.shuffle(fresh)
     # Stable sort keeps the shuffle within ties. For US posts, up to half the pool is state topics.
-    fresh.sort(key=lambda t: (scope == "us" and t.scope != "us", t.theme == previous_theme, last.get(t.id, "")))
-    pool, per_theme, states = [], {}, 0
+    fresh.sort(key=lambda t: (scope == "us" and t.scope != "us", _group(t) == previous_theme, last.get(t.id, "")))
+    pool, per_group, states = [], {}, 0
     for t in fresh:
         if t.scope == "us" and states >= MAX_CANDIDATES // 2:
             continue
-        if per_theme.get(t.theme, 0) < MAX_PER_THEME:
+        if per_group.get(_group(t), 0) < MAX_PER_THEME:
             pool.append(t)
-            per_theme[t.theme] = per_theme.get(t.theme, 0) + 1
+            per_group[_group(t)] = per_group.get(_group(t), 0) + 1
             states += t.scope == "us"
         if len(pool) == MAX_CANDIDATES:
             break
@@ -300,7 +408,17 @@ def editor_menu(passing, days):
         for name in formats:
             hint = FORMATS[name].hint(topic, ds)
             options[name] = f"{FORMATS[name].description}. {hint}"
+        if isinstance(topic, Story):
+            facts = FORMATS[topic.kind].facts(topic, ds)
+            preview = ([f"{t['name']} {t['value']}" for t in facts["top"][:3]] if topic.kind == "leaders" else
+                       [f"{facts['first']['year']}: {facts['first']['value']}",
+                        f"{facts['latest']['year']}: {facts['latest']['value']}"])
+            menu.append({"id": tid, "question": facts["question"], "theme": topic.theme, "group": _group(topic),
+                         "measure": topic.subtitle, "days_since_posted": days(topic), "data_as_of": ds["as_of"],
+                         "preview": preview, "formats": options})
+            continue
         menu.append({"id": tid, "question": FORMATS["ranking"].facts(topic, ds)["question"], "theme": topic.theme,
+                     "group": _group(topic),
                      "measure": topic.subtitle, "days_since_posted": days(topic),
                      "highest": [f"{r['country']} {f(r['value'])}" for r in ds["top"][:3]],
                      "lowest": [f"{r['country']} {f(r['value'])}" for r in ds["bottom"][-3:]],
@@ -336,15 +454,18 @@ def prepare(day, slot, force=None):
     if (out_root / "post.json").exists():  # a retry after a failed publish reuses the approved post
         log(f"{day} {slot} already prepared and approved; reusing it.")
         return 0
-    scope = wanted_scope(history)
-    report = {"date": day.isoformat(), "slot": slot, "scope": scope, "candidates": {}, "attempts": []}
+    ai = slot in AI_SLOTS
+    scope = None if ai else wanted_scope(history)  # AI slots: any scope
+    report = {"date": day.isoformat(), "slot": slot, "kind": "ai" if ai else "general", "scope": scope,
+              "candidates": {}, "attempts": []}
     if force:
         passing, days, previous_theme = check_pool([BY_ID[force[0]]], None, report), (lambda t: None), None
     else:
         pool, days, previous_theme = candidates(day, slot, history, scope)
-        log(f"{day} {slot}: a {scope.upper()} post. Previous theme: {previous_theme}. Candidates: {[t.id for t in pool]}")
+        log(f"{day} {slot}: {'an AI' if ai else 'a ' + scope.upper()} post. Previous: {previous_theme}. "
+            f"Candidates: {[t.id for t in pool]}")
         passing = check_pool(pool, scope, report)
-        if not passing:  # e.g. no US option passed today: post about the world rather than skip the slot
+        if not passing and not ai:  # e.g. no US option passed: post about the world rather than skip the slot
             scope = "world" if scope == "us" else "us"
             report["scope"] = scope
             pool, days, previous_theme = candidates(day, slot, history, scope)
@@ -386,17 +507,35 @@ def prepare(day, slot, force=None):
                 attempt["result"] = "approved" if approved else "rejected by reviewer"
             (out / "caption.txt").write_text(caption, encoding="utf-8")
             (out / "facts.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
-            (out / "data.json").write_text(json.dumps(ds, indent=1), encoding="utf-8")
+            (out / "data.json").write_text(json.dumps(public(ds), indent=1), encoding="utf-8")
         except Exception as e:
             attempt["result"] = f"error: {e}"
             attempt["trace"] = traceback.format_exc()
         report["attempts"].append(attempt)
         log(f"  {tid} ({name}): {attempt['result']}")
         if attempt["result"] == "approved":
-            return finish(out_root, report, {"topic": tid, "format": name, "scope": post_scope(topic, name),
-                                             "dir": out.relative_to(ROOT).as_posix(),
-                                             "caption": caption, "slides": len(paths)}, None)
+            post = {"topic": tid, "format": name, "scope": post_scope(topic, name),
+                    "dir": out.relative_to(ROOT).as_posix(), "caption": caption, "slides": len(paths)}
+            if slot in REEL_SLOTS:
+                post["reel"] = make_reel(paths, out, f"{day}-{slot}", report)
+            return finish(out_root, report, post, None)
     return finish(out_root, report, None, "no candidate passed caption checks and review")
+
+
+def make_reel(paths, out, seed, report):
+    """Renders the approved slides as a Reel and checks it. Returns its path, or None (then the carousel posts)."""
+    behind = len(paths) - 2  # "Behind the numbers" sits before the closing slide
+    try:
+        video = reel.make(paths, out / "reel.mp4", seed, behind_index=behind)
+        problems, info = reel.check(video, len(paths), behind)
+    except Exception as e:
+        problems, info, video = [f"render failed: {e}"], {}, None
+    report["reel"] = {"problems": problems, **info}
+    if problems:
+        log(f"  Reel not usable ({'; '.join(problems)}); this slot will post the carousel")
+        return None
+    log(f"  Reel ready: {info['seconds']}s, {info['mb']} MB")
+    return video.relative_to(ROOT).as_posix()
 
 
 def finish(out_root, report, post, failure):
@@ -429,32 +568,42 @@ def publish(day, slot):
     urls = [f"{base.rstrip('/')}/{post['dir']}/slide-{i}.jpg" for i in range(1, post["slides"] + 1)]
     if slot in SLOTS:
         wait_for_slot(day, slot)
-    media_id = publish_carousel(user_id, token, urls, post["caption"])
+    media_type = "carousel"
+    if post.get("reel") and (ROOT / post["reel"]).exists():
+        try:
+            media_id = publish_reel(user_id, token, ROOT / post["reel"], post["caption"], cover_url=urls[0])
+            media_type = "reel"
+        except PublishError as e:
+            log(f"Reel failed ({e}); publishing the carousel instead")
+    if media_type == "carousel":
+        media_id = publish_carousel(user_id, token, urls, post["caption"])
     history.append({"date": day.isoformat(), "slot": slot, "topic": post["topic"], "format": post.get("format"),
-                    "scope": post.get("scope", "world"),
+                    "scope": post.get("scope", "world"), "media_type": media_type,
                     "status": "published", "media_id": media_id,
                     "published_at": datetime.now().isoformat(timespec="seconds")})
     save_history(history)
-    log(f"Published {post['topic']} as media {media_id}")
+    log(f"Published {post['topic']} as {media_type} {media_id}")
     return 0
 
 
 def audit():
     """Guardrail layers 1-3 on every topic, and each format's checks. No AI calls, nothing published."""
     failed = 0
-    for topic in TOPICS:
+    for topic in ITEMS:
         ds, base, per_format = run_data_checks(topic)
         ok_formats = [n for n, cs in per_format.items() if all(c.passed for c in cs)]
         ok = all(c.passed for c in base) and ok_formats
         failed += not ok
         head = f"{'PASS' if ok else 'FAIL'}  {topic.id}"
-        if ds:
+        if ds and ds.get("story"):
+            head += f"  ({FORMATS[topic.kind].hint(topic, ds)}, as of {ds['as_of']})"
+        elif ds:
             head += f"  (#1 {ds['top'][0]['country']} {fmt(topic.unit, ds['top'][0]['value'])}) formats: {', '.join(ok_formats) or '-'}"
         log(head)
         for c in base + [c for cs in per_format.values() for c in cs]:
             if not c.passed:
                 log(f"        {c.layer}: {c.detail}")
-    log(f"\n{len(TOPICS) - failed}/{len(TOPICS)} topics pass the data guardrails")
+    log(f"\n{len(ITEMS) - failed}/{len(ITEMS)} topics and stories pass the data guardrails")
     return 0
 
 

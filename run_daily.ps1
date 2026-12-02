@@ -1,6 +1,6 @@
 # Datafied run on this PC, started by Windows Task Scheduler (see register_task.ps1) at each post time
-# and at logon, so a post missed during a restart still goes out if it is less than 4 hours late.
-# Manual run for a specific slot: run_daily.ps1 -Date 2026-12-01 -Slot am
+# and at logon, so a post missed during a restart still goes out if it is at most an hour late.
+# Manual run for a specific slot: run_daily.ps1 -Date 2026-12-03 -Slot morning
 # 1. prepare: data checks, agents, review   2. push slides to GitHub (Instagram downloads them from there)
 # 3. publish to Instagram   4. push the publish history
 param([string]$Date, [string]$Slot)
@@ -25,18 +25,8 @@ function Push-Changes($message) {
     }
 }
 
-try {
-    Set-Location $Repo
-    $env:PYTHONIOENCODING = "utf-8"
-    git pull -q --ff-only
-
-    if (-not $Slot) {
-        $due = (py -m datafied.pipeline due).Trim()
-        if ($due -eq "none") { Write-Output "Nothing due."; exit 0 }
-        $Date, $Slot = $due -split " "
-    }
+function Invoke-Slot($Date, $Slot) {
     Write-Output "Running $Date $Slot"
-
     py -m datafied.pipeline prepare $Date $Slot
     $prepared = $LASTEXITCODE
     Push-Changes "Post for $Date $Slot"
@@ -49,6 +39,28 @@ try {
     py -m datafied.pipeline publish $Date $Slot
     if ($LASTEXITCODE -ne 0) { throw "Publish failed" }
     Push-Changes "Publish history $Date $Slot"
+}
+
+try {
+    Set-Location $Repo
+    $env:PYTHONIOENCODING = "utf-8"
+    git pull -q --ff-only
+
+    if ($Slot) {
+        Invoke-Slot $Date $Slot
+    } else {
+        # Slots are two hours apart. A run that started late (after a restart) can still be busy when the next
+        # slot's trigger fires, and Task Scheduler skips that trigger, so check once more before exiting.
+        $done = @()
+        for ($i = 0; $i -lt 2; $i++) {
+            $due = (py -m datafied.pipeline due).Trim()
+            if ($due -eq "none" -or $done -contains $due) { break }
+            $d, $sl = $due -split " "
+            $done += $due
+            try { Invoke-Slot $d $sl } catch { Write-Output "FAILED $due : $_" }
+        }
+        if (-not $done) { Write-Output "Nothing due." }
+    }
     Write-Output "Done."
 }
 catch {
