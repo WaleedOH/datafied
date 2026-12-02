@@ -538,9 +538,11 @@ def make_reel(paths, out, seed, report, post=None):
                     problems = ["reviewer: " + "; ".join(issues)]
         except Exception as e:
             problems, info = [f"animated render failed: {e}"], {}
-        report["reel_animated"] = {"problems": problems, **info}
+        report["reel_animated"] = {"problems": problems, **info, "sound": dict(motion.LAST_AUDIO)}
         if not problems:
-            log(f"  Animated Reel approved: {info['seconds']}s, {info['mb']} MB")
+            snd = motion.LAST_AUDIO
+            log(f"  Animated Reel approved: {info['seconds']}s, {info['mb']} MB, sound: "
+                + (f"{snd.get('mood')} soundtrack" if not snd.get("problems") else f"none ({snd['problems']})"))
             return (out / "reel.mp4").relative_to(ROOT).as_posix()
         log(f"  Animated Reel not used ({'; '.join(problems)[:300]}); trying the slideshow version")
     behind = len(paths) - 2  # "Behind the numbers" sits before the closing slide
