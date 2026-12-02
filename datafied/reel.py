@@ -82,10 +82,10 @@ def make(slide_paths, out, seed, behind_index=None):
     return out
 
 
-def check(path, n_slides, behind_index=None):
+def check(path, n_slides, behind_index=None, expected=None):
     """Guardrail: the video exists, has the expected length and the frame size Instagram wants."""
     frames, secs = imageio_ffmpeg.count_frames_and_secs(str(path))
-    expected = duration(n_slides, behind_index)
+    expected = expected if expected is not None else duration(n_slides, behind_index)
     size_mb = Path(path).stat().st_size / 1e6
     problems = []
     if abs(secs - expected) > 1.0:

@@ -12,6 +12,7 @@ prepare exits non-zero when nothing passes every guardrail, so nothing is posted
 import json
 import os
 import random
+import re
 import sys
 import traceback
 from dataclasses import asdict
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import agents, checks, reel, slides
+from . import agents, checks, motion, reel, slides
 from .context import CONTEXT
 from .formats import FORMATS, post_scope
 from .publish import PublishError, publish_carousel, publish_reel
@@ -286,10 +287,9 @@ def post_facts(fmt_cls, topic, ds):
 def post_pages(fmt_cls, topic, ds, facts):
     """The format's slides with a "Behind the numbers" slide before the closing one."""
     pages = fmt_cls.pages(topic, ds, facts)
-    if ds.get("story"):  # the same period the story's other slides show
-        period = ds["period"] if ds["kind"] == "leaders" else f"{ds['points'][0][0]}-{ds['points'][-1][0]}"
-    else:
-        period = ds["latest_year"]
+    # The same period as the fact sheet's source line, e.g. "2024-2025" when some places are a year older
+    m = re.search(r"\(([^()]*)\)\s*$", facts["source"])
+    period = m.group(1) if m else ds["latest_year"]
     behind = slides.behind(topic.theme, topic.subtitle, facts["what_it_measures"], facts["why_it_varies"],
                            f"{ds['source_name']} ({period})", 0, 0)
     return slides.renumber(pages[:-1] + [behind, pages[-1]])
@@ -517,13 +517,32 @@ def prepare(day, slot, force=None):
             post = {"topic": tid, "format": name, "scope": post_scope(topic, name),
                     "dir": out.relative_to(ROOT).as_posix(), "caption": caption, "slides": len(paths)}
             if slot in REEL_SLOTS:
-                post["reel"] = make_reel(paths, out, f"{day}-{slot}", report)
+                post["reel"] = make_reel(paths, out, f"{day}-{slot}", report,
+                                         (name, topic, ds, facts, caption))
             return finish(out_root, report, post, None)
     return finish(out_root, report, None, "no candidate passed caption checks and review")
 
 
-def make_reel(paths, out, seed, report):
-    """Renders the approved slides as a Reel and checks it. Returns its path, or None (then the carousel posts)."""
+def make_reel(paths, out, seed, report, post=None):
+    """The Reel for an approved post. First choice: the animated version (motion.py), which the reviewer agent
+    checks again from one still per scene. If it fails or is rejected: the approved slides as a slideshow.
+    Returns the video path, or None (then the slot posts the carousel)."""
+    if post:
+        name, topic, ds, facts, caption = post
+        try:
+            video, keys = motion.make(motion.spec(name, topic, ds, facts, paths), out / "reel.mp4", out)
+            problems, info = reel.check(video, 0, expected=motion.TOTAL)
+            if not problems:
+                approved, issues = agents.review(keys, facts, caption)
+                if not approved:
+                    problems = ["reviewer: " + "; ".join(issues)]
+        except Exception as e:
+            problems, info = [f"animated render failed: {e}"], {}
+        report["reel_animated"] = {"problems": problems, **info}
+        if not problems:
+            log(f"  Animated Reel approved: {info['seconds']}s, {info['mb']} MB")
+            return (out / "reel.mp4").relative_to(ROOT).as_posix()
+        log(f"  Animated Reel not used ({'; '.join(problems)[:300]}); trying the slideshow version")
     behind = len(paths) - 2  # "Behind the numbers" sits before the closing slide
     try:
         video = reel.make(paths, out / "reel.mp4", seed, behind_index=behind)
