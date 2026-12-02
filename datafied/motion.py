@@ -31,7 +31,7 @@ import imageio_ffmpeg
 import websocket
 from PIL import Image
 
-from . import slides
+from . import slides, soundtrack
 from .formats import _bin, _bins, _flag_for, _ranked, _giants, _groups, _hist, _movers, _peers
 from .render import _browser
 from .sources import worldbank
@@ -135,7 +135,8 @@ def spec(fmt_name, topic, ds, facts, slide_paths):
     return {"kicker": topic.theme, "title_html": topic.title_html, "subtitle": topic.subtitle,
             "hero": _hero(topic, ds, facts), "main": main, "measure": topic.subtitle,
             "measures": facts["what_it_measures"], "why": facts["why_it_varies"],
-            "source": f"{ds['source_name']} ({period})"}
+            "source": f"{ds['source_name']} ({period})",
+            "mood": soundtrack.mood_for(topic.id, topic.theme), "seed": f"{topic.id}|{facts['source']}"}
 
 
 # ---------- the animated page ----------
@@ -477,6 +478,32 @@ def page(s):
 
 # ---------- capture ----------
 
+LAST_AUDIO = {}
+
+
+def add_sound(s, html, silent, out):
+    """Composes the post's soundtrack (soundtrack.py), checks it and muxes it into `out`. If the soundtrack fails
+    its checks, the Reel goes out without an audio track rather than with a bad one."""
+    LAST_AUDIO.clear()
+    wav = out.with_suffix(".wav")
+    try:
+        soundtrack.compose(TOTAL, s["mood"], s["seed"], soundtrack.events_from_page(html), wav)
+        problems, info = soundtrack.check(wav)
+    except Exception as e:
+        problems, info = [f"soundtrack failed: {e}"], {}
+    LAST_AUDIO.update(info, mood=s["mood"], problems=problems)
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    if problems:
+        cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(silent), "-c", "copy", str(out)]
+    else:
+        cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+               "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
+               str(out)]
+    subprocess.run(cmd, check=True, capture_output=True)
+    silent.unlink(missing_ok=True)
+    wav.unlink(missing_ok=True)
+
+
 class _Edge:
     """Headless Edge driven over the DevTools protocol."""
 
@@ -536,14 +563,14 @@ def make(s, out, keyframe_dir=None):
     (one still per scene) to keyframe_dir for the reviewer. Returns (video path, [keyframe paths])."""
     out = Path(out)
     html_file = BRAND / f"_reel-{out.parent.name}.html"
-    html_file.write_text(page(s), encoding="utf-8")
+    html = page(s)
+    html_file.write_text(html, encoding="utf-8")
+    silent = out.with_name(out.stem + "-video.mp4")
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     cmd = [ffmpeg, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
-           # No audio track at all: with even a silent track Instagram locks it in as "original audio", and the
-           # owner could not swap in a sound afterwards.
            "-an", "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
-           "-movflags", "+faststart", str(out)]
+           "-movflags", "+faststart", str(silent)]
     def open_page():
         e = _Edge()
         e.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
@@ -592,4 +619,5 @@ def make(s, out, keyframe_dir=None):
         if proc and proc.poll() is None:
             proc.kill()
         html_file.unlink(missing_ok=True)
+    add_sound(s, html, silent, out)
     return out, sorted(keys, key=lambda k: k.name)
