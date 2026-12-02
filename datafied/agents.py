@@ -154,8 +154,9 @@ Hashtags: 4 to 6, lowercase, relevant, no '#' prefix in the list."""
     return result["caption"].strip(), [h.strip().lstrip("#").lower() for h in result["hashtags"] if h.strip()]
 
 
-def review(slide_paths, facts, caption):
-    """Independent final check. Returns (approved, [issues])."""
+def review(slide_paths, facts, caption, note=None):
+    """Independent final check. Returns (approved, [issues]). note: extra context, e.g. that the images are
+    stills from a Reel rather than carousel slides."""
     schema = {
         "type": "object",
         "properties": {
@@ -186,6 +187,8 @@ Also copy, exactly as printed, the name and the big value on the highlight card 
 Approve only when there are no issues. List each issue concretely. If approved, issues must be empty."""
     files = "\n".join(f"Slide {i}: {p.name}" for i, p in enumerate(slide_paths, 1))
     content = f"{files}\n\nFact sheet:\n{json.dumps(facts, indent=1)}\n\nCaption:\n{caption}"
+    if note:
+        content = f"{note}\n\n{content}"
     result = _ask(instructions, content, schema, read_dir=slide_paths[0].parent)
     issues = list(result["issues"])
     # Proof the reviewer really read the images: what it transcribed must match the data.
