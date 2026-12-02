@@ -2,6 +2,7 @@
 Pages are rendered from brand/, so asset paths (fonts/, flags/) are relative to it."""
 
 import json
+import re
 from html import escape
 
 NAVY, SURFACE, INK, MINT, MUTED, TRACK = "#0B1B2B", "#12283D", "#EAF2F8", "#2EE6A6", "#8A9BB0", "rgba(234,242,248,.08)"
@@ -74,6 +75,14 @@ h2 {{ font-size: 60px; line-height: 1.1; font-weight: 800; letter-spacing: -1.5p
 .card .label b {{ color: {INK}; font-size: 30px; display: block; margin-bottom: 6px; }}
 .card .big {{ font-size: 56px; font-weight: 800; color: {MINT}; white-space: nowrap; }}
 .note {{ color: {MUTED}; font-size: 24px; margin-top: 24px; line-height: 1.4; }}
+.abbr {{ display: flex; align-items: center; justify-content: center; background: {SURFACE}; color: {INK};
+         border: 2px solid rgba(46,230,166,.35); border-radius: 8px; font-weight: 800; font-size: 20px; letter-spacing: 1px; }}
+.hero .abbr {{ font-size: 44px; border-radius: 14px; }}
+.ctx {{ background: {SURFACE}; border-radius: 28px; padding: 36px 40px; margin-bottom: 28px; }}
+.ctx span {{ display: block; color: {MINT}; font-size: 24px; font-weight: 700; letter-spacing: 2px;
+             text-transform: uppercase; margin-bottom: 14px; }}
+.ctx b {{ display: block; font-size: 34px; line-height: 1.3; margin-bottom: 14px; }}
+.ctx p {{ font-size: 32px; line-height: 1.45; color: {INK}; }}
 .group {{ color: {MINT}; font-size: 26px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 18px 0 8px; }}
 #map {{ display: block; margin: 0 auto; }}
 .legend {{ display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 30px; font-size: 24px; color: {INK}; }}
@@ -117,6 +126,9 @@ h2 {{ font-size: 60px; line-height: 1.1; font-weight: 800; letter-spacing: -1.5p
 
 
 def _flag(path, cls="flag"):
+    """A flag image, or for US states ("abbr:CA") a postal-code badge in the same slot."""
+    if path and path.startswith("abbr:"):
+        return f"<div class='abbr {cls}'>{escape(path[5:])}</div>"
     return f"<img class='{cls}' src='{escape(path)}'>" if path else "<div class='noflag'></div>"
 
 
@@ -213,6 +225,29 @@ for (const f of feats) if (COLORS[f.id] && path.area(f) < 25) {{
     return _page(kicker, body, source, page_no, total)
 
 
+def us_map(kicker, heading, count_line, colors, legend, source, page_no, total, note):
+    """colors: {2-digit state FIPS: hex}. US states from us-atlas, already in the Albers USA projection
+    (Alaska and Hawaii inset). Small states get a dot so their colour can be seen."""
+    swatches = "".join(f"<span class='sw'><i style='background:{c}'></i>{escape(l)}</span>" for l, c in legend)
+    script = f"""<script src="vendor/d3.min.js"></script><script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/us.js"></script><script>
+const COLORS = {json.dumps(colors)};
+const states = topojson.feature(US, US.objects.states).features;
+const W = 920, H = 580, svg = d3.select("#map").attr("viewBox", `0 0 ${{W}} ${{H}}`);
+const path = d3.geoPath(d3.geoIdentity().fitSize([W, H], {{type: "FeatureCollection", features: states}}));
+svg.selectAll("path").data(states).join("path").attr("d", path)
+   .attr("fill", d => COLORS[d.id] || "{NODATA}").attr("stroke", "{NAVY}").attr("stroke-width", 1.2);
+for (const f of states) if (COLORS[f.id] && path.area(f) < 120) {{
+  const [x, y] = path.centroid(f);
+  svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 7).attr("fill", COLORS[f.id]).attr("stroke", "{INK}").attr("stroke-width", 1.5);
+}}
+</script>"""
+    body = (f"<div class='head'><h2>{escape(heading)}</h2><p class='count'>{escape(count_line)}</p></div>"
+            f"<svg id='map' width='920' height='580'></svg><div class='legend'>{swatches}</div>"
+            f"<p class='note'>{escape(note)}</p>{script}")
+    return _page(kicker, body, source, page_no, total)
+
+
 def dumbbell(kicker, heading, count_line, rows, lo, hi, start_year, end_year, source, page_no, total):
     """rows: [{"label", "flag", "start", "end", "change_text"}]. Each row shows where a country was in
     start_year (hollow dot) and end_year (mint dot) on a shared axis from lo to hi."""
@@ -256,13 +291,15 @@ def world_line(kicker, heading, points, fmt, source, page_no, total, label):
     return _page(kicker, body, source, page_no, total)
 
 
-def bars(kicker, heading, count_line, rows, fmt, source, page_no, total, scale_max, world=None):
+def bars(kicker, heading, count_line, rows, fmt, source, page_no, total, scale_max, world=None, highlight=None):
     """Labelled horizontal bars without ranks: regions, income groups, a chosen set of countries.
-    rows: [{"label", "value", "flag" (optional), "sub" (optional small text)}]; the largest value is highlighted."""
+    rows: [{"label", "value", "flag" (optional), "sub" (optional small text)}]. The row labelled `highlight`
+    is highlighted, or the largest value if none is given."""
     top = max(r["value"] for r in rows)
     items = ""
     for r in rows:
-        cls = ("brow first" if r["value"] == top else "brow") + (" compact" if len(rows) > 7 else "")
+        hit = r["label"] == highlight if highlight else r["value"] == top
+        cls = ("brow first" if hit else "brow") + (" compact" if len(rows) > 7 else "")
         width = max(0.0, min(100.0, 100 * r["value"] / scale_max))
         flag = _flag(r["flag"]) if "flag" in r else ""
         sub = f"<span class='bsub'>{escape(r['sub'])}</span>" if r.get("sub") else ""
@@ -306,6 +343,27 @@ def histogram(kicker, heading, count_line, bins, fmt, source, page_no, total, ma
                 f"<div><span>Highest</span><b>{escape(hc)}</b> {escape(hv)}</div></div>")
     head = f"<div class='head'><h2>{escape(heading)}</h2><p class='count'>{escape(count_line)}</p></div>"
     return _page(kicker, head + svg + key + tail, source, page_no, total)
+
+
+def behind(kicker, measure, measures, why, source, page_no, total):
+    """"Behind the numbers": what the figure measures and why it differs between places."""
+    body = (f"<div class='head'><h2>Behind the numbers</h2></div>"
+            f"<div class='ctx'><span>What it measures</span><b>{escape(measure)}</b><p>{escape(measures)}</p></div>"
+            f"<div class='ctx'><span>Why it varies</span><p>{escape(why)}</p></div>")
+    return _page(kicker, body, source, page_no, total)
+
+
+DOTS = re.compile(r"<span class='dots'>.*?</span></div></body>", re.S)
+
+
+def renumber(pages):
+    """Rewrites the page dots after slides are added or removed."""
+    n = len(pages)
+    out = []
+    for i, html in enumerate(pages, 1):
+        dots = "".join(f"<span class='{'on' if j == i else ''}'></span>" for j in range(1, n + 1))
+        out.append(DOTS.sub(f"<span class='dots'>{dots}</span></div></body>", html))
+    return out
 
 
 def outro(kicker, line_html, source, page_no, total):
