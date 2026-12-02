@@ -1,0 +1,85 @@
+{
+ "question": "How does the US compare with other rich democracies?",
+ "measure": "Agricultural land, % of land area",
+ "unit": "%",
+ "source": "World Bank, Agricultural land (% of land area) (2024)",
+ "countries_compared": 159,
+ "entities": "countries",
+ "entity": "country",
+ "included": "The US, the rest of the G7, South Korea and Australia",
+ "world_figure": {
+  "label": "World average",
+  "value": "36.9%",
+  "year": 2023
+ },
+ "format": "us_peers",
+ "united_states": {
+  "value": "46.1%",
+  "year": 2024,
+  "rank_among_peers": 5,
+  "peers_compared": 9,
+  "rank_among_all_countries": 67
+ },
+ "peers": [
+  {
+   "rank": 22,
+   "country": "United Kingdom",
+   "value": "69.2%",
+   "year": 2024
+  },
+  {
+   "rank": 51,
+   "country": "France",
+   "value": "52.8%",
+   "year": 2024
+  },
+  {
+   "rank": 61,
+   "country": "Germany",
+   "value": "47.4%",
+   "year": 2024
+  },
+  {
+   "rank": 62,
+   "country": "Australia",
+   "value": "47.3%",
+   "year": 2024
+  },
+  {
+   "rank": 67,
+   "country": "United States",
+   "value": "46.1%",
+   "year": 2024
+  },
+  {
+   "rank": 76,
+   "country": "Italy",
+   "value": "43.6%",
+   "year": 2024
+  },
+  {
+   "rank": 135,
+   "country": "South Korea",
+   "value": "16.0%",
+   "year": 2024
+  },
+  {
+   "rank": 139,
+   "country": "Japan",
+   "value": "12.6%",
+   "year": 2024
+  },
+  {
+   "rank": 150,
+   "country": "Canada",
+   "value": "6.5%",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "United States",
+  "value": "46.1%"
+ },
+ "what_it_measures": "Land used for crops and grazing, as a share of total land area.",
+ "why_it_varies": "It is highest where grassland is used for livestock and lowest in countries covered by desert, forest or ice."
+}
