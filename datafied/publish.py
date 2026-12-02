@@ -76,3 +76,34 @@ def publish_carousel(user_id, token, image_urls, caption):
                      media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
     _wait_ready(carousel, token)
     return _call("POST", f"{user_id}/media_publish", token, creation_id=carousel)["id"]
+
+
+RUPLOAD = "https://rupload.facebook.com/ig-api-upload/v23.0/{container}"
+
+
+def upload_reel(user_id, token, video_path, caption, cover_url=None):
+    """Creates a Reel container and uploads the video file directly to Instagram (resumable upload), so the
+    video never has to be hosted anywhere public. Returns the container id once Instagram has processed it."""
+    from pathlib import Path
+    params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
+    if cover_url:
+        params["cover_url"] = cover_url
+    container = _call("POST", f"{user_id}/media", token, **params)["id"]
+    data = Path(video_path).read_bytes()
+    req = urllib.request.Request(RUPLOAD.format(container=container), data=data, method="POST", headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            result = json.load(resp)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace").replace(token, "***")
+        raise PublishError(f"Reel upload failed ({e.code}): {body}") from None
+    if not result.get("success", True):
+        raise PublishError(f"Reel upload not accepted: {result}")
+    _wait_ready(container, token, timeout=600)  # video processing takes longer than images
+    return container
+
+
+def publish_reel(user_id, token, video_path, caption, cover_url=None):
+    container = upload_reel(user_id, token, video_path, caption, cover_url)
+    return _call("POST", f"{user_id}/media_publish", token, creation_id=container)["id"]

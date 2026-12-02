@@ -20,10 +20,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import agents, checks, slides
+from . import agents, checks, reel, slides
 from .context import CONTEXT
 from .formats import FORMATS, post_scope
-from .publish import publish_carousel
+from .publish import PublishError, publish_carousel, publish_reel
 from .render import html_to_png
 from .sources import cdc, census, imf, owid, who, worldbank
 from .stories import STORIES, Story
@@ -42,6 +42,9 @@ BY_ID = {**TOPIC_BY_ID, **STORY_BY_ID}
 SLOTS = {"early": 7, "morning": 9, "late-morning": 11, "lunch": 13, "afternoon": 15, "late-afternoon": 17,
          "evening": 19, "night": 21}
 AI_SLOTS = {"late-morning", "afternoon", "evening"}
+# These slots post as a Reel: the same reviewed slides as a short video with music composed by code (music.py).
+# Reels reach people who do not follow the page yet. If a Reel fails, the slot posts the carousel instead.
+REEL_SLOTS = {"lunch", "evening"}
 US_SHARE = 0.4      # about 4 in 10 of the other posts are about the US (states, or the US next to its peers)
 SHARE_WINDOW = 10   # measured over the last 10 of those posts
 CATCH_UP_HOURS = 1            # a missed slot still posts if at most this late (slots are 2 hours apart)
@@ -511,10 +514,28 @@ def prepare(day, slot, force=None):
         report["attempts"].append(attempt)
         log(f"  {tid} ({name}): {attempt['result']}")
         if attempt["result"] == "approved":
-            return finish(out_root, report, {"topic": tid, "format": name, "scope": post_scope(topic, name),
-                                             "dir": out.relative_to(ROOT).as_posix(),
-                                             "caption": caption, "slides": len(paths)}, None)
+            post = {"topic": tid, "format": name, "scope": post_scope(topic, name),
+                    "dir": out.relative_to(ROOT).as_posix(), "caption": caption, "slides": len(paths)}
+            if slot in REEL_SLOTS:
+                post["reel"] = make_reel(paths, out, f"{day}-{slot}", report)
+            return finish(out_root, report, post, None)
     return finish(out_root, report, None, "no candidate passed caption checks and review")
+
+
+def make_reel(paths, out, seed, report):
+    """Renders the approved slides as a Reel and checks it. Returns its path, or None (then the carousel posts)."""
+    behind = len(paths) - 2  # "Behind the numbers" sits before the closing slide
+    try:
+        video = reel.make(paths, out / "reel.mp4", seed, behind_index=behind)
+        problems, info = reel.check(video, len(paths), behind)
+    except Exception as e:
+        problems, info, video = [f"render failed: {e}"], {}, None
+    report["reel"] = {"problems": problems, **info}
+    if problems:
+        log(f"  Reel not usable ({'; '.join(problems)}); this slot will post the carousel")
+        return None
+    log(f"  Reel ready: {info['seconds']}s, {info['mb']} MB")
+    return video.relative_to(ROOT).as_posix()
 
 
 def finish(out_root, report, post, failure):
@@ -547,13 +568,21 @@ def publish(day, slot):
     urls = [f"{base.rstrip('/')}/{post['dir']}/slide-{i}.jpg" for i in range(1, post["slides"] + 1)]
     if slot in SLOTS:
         wait_for_slot(day, slot)
-    media_id = publish_carousel(user_id, token, urls, post["caption"])
+    media_type = "carousel"
+    if post.get("reel") and (ROOT / post["reel"]).exists():
+        try:
+            media_id = publish_reel(user_id, token, ROOT / post["reel"], post["caption"], cover_url=urls[0])
+            media_type = "reel"
+        except PublishError as e:
+            log(f"Reel failed ({e}); publishing the carousel instead")
+    if media_type == "carousel":
+        media_id = publish_carousel(user_id, token, urls, post["caption"])
     history.append({"date": day.isoformat(), "slot": slot, "topic": post["topic"], "format": post.get("format"),
-                    "scope": post.get("scope", "world"),
+                    "scope": post.get("scope", "world"), "media_type": media_type,
                     "status": "published", "media_id": media_id,
                     "published_at": datetime.now().isoformat(timespec="seconds")})
     save_history(history)
-    log(f"Published {post['topic']} as media {media_id}")
+    log(f"Published {post['topic']} as {media_type} {media_id}")
     return 0
 
 

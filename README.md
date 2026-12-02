@@ -35,6 +35,11 @@ about AI; of the other five, about 4 in 10 are on the United States and 6 in 10 
 
 Every run saves the slides, caption, data snapshot and a full check report to `output/<date>-<slot>/`.
 
+**Reels**: the 13:00 and 19:00 posts go out as Reels. `reel.py` turns the reviewed slides (unchanged) into a
+vertical video and `music.py` composes its background music in code, so there is no copyright risk. The video
+is uploaded straight to Instagram and never stored in this repository. If the Reel fails to render, fails its
+checks (length, size, frame size) or fails to upload, that slot posts the carousel instead.
+
 ## Where it runs
 
 On the owner's always-on Windows PC. Windows Task Scheduler (task "Datafied posts", set up by
