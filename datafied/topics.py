@@ -34,10 +34,37 @@ class Topic:
         return self.unit_label or UNIT_LABEL[self.unit]
 
     @property
+    def formats(self):
+        """Post formats this topic supports (see formats.py). Region and income-group comparisons need averages,
+        so totals like GDP are left out; only indicators with a meaningful long-run trend get 'change'."""
+        out = ["ranking", "map", "distribution", "giants"]
+        if self.indicator not in WORLD_TOTALS:  # group figures are averages; sums would need different wording
+            out += ["regions", "income"]
+        if self.id in CHANGE_NOUNS:
+            out.append("change")
+        return tuple(out)
+
+    @property
     def world_label(self):
         """The World Bank's world value is a sum for totals and an average for rates."""
         return "World total" if self.indicator in WORLD_TOTALS else "World average"
 
+
+# Topics that support the "change since 2000" format, with the noun used in its headline:
+# "Where has <noun> risen the most since 2000?"
+CHANGE_NOUNS = {
+    "life-expectancy": "life expectancy", "infant-mortality": "infant mortality",
+    "under5-mortality": "child mortality", "fertility": "the birth rate per woman",
+    "urban-share": "city living", "internet-users": "internet use",
+    "mobile-subscriptions": "mobile phone use", "renewable-energy": "renewable energy",
+    "forest-area": "forest cover", "women-in-parliament": "women's share of parliament seats",
+    "electricity-access": "access to electricity", "population-65": "the share of over-65s",
+    "tertiary-enrollment": "university enrollment", "broadband": "home broadband",
+    "basic-water": "access to drinking water", "basic-sanitation": "access to sanitation",
+    "women-labor-force": "women's labor force participation", "measles-vaccination": "measles vaccination",
+    "agriculture-gdp": "farming's share of the economy", "farm-jobs": "farm employment",
+    "population-under-15": "the share of children", "co2-per-person": "CO2 emissions per person",
+}
 
 # Indicators whose world value is the sum over countries, not an average.
 WORLD_TOTALS = {"NY.GDP.MKTP.CD", "SP.POP.TOTL", "AG.LND.TOTL.K2", "IP.PAT.RESD", "IP.JRN.ARTC.SC"}
@@ -371,6 +398,14 @@ TOPICS = [
 
 BY_ID = {t.id: t for t in TOPICS}
 assert len(BY_ID) == len(TOPICS), "Duplicate topic id"
+
+
+def fmt_change(unit, d):
+    """A signed change. Percentages change by percentage points, not percent."""
+    sign = "+" if d > 0 else "−" if d < 0 else ""  # a true minus sign keeps its width next to the digits
+    if unit == "pct":
+        return f"{sign}{abs(d):.1f} pts"
+    return sign + fmt(unit, abs(d))
 
 
 def fmt(unit, v):

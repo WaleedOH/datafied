@@ -56,6 +56,35 @@ def iso2():
     return {r["id"]: r["iso2Code"].lower() for r in _country_rows()}
 
 
+def regions():
+    """ISO3 code -> World Bank region code (EAS, ECS, LCN, MEA, NAC, SAS, SSF)."""
+    return {r["id"]: r["region"]["id"] for r in _country_rows()}
+
+
+REGIONS = ["EAS", "ECS", "LCN", "MEA", "NAC", "SAS", "SSF"]
+INCOME_GROUPS = ["HIC", "UMC", "LMC", "LIC"]
+# Short names for slides; the World Bank's full names are kept in the fact sheet.
+SHORT_NAMES = {
+    "EAS": "East Asia & Pacific", "ECS": "Europe & Central Asia", "LCN": "Latin America & Caribbean",
+    "MEA": "Middle East & North Africa", "NAC": "North America", "SAS": "South Asia", "SSF": "Sub-Saharan Africa",
+    "HIC": "High income", "UMC": "Upper middle income", "LMC": "Lower middle income", "LIC": "Low income",
+}
+
+
+def aggregates(indicator, codes, start, end):
+    """World Bank's own figures for regions or income groups: {code: (official name, {year: value})}."""
+    rows = _get(f"country/{';'.join(codes)}/indicator/{indicator}?format=json&date={start}:{end}&per_page=2000")
+    # Income groups come back without an ISO3 code, only their 2-letter World Bank ids.
+    two_letter = {"XD": "HIC", "XT": "UMC", "XN": "LMC", "XM": "LIC"}
+    out = {}
+    for r in rows:
+        code = r["countryiso3code"] or two_letter.get(r["country"]["id"], r["country"]["id"])
+        name, years = out.setdefault(code, (r["country"]["value"], {}))
+        if r["value"] is not None:
+            years[int(r["date"])] = float(r["value"])
+    return out
+
+
 def series(indicator, start, end):
     """Returns (indicator name, {iso3: {year: value}}) for real countries, empty values dropped."""
     names = countries()
@@ -71,9 +100,6 @@ def series(indicator, start, end):
 
 
 def world(indicator, start, end):
-    """Most recent world-level value, as (value, year), or (None, None)."""
+    """World-level values as {year: value} (empty if the World Bank has no world figure)."""
     rows = _get(f"country/WLD/indicator/{indicator}?format=json&date={start}:{end}")
-    for r in rows:  # newest first
-        if r["value"] is not None:
-            return float(r["value"]), int(r["date"])
-    return None, None
+    return {int(r["date"]): float(r["value"]) for r in rows if r["value"] is not None}

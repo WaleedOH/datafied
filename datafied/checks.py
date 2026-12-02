@@ -8,11 +8,10 @@ Layer 5  style              banned phrases, emoji, hashtags, length
 (Layer 6, the independent reviewer agent, lives in agents.py.)
 """
 
+import json
 import re
 from dataclasses import dataclass
 from datetime import date
-
-from .topics import fmt
 
 MIN_COUNTRIES = 80
 MAX_DATA_AGE = 4  # years
@@ -60,11 +59,12 @@ def source_integrity(ds, topic):
     return out
 
 
-def history(ds, topic):
+def history(rows, topic):
+    """rows: the countries a post shows, each with value/year and prev/prev_year."""
     if topic.max_jump is None:
         return [Check("history", True, "skipped: indicator is volatile by nature")]
     flagged = []
-    for r in ds["top"] + ds["bottom"]:
+    for r in rows:
         if r["prev"] is None:
             continue
         diff = abs(r["value"] - r["prev"])
@@ -76,14 +76,13 @@ def history(ds, topic):
                   "implausible jumps: " + "; ".join(flagged))]
 
 
-def second_source(ds, topic, other):
-    """other: {iso3: {year: value}} from the independent source, or None."""
+def second_source(points, topic, other, what="shown values"):
+    """points: [{"code", "country", "value", "year"}] to verify. other: {iso3: {year: value}} or None."""
     if other is None:
         return [Check("second-source", True, "skipped: no independent source for this indicator")]
     floor = ABS_FLOOR[topic.unit]
     mismatches, missing = [], []
-    shown = ds["top"] + ds["bottom"]
-    for r in shown:
+    for r in points:
         years = other.get(r["code"], {})
         year = next((y for y in (r["year"], r["year"] - 1, r["year"] - 2) if y in years), None)
         if year is None:
@@ -94,10 +93,10 @@ def second_source(ds, topic, other):
         if diff > floor and diff / max(abs(theirs), 1e-9) > topic.tolerance:
             mismatches.append(f"{r['country']}: World Bank {r['value']:.2f} ({r['year']}) vs OWID {theirs:.2f} ({year})")
     out = [Check("second-source", not mismatches,
-                 f"{len(shown) - len(missing)} shown values agree within {topic.tolerance:.0%}" if not mismatches else
+                 f"{len(points) - len(missing)} {what} agree within {topic.tolerance:.0%}" if not mismatches else
                  "disagreement: " + "; ".join(mismatches))]
-    out.append(Check("second-source", len(missing) <= len(shown) * 0.4,
-                     f"{len(missing)} of {len(shown)} shown values not covered by OWID" +
+    out.append(Check("second-source", len(missing) <= len(points) * 0.4,
+                     f"{len(missing)} of {len(points)} {what} not covered by OWID" +
                      (f" ({', '.join(missing)})" if missing else "")))
     return out
 
@@ -105,27 +104,15 @@ def second_source(ds, topic, other):
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
-def allowed_numbers(ds, topic):
-    nums = {10.0, 5.0, 100.0, 1000.0, float(ds["total"]), float(ds["latest_year"]), topic.min_population / 1e6}
-    for r in ds["rows"]:
-        nums.update({float(r["rank"]), float(r["year"])})
-    for r in ds["top"] + ds["bottom"]:
-        nums.add(float(NUMBER.search(fmt(topic.unit, r["value"]).replace("$", "")).group().replace(",", "")))
-    if ds["world"] is not None:
-        nums.update({float(NUMBER.search(fmt(topic.unit, ds["world"])).group().replace(",", "")), float(ds["world_year"])})
-    return nums
-
-
-def caption_numbers(caption, ds, topic):
+def caption_numbers(caption, facts):
+    """Every number in the caption must appear in the fact sheet the writer was given."""
     body = re.sub(r"#\w+", "", caption)
-    allowed = allowed_numbers(ds, topic)
-    unknown = []
-    for m in NUMBER.finditer(body):
-        n = float(m.group().replace(",", ""))
-        if not any(abs(n - a) < 1e-6 for a in allowed):
-            unknown.append(m.group())
+    allowed = {float(m.group().replace(",", "")) for m in NUMBER.finditer(json.dumps(facts, ensure_ascii=False))}
+    allowed |= {5.0, 10.0}
+    unknown = [m.group() for m in NUMBER.finditer(body)
+               if not any(abs(float(m.group().replace(",", "")) - a) < 1e-6 for a in allowed)]
     return [Check("caption-numbers", not unknown,
-                  "every number in the caption matches the dataset" if not unknown else
+                  "every number in the caption matches the fact sheet" if not unknown else
                   "numbers not found in the data: " + ", ".join(unknown))]
 
 
@@ -146,8 +133,12 @@ def style(caption):
 
 
 def data_checks(ds, topic, other):
-    return source_integrity(ds, topic) + history(ds, topic) + second_source(ds, topic, other)
+    """Layers 1-3 on the ranked lists every format draws from (top 10 and bottom 5)."""
+    shown = ds["top"] + ds["bottom"]
+    return source_integrity(ds, topic) + history(shown, topic) + second_source(shown, topic, other)
 
 
-def caption_checks(caption, ds, topic):
-    return caption_numbers(caption, ds, topic) + style(caption)
+def caption_checks(caption, facts):
+    return caption_numbers(caption, facts) + style(caption)
+
+

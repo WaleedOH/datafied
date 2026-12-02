@@ -13,7 +13,10 @@ $Log = Join-Path $Repo ("logs\" + (Get-Date -Format "yyyy-MM-dd") + ".log")
 Start-Transcript -Path $Log -Append | Out-Null
 
 function Push-Changes($message) {
-    git -C $Repo add -A
+    # Only post artifacts, never code: a run must not publish half-finished edits.
+    foreach ($p in "output", "data", "brand/flags") {
+        if (Test-Path (Join-Path $Repo $p)) { git -C $Repo add -A -- $p }
+    }
     git -C $Repo diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
         git -C $Repo commit -q -m $message

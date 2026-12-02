@@ -65,25 +65,40 @@ def _ask(instructions, content, schema, read_dir=None):
     return result["structured_output"]
 
 
-def choose_topic(candidates, previous_theme):
-    """candidates: [{"id", "title", "theme", "days_since_posted", "preview"}]. Returns (id, reason)."""
+def choose_post(candidates, previous_theme):
+    """candidates: [{"id", "question", "measure", "theme", "days_since_posted", "highest", "lowest",
+    "formats": {name: what it would show}}]. Returns (topic id, format, reason)."""
     schema = {
         "type": "object",
-        "properties": {"topic_id": {"type": "string"}, "reason": {"type": "string"}},
-        "required": ["topic_id", "reason"],
+        "properties": {"topic_id": {"type": "string"}, "format": {"type": "string"}, "reason": {"type": "string"}},
+        "required": ["topic_id", "format", "reason"],
         "additionalProperties": False,
     }
-    instructions = ("You are the editor of Datafied, an Instagram page that publishes one data ranking a day. "
-                    "Choose the candidate most likely to interest a general international audience today: "
-                    "clear, surprising or relatable rankings beat technical ones. Keep the feed varied: "
-                    "avoid the theme of the previous post. Prefer topics not posted recently. "
-                    "Answer with one candidate id and a one-sentence reason.")
+    instructions = """You are the editor of Datafied, an Instagram page that publishes data visuals about the world.
+Pick one topic and the one format that tells its story best.
+
+Topic: choose what will interest a general international audience: clear, surprising or relatable beats technical.
+Keep the feed varied: avoid the theme of the previous post, and prefer topics not posted recently.
+
+Format: choose by what the data actually shows, not by rotation. Each topic lists only the formats its data supports,
+with a summary of what each would show. Guidance:
+- map: when the story is geographic (clear clusters by continent or region)
+- regions: when regions differ sharply and the regional contrast is the point
+- income: when the gap between rich and poor countries is the point
+- change: when the long-run trend since 2000 is the most striking thing
+- distribution: when most countries bunch together, or a few outliers stand far apart
+- giants: when the most populous countries tell a relatable story
+- ranking: when the extremes and the order of countries are the story
+
+Answer with one topic id, one of its listed formats, and a one-sentence reason."""
     content = f"Previous post's theme: {previous_theme}\n\nCandidates:\n{json.dumps(candidates, indent=1)}"
     result = _ask(instructions, content, schema)
-    ids = {c["id"] for c in candidates}
-    if result["topic_id"] not in ids:
+    by_id = {c["id"]: c for c in candidates}
+    if result["topic_id"] not in by_id:
         raise AgentError(f"Editor chose unknown topic {result['topic_id']!r}")
-    return result["topic_id"], result["reason"]
+    if result["format"] not in by_id[result["topic_id"]]["formats"]:
+        raise AgentError(f"Editor chose format {result['format']!r}, not available for {result['topic_id']}")
+    return result["topic_id"], result["format"], result["reason"]
 
 
 def write_caption(facts, feedback=None):
@@ -101,11 +116,15 @@ def write_caption(facts, feedback=None):
 
 {VOICE}
 
+The fact sheet's "format" says what the post shows (a ranking, a world map, change since 2000, world regions,
+income groups, the spread of all countries, or the 10 most populous countries). Write for that format.
+
 Structure:
-1. One line restating the question on the cover.
-2. Two or three short sentences with the key facts: the #1 country, the world figure if given (call it exactly
-   what its label says: a "World total" is not an average), the lowest country.
-3. One short line inviting comments, e.g. asking where the reader's country ranks.
+1. One line restating the question on the cover ("question" in the fact sheet).
+2. Two or three short sentences with the key facts the post shows, e.g. the leader and the lowest, the biggest
+   change, or the gap between groups. If you mention the world figure, call it exactly what its label says:
+   a "World total" is not an average.
+3. One short line inviting comments, e.g. asking where the reader's country stands.
 Do not write a source line; it is added automatically.
 
 Numbers: use only numbers that appear in the fact sheet, written exactly as formatted there.
@@ -124,12 +143,11 @@ def review(slide_paths, facts, caption):
     schema = {
         "type": "object",
         "properties": {
-            "slide2_first_row": {"type": "string"},
-            "slide3_last_row": {"type": "string"},
+            "cover_card": {"type": "string"},
             "approved": {"type": "boolean"},
             "issues": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["slide2_first_row", "slide3_last_row", "approved", "issues"],
+        "required": ["cover_card", "approved", "issues"],
         "additionalProperties": False,
     }
     instructions = """You are the final fact-checker for Datafied, an Instagram data page. Nothing is published unless you approve it.
@@ -138,15 +156,15 @@ First open every slide image listed below with the Read tool and look at it care
 Then compare the slides and caption against the fact sheet, which is the ground truth. Reject the post if any of these is true:
 - any number, country name, rank, year or unit on a slide or in the caption differs from the fact sheet
 - a unit label contradicts the measure (e.g. "US$" shown for a value the fact sheet gives in international $)
-- the ranking order on a slide is wrong, or a bar length clearly contradicts its value
+- the order on a slide is wrong, or a bar length, dot position, map colour or legend clearly contradicts the values
+- a chart could mislead: e.g. a map legend that does not match the colours, or a chart missing its scale or labels
 - a headline or caption claims more than the data shows, or implies a cause the data does not show
 - text is cut off, overlaps, or is unreadable
 - the source is missing or wrong
 - the tone is sensational, mocking, or insensitive toward any country or group
 - the caption reads like generic AI marketing copy
 
-Also copy, exactly as printed on the images, the first row of slide 2 and the last row of slide 3
-(country name and value), into slide2_first_row and slide3_last_row.
+Also copy, exactly as printed, the name and the big value on the highlight card of slide 1 into cover_card.
 
 Approve only when there are no issues. List each issue concretely. If approved, issues must be empty."""
     files = "\n".join(f"Slide {i}: {p.name}" for i, p in enumerate(slide_paths, 1))
@@ -154,10 +172,9 @@ Approve only when there are no issues. List each issue concretely. If approved, 
     result = _ask(instructions, content, schema, read_dir=slide_paths[0].parent)
     issues = list(result["issues"])
     # Proof the reviewer really read the images: what it transcribed must match the data.
-    first, last = facts["highest_10"][0], facts["lowest_5"][-1]
-    for field, row in (("slide2_first_row", first), ("slide3_last_row", last)):
-        seen = result[field].replace(" ", "")
-        if row["country"].replace(" ", "") not in seen or row["value"].replace(" ", "") not in seen:
-            issues.append(f"Reviewer transcription mismatch for {field}: saw {result[field]!r}, "
-                          f"expected {row['country']} {row['value']}")
+    seen = result["cover_card"].replace(" ", "")
+    expected = facts["cover"]
+    if expected["country"].replace(" ", "") not in seen or expected["value"].replace(" ", "") not in seen:
+        issues.append(f"Reviewer transcription mismatch: saw {result['cover_card']!r}, "
+                      f"expected {expected['country']} {expected['value']}")
     return result["approved"] and not issues, issues

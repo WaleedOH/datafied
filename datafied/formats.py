@@ -1,0 +1,565 @@
+"""Post formats. Each format turns a checked dataset into a fact sheet (the only numbers the writer may use),
+extra guardrail checks, the slide pages, a fallback caption, and a one-line hint the editor uses to pick
+the format that fits the data best.
+
+ranking       cover, top 10, bottom 5 with the world figure, outro
+map           cover, world map coloured in five bins, highest and lowest 5, outro
+change        cover, the 10 biggest moves since 2000 (dumbbell chart), the world trend line, outro
+regions       cover, the 7 World Bank regions, the top country in each region, outro
+income        cover, the 4 income groups, highest and lowest 5, outro
+distribution  cover, histogram of all countries with the world average marked, highest and lowest 5, outro
+giants        cover, the 10 most populous countries, outro
+"""
+
+import re
+from pathlib import Path
+
+from . import checks, slides
+from .flags import flag_file
+from .sources import worldbank
+from .topics import CHANGE_NOUNS, fmt, fmt_change
+
+START_YEARS = (2000, 2001, 2002)   # the "change" baseline: first available of these
+MIN_START_COUNTRIES = 80
+MAP_IDS = set(re.findall(r'"id":"([A-Z0-9-]+)"',
+                         (Path(__file__).resolve().parent.parent / "brand" / "vendor" / "world.js").read_text(encoding="utf-8")))
+MAP_IDS.add("XKX")  # Kosovo is "KOS" in Natural Earth, aliased in the map script
+
+
+def years_label(rows):
+    years = sorted({r["year"] for r in rows})
+    return str(years[0]) if len(years) == 1 else f"{years[0]}-{years[-1]}"
+
+
+def _common(topic, ds, rows):
+    f = lambda v: fmt(topic.unit, v)
+    return {
+        "question": re.sub(r"<[^>]+>", "", topic.title_html),
+        "measure": topic.subtitle,
+        "unit": topic.unit_text or topic.subtitle,
+        "source": f"{worldbank.SOURCE_NAME}, {ds['indicator_name']} ({years_label(rows)})",
+        "countries_compared": ds["total"],
+        "included": f"Countries with at least {topic.min_population / 1e6:g} million people and recent data",
+        "world_figure": None if ds["world"] is None else
+            {"label": topic.world_label, "value": f(ds["world"]), "year": ds["world_year"]},
+    }
+
+
+def _entry(topic, r):
+    return {"rank": r["rank"], "country": r["country"], "value": fmt(topic.unit, r["value"]), "year": r["year"]}
+
+
+def _hero(topic, r, value=None, unit=None, badge="#1"):
+    return {"country": r["country"], "flag": flag_file(r["iso2"]), "badge": badge,
+            "value": value or fmt(topic.unit, r["value"]),
+            "unit": unit if unit is not None else ("" if topic.unit in ("pct", "count", "area") else topic.unit_text)}
+
+
+def _rows(rs):
+    return [{"rank": r["rank"], "label": r["country"], "value": r["value"], "flag": flag_file(r["iso2"])} for r in rs]
+
+
+def _count(topic, ds):
+    return f"Out of {ds['total']} countries with at least {topic.min_population / 1e6:g} million people"
+
+
+OUTRO = "Where does <span class='hl'>your country</span> rank?"
+
+
+# ---------- ranking ----------
+
+class Ranking:
+    name = "ranking"
+    description = "Top 10 and bottom 5 list with bars"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        return []
+
+    @staticmethod
+    def facts(topic, ds):
+        facts = _common(topic, ds, ds["top"] + ds["bottom"])
+        facts.update(format="ranking", highest_10=[_entry(topic, r) for r in ds["top"]],
+                     lowest_5=[_entry(topic, r) for r in ds["bottom"]])
+        facts["cover"] = {"country": ds["top"][0]["country"], "value": facts["highest_10"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        source = f"{worldbank.SOURCE_NAME} ({years_label(ds['top'] + ds['bottom'])})"
+        scale = max(r["value"] for r in ds["top"])
+        world = None if ds["world"] is None else (f"<b>{topic.world_label}</b>{ds['world_year']}", f(ds["world"]))
+        return [
+            slides.cover(topic.theme, topic.title_html, topic.subtitle, _hero(topic, ds["top"][0]), source, 1, 4),
+            slides.ranking(topic.theme, topic.top_heading, _count(topic, ds), _rows(ds["top"]), f, source, 2, 4, scale),
+            slides.ranking(topic.theme, topic.bottom_heading, _count(topic, ds), _rows(ds["bottom"]), f, source, 3, 4,
+                           scale, highlight_first=False, world=world),
+            slides.outro(topic.theme, OUTRO, source, 4, 4),
+        ]
+
+    @staticmethod
+    def template(facts):
+        top, low = facts["highest_10"][0], facts["lowest_5"][-1]
+        body = f"{top['country']} ranks first at {top['value']}."
+        if facts["world_figure"]:
+            body += f" The {facts['world_figure']['label'].lower()} is {facts['world_figure']['value']}."
+        body += f" {low['country']} ranks last of the {facts['countries_compared']} countries compared, at {low['value']}."
+        return f"{facts['question']}\n\n{body}\n\nWhere does your country rank?"
+
+
+# ---------- map ----------
+
+def _bins(topic, values):
+    """Five quantile bins. Returns thresholds and legend labels printed with the topic's format."""
+    vs = sorted(values)
+    cuts = [vs[int(len(vs) * q / 5)] for q in range(1, 5)]
+    cuts = sorted(set(cuts))
+    f = lambda v: fmt(topic.unit, v)
+    labels = [f"Under {f(cuts[0])}"] + [f"{f(a)} to {f(b)}" for a, b in zip(cuts, cuts[1:])] + [f"{f(cuts[-1])} and up"]
+    return cuts, labels
+
+
+def _bin(v, cuts):
+    return sum(v >= c for c in cuts)
+
+
+class Map:
+    name = "map"
+    description = "World map coloured by value, then highest and lowest 5"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        missing = [r["country"] for r in ds["rows"] if r["code"] not in MAP_IDS]
+        ok = len(missing) <= len(ds["rows"]) * 0.03
+        return [checks.Check("map", ok, f"{len(ds['rows']) - len(missing)} of {len(ds['rows'])} countries on the map"
+                             + (f" (missing: {', '.join(missing[:8])})" if missing else ""))]
+
+    @staticmethod
+    def facts(topic, ds):
+        facts = _common(topic, ds, ds["rows"])
+        cuts, labels = _bins(topic, [r["value"] for r in ds["rows"]])
+        facts.update(format="map", map_legend=labels, highest_5=[_entry(topic, r) for r in ds["top"][:5]],
+                     lowest_5=[_entry(topic, r) for r in ds["bottom"]])
+        facts["cover"] = {"country": ds["top"][0]["country"], "value": facts["highest_5"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        source = f"{worldbank.SOURCE_NAME} ({years_label(ds['rows'])})"
+        cuts, labels = _bins(topic, [r["value"] for r in ds["rows"]])
+        scale_colors = slides.MAP_SCALE[-len(labels):]
+        colors = {r["code"]: scale_colors[_bin(r["value"], cuts)] for r in ds["rows"]}
+        note = (f"Grey: no recent data, or under {topic.min_population / 1e6:g} million people. "
+                "Small countries are shown as dots.")
+        scale = max(r["value"] for r in ds["top"])
+        return [
+            slides.cover(topic.theme, topic.title_html, topic.subtitle, _hero(topic, ds["top"][0]), source, 1, 4,
+                         swipe="Swipe for the map →"),
+            slides.world_map(topic.theme, topic.subtitle, _count(topic, ds), colors,
+                             list(zip(labels, scale_colors)), source, 2, 4, note),
+            slides.two_lists(topic.theme, [("Highest", _rows(ds["top"][:5]), True), ("Lowest", _rows(ds["bottom"]), False)],
+                             _count(topic, ds), f, source, 3, 4, scale),
+            slides.outro(topic.theme, OUTRO, source, 4, 4),
+        ]
+
+    @staticmethod
+    def template(facts):
+        top, low = facts["highest_5"][0], facts["lowest_5"][-1]
+        body = f"{top['country']} has the highest value on the map, at {top['value']}."
+        if facts["world_figure"]:
+            body += f" The {facts['world_figure']['label'].lower()} is {facts['world_figure']['value']}."
+        body += f" {low['country']} has the lowest, at {low['value']}."
+        return f"{facts['question']}\n\n{body}\n\nWhere does your country fall on the map?"
+
+
+# ---------- change since 2000 ----------
+
+def _movers(topic, ds):
+    """Countries with a baseline value, the direction the world moved, and the 10 biggest moves that way."""
+    have = [r for r in ds["rows"] if r["start"] is not None]
+    ws = ds["world_series"]
+    w0 = next((ws[y] for y in START_YEARS if y in ws), None)
+    if w0 is not None and ds["world"] is not None and ds["world"] != w0:
+        rising = ds["world"] > w0
+    else:
+        diffs = sorted(r["value"] - r["start"] for r in have)
+        rising = bool(diffs) and diffs[len(diffs) // 2] > 0
+    have.sort(key=lambda r: r["value"] - r["start"], reverse=rising)
+    movers = [r for r in have if (r["value"] - r["start"] > 0) == rising][:10]
+    return have, movers, rising
+
+
+def _start_year(ds):
+    years = [r["start_year"] for r in ds["rows"] if r["start_year"]]
+    return min(years) if years else START_YEARS[0]
+
+
+class Change:
+    name = "change"
+    description = "Biggest changes since 2000 (dumbbell chart) and the world trend line"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        have, movers, _ = _movers(topic, ds)
+        out = [checks.Check("change", len(have) >= MIN_START_COUNTRIES,
+                            f"{len(have)} countries have a {START_YEARS[0]}-{START_YEARS[-1]} baseline (minimum {MIN_START_COUNTRIES})"),
+               checks.Check("change", len(movers) == 10, f"{len(movers)} countries moved in the world's direction")]
+        out += checks.history(movers, topic)
+        baseline = [{"code": r["code"], "country": r["country"], "value": r["start"], "year": r["start_year"]} for r in movers]
+        out += checks.second_source(movers, topic, other, "latest values of the movers")
+        out += checks.second_source(baseline, topic, other, "baseline values of the movers")
+        return out
+
+    @staticmethod
+    def facts(topic, ds):
+        have, movers, rising = _movers(topic, ds)
+        y0 = _start_year(ds)
+        facts = _common(topic, ds, movers)
+        facts["question"] = Change.title(topic, ds, rising, plain=True)
+        facts["source"] = f"{worldbank.SOURCE_NAME}, {ds['indicator_name']} ({y0}-{ds['latest_year']})"
+        ws = ds["world_series"]
+        # The world line starts at the first world figure from the baseline year on (some begin later than 2000).
+        w0 = next(((y, ws[y]) for y in sorted(ws) if y >= y0), None)
+        facts.update(
+            format="change", direction="rise" if rising else "fall", period=f"{y0} to {ds['latest_year']}",
+            countries_compared=len(have),
+            biggest_moves=[{"country": r["country"], "from": fmt(topic.unit, r["start"]), "from_year": r["start_year"],
+                            "to": fmt(topic.unit, r["value"]), "to_year": r["year"],
+                            "change": fmt_change(topic.unit, r["value"] - r["start"])} for r in movers],
+            world_trend=None if not (w0 and ds["world"] is not None) else
+                {"from": fmt(topic.unit, w0[1]), "from_year": w0[0], "to": fmt(topic.unit, ds["world"]),
+                 "to_year": ds["world_year"], "change": fmt_change(topic.unit, ds["world"] - w0[1])},
+        )
+        facts["cover"] = {"country": movers[0]["country"], "value": facts["biggest_moves"][0]["change"]}
+        return facts
+
+    @staticmethod
+    def title(topic, ds, rising, plain=False):
+        noun = CHANGE_NOUNS[topic.id]
+        verb = "risen" if rising else "fallen"
+        y0 = _start_year(ds)
+        html = f"Where has {noun} <span class='hl'>{verb}</span> the most since {y0}?"
+        return re.sub(r"<[^>]+>", "", html) if plain else html
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        have, movers, rising = _movers(topic, ds)
+        y0, y1 = _start_year(ds), ds["latest_year"]
+        source = f"{worldbank.SOURCE_NAME} ({y0}-{y1})"
+        top = movers[0]
+        hero = _hero(topic, top, value=facts["biggest_moves"][0]["change"],
+                     unit=f"{facts['biggest_moves'][0]['from']} → {facts['biggest_moves'][0]['to']}",
+                     badge="Biggest rise" if rising else "Biggest fall")
+        vals = [v for r in movers for v in (r["start"], r["value"])]
+        lo, hi = min(vals), max(vals)
+        pad = (hi - lo) * 0.05 or 1
+        rows = [{"label": r["country"], "flag": flag_file(r["iso2"]), "start": r["start"], "end": r["value"],
+                 "change_text": m["change"]} for r, m in zip(movers, facts["biggest_moves"])]
+        heading = f"Biggest {'rises' if rising else 'falls'}"
+        count = f"Out of {len(have)} countries with data for both years"
+        pages = [
+            slides.cover(topic.theme, Change.title(topic, ds, rising), topic.subtitle, hero, source, 1, 4,
+                         swipe="Swipe for the biggest changes →"),
+            slides.dumbbell(topic.theme, heading, count, rows, lo - pad, hi + pad, y0, y1, source, 2, 4),
+        ]
+        points = sorted((y, v) for y, v in ds["world_series"].items() if y >= y0)
+        if facts["world_trend"] and len(points) >= 5:
+            pages.append(slides.world_line(topic.theme, "And the world as a whole", points,
+                                           lambda v: fmt(topic.unit, v), source, 3, 4, topic.subtitle))
+        else:
+            pages.append(slides.ranking(topic.theme, topic.top_heading + f" in {y1}", _count(topic, ds),
+                                        _rows(ds["top"]), lambda v: fmt(topic.unit, v), source, 3, 4,
+                                        max(r["value"] for r in ds["top"])))
+        pages.append(slides.outro(topic.theme, OUTRO, source, 4, 4))
+        return pages
+
+    @staticmethod
+    def template(facts):
+        m = facts["biggest_moves"][0]
+        body = (f"{m['country']} moved the most, from {m['from']} in {m['from_year']} to {m['to']} in {m['to_year']} "
+                f"({m['change']}).")
+        if facts["world_trend"]:
+            w = facts["world_trend"]
+            body += f" Worldwide, the figure went from {w['from']} to {w['to']}."
+        return f"{facts['question']}\n\n{body}\n\nHow has your country changed?"
+
+
+# ---------- regions and income groups (World Bank's own aggregates) ----------
+
+def _groups(ds, codes):
+    return [ds["groups"][c] for c in codes if c in ds["groups"]]
+
+
+def _group_checks(topic, ds, codes, label):
+    found = _groups(ds, codes)
+    lo, hi = topic.value_range
+    bad = [g["name"] for g in found if not lo <= g["value"] <= hi]
+    stale = [g["name"] for g in found if g["year"] < ds["latest_year"] - RECENT]
+    return [checks.Check(label, len(found) == len(codes), f"{len(found)} of {len(codes)} {label} figures available"),
+            checks.Check(label, not bad, "group values inside plausible range" if not bad else f"out of range: {bad}"),
+            checks.Check(label, not stale, "group figures are recent" if not stale else f"old figures: {stale}")]
+
+
+RECENT = 2
+GROUP_NOTE = "World Bank figures for each group, covering all its countries."
+
+
+def _group_entry(topic, g):
+    return {"group": g["official"], "value": fmt(topic.unit, g["value"]), "year": g["year"]}
+
+
+def _group_hero(topic, g, badge):
+    return {"country": g["name"], "flag": None, "badge": badge, "value": fmt(topic.unit, g["value"]),
+            "unit": "" if topic.unit in ("pct", "count", "area") else topic.unit_text}
+
+
+def _world_card(topic, ds):
+    return None if ds["world"] is None else (f"<b>{topic.world_label}</b>{ds['world_year']}", fmt(topic.unit, ds["world"]))
+
+
+class Regions:
+    name = "regions"
+    description = "Bar chart of the 7 world regions, then the top country in each region"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        return _group_checks(topic, ds, worldbank.REGIONS, "regions")
+
+    @staticmethod
+    def hint(topic, ds):
+        gs = sorted(_groups(ds, worldbank.REGIONS), key=lambda g: g["value"], reverse=True)
+        return f"Highest region {gs[0]['name']} {fmt(topic.unit, gs[0]['value'])}, lowest {gs[-1]['name']} {fmt(topic.unit, gs[-1]['value'])}"
+
+    @staticmethod
+    def leaders(ds):
+        best = {}
+        for r in ds["rows"]:  # rows are sorted high to low, so the first per region is its leader
+            best.setdefault(r["region"], r)
+        return [best[c] for c in worldbank.REGIONS if c in best]
+
+    @staticmethod
+    def facts(topic, ds):
+        gs = sorted(_groups(ds, worldbank.REGIONS), key=lambda g: g["value"], reverse=True)
+        facts = _common(topic, ds, gs)
+        facts.update(format="regions", included=GROUP_NOTE, regions=[_group_entry(topic, g) for g in gs],
+                     top_country_per_region=[{"region": worldbank.SHORT_NAMES[r["region"]], **_entry(topic, r)}
+                                             for r in Regions.leaders(ds)])
+        facts["cover"] = {"country": gs[0]["name"], "value": facts["regions"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        gs = sorted(_groups(ds, worldbank.REGIONS), key=lambda g: g["value"], reverse=True)
+        source = f"{worldbank.SOURCE_NAME} ({years_label(gs)})"
+        leaders = sorted(Regions.leaders(ds), key=lambda r: r["value"], reverse=True)
+        return [
+            slides.cover(topic.theme, topic.title_html, "By world region: " + topic.subtitle,
+                         _group_hero(topic, gs[0], "Top region"), source, 1, 4, swipe="Swipe for every region →"),
+            slides.bars(topic.theme, "By region", GROUP_NOTE, [{"label": g["name"], "value": g["value"]} for g in gs],
+                        f, source, 2, 4, max(g["value"] for g in gs), world=_world_card(topic, ds)),
+            slides.bars(topic.theme, "Top country in each region", _count(topic, ds),
+                        [{"label": r["country"], "value": r["value"], "flag": flag_file(r["iso2"]),
+                          "sub": worldbank.SHORT_NAMES[r["region"]]} for r in leaders],
+                        f, source, 3, 4, max(r["value"] for r in leaders)),
+            slides.outro(topic.theme, "How does <span class='hl'>your region</span> compare?", source, 4, 4),
+        ]
+
+    @staticmethod
+    def template(facts):
+        top, low = facts["regions"][0], facts["regions"][-1]
+        body = f"{top['group']} has the highest figure, at {top['value']}. {low['group']} has the lowest, at {low['value']}."
+        if facts["world_figure"]:
+            body += f" The {facts['world_figure']['label'].lower()} is {facts['world_figure']['value']}."
+        return f"{facts['question']}\n\n{body}\n\nHow does your region compare?"
+
+
+class Income:
+    name = "income"
+    description = "Bar chart comparing high, upper-middle, lower-middle and low income countries"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        return _group_checks(topic, ds, worldbank.INCOME_GROUPS, "income groups")
+
+    @staticmethod
+    def hint(topic, ds):
+        g = ds["groups"]
+        return f"High income {fmt(topic.unit, g['HIC']['value'])} vs low income {fmt(topic.unit, g['LIC']['value'])}"
+
+    @staticmethod
+    def facts(topic, ds):
+        gs = _groups(ds, worldbank.INCOME_GROUPS)
+        facts = _common(topic, ds, gs)
+        facts["question"] = "How do rich and poor countries compare?"
+        top = max(gs, key=lambda g: g["value"])
+        facts.update(format="income", included=GROUP_NOTE, income_groups=[_group_entry(topic, g) for g in gs],
+                     highest_5=[_entry(topic, r) for r in ds["top"][:5]], lowest_5=[_entry(topic, r) for r in ds["bottom"]])
+        facts["cover"] = {"country": top["name"], "value": fmt(topic.unit, top["value"])}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        gs = _groups(ds, worldbank.INCOME_GROUPS)
+        top = max(gs, key=lambda g: g["value"])
+        source = f"{worldbank.SOURCE_NAME} ({years_label(gs)})"
+        return [
+            slides.cover(topic.theme, "How do <span class='hl'>rich and poor</span> countries compare?", topic.subtitle,
+                         _group_hero(topic, top, "Highest group"), source, 1, 4, swipe="Swipe for all four groups →"),
+            slides.bars(topic.theme, "By income group", GROUP_NOTE, [{"label": g["name"], "value": g["value"]} for g in gs],
+                        f, source, 2, 4, max(g["value"] for g in gs), world=_world_card(topic, ds)),
+            slides.two_lists(topic.theme, [("Highest", _rows(ds["top"][:5]), True), ("Lowest", _rows(ds["bottom"]), False)],
+                             _count(topic, ds), f, source, 3, 4, max(r["value"] for r in ds["top"])),
+            slides.outro(topic.theme, OUTRO, source, 4, 4),
+        ]
+
+    @staticmethod
+    def template(facts):
+        g = {x["group"]: x for x in facts["income_groups"]}
+        hi, lo = facts["income_groups"][0], facts["income_groups"][-1]
+        body = f"{hi['group']} countries: {hi['value']}. {lo['group']} countries: {lo['value']}."
+        return f"{facts['question']}\n\n{body}\n\nWhere does your country fit?"
+
+
+# ---------- distribution ----------
+
+def _hist(ds, n=8):
+    vals = [r["value"] for r in ds["rows"]]
+    lo, hi = min(vals), max(vals)
+    w = (hi - lo) / n or 1
+    bins = []
+    for i in range(n):
+        a, b = lo + i * w, lo + (i + 1) * w
+        bins.append((a, b, sum(a <= v < b or (i == n - 1 and v == hi) for v in vals)))
+    return bins
+
+
+class Distribution:
+    name = "distribution"
+    description = "Histogram of how all countries spread out, with the world figure marked"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        bins = _hist(ds)
+        return [checks.Check("distribution", sum(c for *_, c in bins) == ds["total"], "every country falls in a bar")]
+
+    @staticmethod
+    def hint(topic, ds):
+        a, b, c = max(_hist(ds), key=lambda x: x[2])
+        return f"{ds['total']} countries; the largest group, {c} countries, sits between {fmt(topic.unit, a)} and {fmt(topic.unit, b)}"
+
+    @staticmethod
+    def facts(topic, ds):
+        bins = _hist(ds)
+        facts = _common(topic, ds, ds["rows"])
+        facts["question"] = f"How do {ds['total']} countries compare?"
+        facts.update(format="distribution", bars=[{"from": fmt(topic.unit, a), "to": fmt(topic.unit, b), "countries": c}
+                                                  for a, b, c in bins],
+                     highest_5=[_entry(topic, r) for r in ds["top"][:5]], lowest_5=[_entry(topic, r) for r in ds["bottom"]])
+        facts["cover"] = {"country": ds["top"][0]["country"], "value": facts["highest_5"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        source = f"{worldbank.SOURCE_NAME} ({years_label(ds['rows'])})"
+        marker = None
+        if ds["world"] is not None and topic.world_label == "World average":
+            marker = (ds["world"], f"world average ({f(ds['world'])})")
+        low, high = ds["bottom"][-1], ds["top"][0]
+        return [
+            slides.cover(topic.theme, f"How do <span class='hl'>{ds['total']} countries</span> compare?", topic.subtitle,
+                         _hero(topic, high), source, 1, 4, swipe="Swipe to see the spread →"),
+            slides.histogram(topic.theme, "Number of countries", topic.subtitle, _hist(ds), f, source, 2, 4,
+                             marker=marker, ends=((low["country"], f(low["value"])), (high["country"], f(high["value"])))),
+            slides.two_lists(topic.theme, [("Highest", _rows(ds["top"][:5]), True), ("Lowest", _rows(ds["bottom"]), False)],
+                             _count(topic, ds), f, source, 3, 4, max(r["value"] for r in ds["top"])),
+            slides.outro(topic.theme, OUTRO, source, 4, 4),
+        ]
+
+    @staticmethod
+    def template(facts):
+        top, low = facts["highest_5"][0], facts["lowest_5"][-1]
+        biggest = max(facts["bars"], key=lambda b: b["countries"])
+        body = (f"The largest group, {biggest['countries']} countries, sits between {biggest['from']} and {biggest['to']}. "
+                f"{top['country']} is highest at {top['value']}; {low['country']} is lowest at {low['value']}.")
+        return f"{facts['question']}\n\n{body}\n\nWhere does your country fall?"
+
+
+# ---------- the 10 most populous countries ----------
+
+def _giants(ds):
+    by_code = {r["code"]: r for r in ds["rows"]}
+    biggest = sorted(population().items(), key=lambda kv: -kv[1])[:10]
+    return [by_code[c] for c, _ in biggest if c in by_code]
+
+
+def population():
+    from .pipeline import population as pop  # shared cache
+    return pop()
+
+
+class Giants:
+    name = "giants"
+    description = "Bar chart of how the 10 most populous countries compare"
+
+    @staticmethod
+    def checks(topic, ds, other):
+        gs = _giants(ds)
+        return ([checks.Check("giants", len(gs) >= 9, f"{len(gs)} of the 10 most populous countries have data")]
+                + checks.history(gs, topic) + checks.second_source(gs, topic, other, "values of the 10 most populous"))
+
+    @staticmethod
+    def hint(topic, ds):
+        gs = sorted(_giants(ds), key=lambda r: r["value"], reverse=True)
+        return f"Highest {gs[0]['country']} {fmt(topic.unit, gs[0]['value'])}, lowest {gs[-1]['country']} {fmt(topic.unit, gs[-1]['value'])}"
+
+    @staticmethod
+    def facts(topic, ds):
+        gs = sorted(_giants(ds), key=lambda r: r["value"], reverse=True)
+        facts = _common(topic, ds, gs)
+        facts["question"] = "How do the world's 10 most populous countries compare?"
+        facts.update(format="giants", included="The 10 countries with the largest populations that have data",
+                     most_populous=[{"country": r["country"], "value": fmt(topic.unit, r["value"]), "year": r["year"],
+                                     "rank_among_all": r["rank"]} for r in gs])
+        facts["cover"] = {"country": gs[0]["country"], "value": facts["most_populous"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(topic, ds, facts):
+        f = lambda v: fmt(topic.unit, v)
+        gs = sorted(_giants(ds), key=lambda r: r["value"], reverse=True)
+        source = f"{worldbank.SOURCE_NAME} ({years_label(gs)})"
+        rows = [{"label": r["country"], "value": r["value"], "flag": flag_file(r["iso2"]),
+                 "sub": f"#{r['rank']} of {ds['total']}"} for r in gs]
+        return [
+            slides.cover(topic.theme, "How do the world's <span class='hl'>10 most populous</span> countries compare?",
+                         topic.subtitle, _hero(topic, gs[0], badge="Top of the 10"), source, 1, 3,
+                         swipe="Swipe for all ten →"),
+            slides.bars(topic.theme, "The 10 most populous",
+                        (f"{topic.world_label}: {f(ds['world'])} ({ds['world_year']}). " if ds["world"] is not None else "")
+                        + f"Rank shown is out of {ds['total']} countries",
+                        rows, f, source, 2, 3, max(r["value"] for r in gs)),
+            slides.outro(topic.theme, OUTRO, source, 3, 3),
+        ]
+
+    @staticmethod
+    def template(facts):
+        top, low = facts["most_populous"][0], facts["most_populous"][-1]
+        body = f"Among the 10 most populous countries, {top['country']} is highest at {top['value']} and {low['country']} is lowest at {low['value']}."
+        return f"{facts['question']}\n\n{body}\n\nWhich result surprised you?"
+
+
+# Hints for the first three formats, defined here so every format sits in one table.
+Ranking.hint = staticmethod(lambda topic, ds: f"From {ds['bottom'][-1]['country']} {fmt(topic.unit, ds['bottom'][-1]['value'])} "
+                                              f"to {ds['top'][0]['country']} {fmt(topic.unit, ds['top'][0]['value'])}")
+Map.hint = staticmethod(lambda topic, ds: f"Colours all {ds['total']} countries in five bands; shows geographic patterns")
+Change.hint = staticmethod(lambda topic, ds: (lambda f: f"Biggest move: {f['biggest_moves'][0]['country']} "
+                                                       f"{f['biggest_moves'][0]['change']} since {f['biggest_moves'][0]['from_year']}"
+                                                       + (f"; world {f['world_trend']['from']} to {f['world_trend']['to']}"
+                                                          if f['world_trend'] else ""))(Change.facts(topic, ds)))
+
+FORMATS = {f.name: f for f in (Ranking, Map, Change, Regions, Income, Distribution, Giants)}
