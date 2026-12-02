@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-11-10",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Estimated cost of the compute used for the final training run, in 2023 US$",
+ "count_line": "Out of 164 notable models with a cost estimate, in 2023 dollars",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "GPT-4.5",
+   "value": 365973638.1761425,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Feb 2025"
+  },
+  {
+   "label": "Grok 3",
+   "value": 217835545.5267339,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "xAI, Feb 2025"
+  },
+  {
+   "label": "Llama 3.1-405B",
+   "value": 52885433.95402246,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Meta AI, Jul 2024"
+  },
+  {
+   "label": "Llama 4 Behemoth (preview)",
+   "value": 44584457.412423134,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Meta AI, Apr 2025"
+  },
+  {
+   "label": "GPT-4 (Mar 2023)",
+   "value": 37334304.976625234,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Mar 2023"
+  },
+  {
+   "label": "Grok-2",
+   "value": 31599116.765243717,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "xAI, Aug 2024"
+  },
+  {
+   "label": "Nemotron-4 340B",
+   "value": 21271017.96222655,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Nvidia, Jun 2024"
+  },
+  {
+   "label": "Inflection-2",
+   "value": 13459783.783958904,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Inflection AI, Nov 2023"
+  },
+  {
+   "label": "A.X K2",
+   "value": 12400000.0,
+   "iso2": "kr",
+   "country": "South Korea",
+   "sub": "SK Telecom, Jul 2026"
+  },
+  {
+   "label": "Inflection-2.5",
+   "value": 11804593.33,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Inflection AI, Mar 2024"
+  }
+ ],
+ "period": "up to Nov 2026",
+ "total": 10
+}

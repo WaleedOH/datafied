@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models cost the most to train?",
+ "measure": "Estimated cost of the compute used for the final training run, in 2023 US$",
+ "unit": "US$",
+ "source": "Epoch AI, Estimated cost of the compute used for the final training run, in 2023 US$ (up to Nov 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-11-10",
+ "included": "Out of 164 notable models with a cost estimate, in 2023 dollars",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "GPT-4.5",
+   "value": "$366.0M",
+   "detail": "OpenAI, Feb 2025",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Grok 3",
+   "value": "$217.8M",
+   "detail": "xAI, Feb 2025",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "Llama 3.1-405B",
+   "value": "$52.9M",
+   "detail": "Meta AI, Jul 2024",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Llama 4 Behemoth (preview)",
+   "value": "$44.6M",
+   "detail": "Meta AI, Apr 2025",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "GPT-4 (Mar 2023)",
+   "value": "$37.3M",
+   "detail": "OpenAI, Mar 2023",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "Grok-2",
+   "value": "$31.6M",
+   "detail": "xAI, Aug 2024",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "Nemotron-4 340B",
+   "value": "$21.3M",
+   "detail": "Nvidia, Jun 2024",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "Inflection-2",
+   "value": "$13.5M",
+   "detail": "Inflection AI, Nov 2023",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "A.X K2",
+   "value": "$12.4M",
+   "detail": "SK Telecom, Jul 2026",
+   "flag_shown": "South Korea"
+  },
+  {
+   "rank": 10,
+   "name": "Inflection-2.5",
+   "value": "$11.8M",
+   "detail": "Inflection AI, Mar 2024",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "GPT-4.5",
+  "value": "$366.0M"
+ },
+ "what_it_measures": "Epoch AI's estimate of what the computing for a model's final training run cost, in 2023 US dollars. It leaves out staff, research experiments and data, so the full cost of a model is higher.",
+ "why_it_varies": "Cost rises with the amount of compute used and falls as chips become cheaper per operation. The largest runs use tens of thousands of chips for months."
+}

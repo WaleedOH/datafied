@@ -1,0 +1,13 @@
+Which AI models cost the most to train?
+
+The figure is Epoch AI's estimate of what the computing for a model's final training run cost, in 2023 US dollars. It does not include staff, research experiments or data, so the full cost of a model is higher.
+
+GPT-4.5 from OpenAI ranks first at $366.0M, followed by xAI's Grok 3 at $217.8M. Llama 3.1-405B from Meta AI is third at $52.9M. A.X K2 from SK Telecom is the only entry in the top 10 from outside the United States, at $12.4M. The ranking covers 164 notable models with a cost estimate.
+
+Cost goes up with the amount of compute used and goes down as chips get cheaper per operation, and the largest runs use tens of thousands of chips for months.
+
+Which model on this list surprised you?
+
+Source: Epoch AI, Estimated cost of the compute used for the final training run, in 2023 US$ (up to Nov 2026)
+
+#ai #artificialintelligence #machinelearning #llm #datavisualization #aitraining
