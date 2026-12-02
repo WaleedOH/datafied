@@ -1,0 +1,107 @@
+{
+ "question": "Where are there more phones than people?",
+ "measure": "Mobile phone subscriptions per 100 people",
+ "unit": "per 100",
+ "source": "World Bank, Mobile cellular subscriptions (per 100 people) (2022-2024)",
+ "countries_ranked": 159,
+ "included": "Countries with at least 1 million people and data from 2022 or later",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Hong Kong",
+   "value": "364.8",
+   "year": 2024
+  },
+  {
+   "rank": 2,
+   "country": "United Arab Emirates",
+   "value": "203.2",
+   "year": 2024
+  },
+  {
+   "rank": 3,
+   "country": "Libya",
+   "value": "193.0",
+   "year": 2022
+  },
+  {
+   "rank": 4,
+   "country": "Russia",
+   "value": "186.1",
+   "year": 2024
+  },
+  {
+   "rank": 5,
+   "country": "C\u00f4te d'Ivoire",
+   "value": "183.9",
+   "year": 2024
+  },
+  {
+   "rank": 6,
+   "country": "South Africa",
+   "value": "179.3",
+   "year": 2024
+  },
+  {
+   "rank": 7,
+   "country": "Japan",
+   "value": "178.4",
+   "year": 2023
+  },
+  {
+   "rank": 8,
+   "country": "Israel",
+   "value": "177.4",
+   "year": 2024
+  },
+  {
+   "rank": 9,
+   "country": "El Salvador",
+   "value": "176.5",
+   "year": 2024
+  },
+  {
+   "rank": 10,
+   "country": "Colombia",
+   "value": "174.1",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 155,
+   "country": "Central African Republic",
+   "value": "38.8",
+   "year": 2022
+  },
+  {
+   "rank": 155,
+   "country": "Papua New Guinea",
+   "value": "38.8",
+   "year": 2024
+  },
+  {
+   "rank": 157,
+   "country": "Kosovo",
+   "value": "34.5",
+   "year": 2022
+  },
+  {
+   "rank": 158,
+   "country": "Liberia",
+   "value": "32.1",
+   "year": 2022
+  },
+  {
+   "rank": 159,
+   "country": "North Korea",
+   "value": "24.1",
+   "year": 2022
+  }
+ ],
+ "world_figure": {
+  "label": "World average",
+  "value": "111.5",
+  "year": 2025
+ }
+}

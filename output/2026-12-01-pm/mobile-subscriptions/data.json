@@ -1,0 +1,1754 @@
+{
+ "indicator": "IT.CEL.SETS.P2",
+ "indicator_name": "Mobile cellular subscriptions (per 100 people)",
+ "rows": [
+  {
+   "code": "HKG",
+   "iso2": "hk",
+   "country": "Hong Kong",
+   "value": 364.848981963231,
+   "year": 2024,
+   "prev": 319.493898344345,
+   "prev_year": 2023,
+   "rank": 1
+  },
+  {
+   "code": "ARE",
+   "iso2": "ae",
+   "country": "United Arab Emirates",
+   "value": 203.206410299544,
+   "year": 2024,
+   "prev": 199.423843889179,
+   "prev_year": 2023,
+   "rank": 2
+  },
+  {
+   "code": "LBY",
+   "iso2": "ly",
+   "country": "Libya",
+   "value": 192.97309381967,
+   "year": 2022,
+   "prev": 195.117849246865,
+   "prev_year": 2021,
+   "rank": 3
+  },
+  {
+   "code": "RUS",
+   "iso2": "ru",
+   "country": "Russia",
+   "value": 186.103787309059,
+   "year": 2024,
+   "prev": 180.841776534047,
+   "prev_year": 2023,
+   "rank": 4
+  },
+  {
+   "code": "CIV",
+   "iso2": "ci",
+   "country": "C\u00f4te d'Ivoire",
+   "value": 183.875985110648,
+   "year": 2024,
+   "prev": 171.988943341282,
+   "prev_year": 2023,
+   "rank": 5
+  },
+  {
+   "code": "ZAF",
+   "iso2": "za",
+   "country": "South Africa",
+   "value": 179.336329840585,
+   "year": 2024,
+   "prev": 171.508619260428,
+   "prev_year": 2023,
+   "rank": 6
+  },
+  {
+   "code": "JPN",
+   "iso2": "jp",
+   "country": "Japan",
+   "value": 178.432441299977,
+   "year": 2023,
+   "prev": 168.602943650636,
+   "prev_year": 2022,
+   "rank": 7
+  },
+  {
+   "code": "ISR",
+   "iso2": "il",
+   "country": "Israel",
+   "value": 177.393104798636,
+   "year": 2024,
+   "prev": 153.336641345572,
+   "prev_year": 2023,
+   "rank": 8
+  },
+  {
+   "code": "SLV",
+   "iso2": "sv",
+   "country": "El Salvador",
+   "value": 176.517423814642,
+   "year": 2024,
+   "prev": 179.705636976149,
+   "prev_year": 2023,
+   "rank": 9
+  },
+  {
+   "code": "COL",
+   "iso2": "co",
+   "country": "Colombia",
+   "value": 174.094289675393,
+   "year": 2024,
+   "prev": 166.980107777443,
+   "prev_year": 2023,
+   "rank": 10
+  },
+  {
+   "code": "IRN",
+   "iso2": "ir",
+   "country": "Iran",
+   "value": 174.066388972063,
+   "year": 2024,
+   "prev": 166.279821209677,
+   "prev_year": 2023,
+   "rank": 10
+  },
+  {
+   "code": "MUS",
+   "iso2": "mu",
+   "country": "Mauritius",
+   "value": 172.68356921857,
+   "year": 2024,
+   "prev": 165.257524411348,
+   "prev_year": 2023,
+   "rank": 12
+  },
+  {
+   "code": "KOR",
+   "iso2": "kr",
+   "country": "South Korea",
+   "value": 172.520241179065,
+   "year": 2024,
+   "prev": 162.11365652794,
+   "prev_year": 2023,
+   "rank": 13
+  },
+  {
+   "code": "SGP",
+   "iso2": "sg",
+   "country": "Singapore",
+   "value": 170.78256295407,
+   "year": 2024,
+   "prev": 173.199932977376,
+   "prev_year": 2023,
+   "rank": 14
+  },
+  {
+   "code": "KWT",
+   "iso2": "kw",
+   "country": "Kuwait",
+   "value": 167.68428501222,
+   "year": 2023,
+   "prev": 168.350157565806,
+   "prev_year": 2022,
+   "rank": 15
+  },
+  {
+   "code": "BWA",
+   "iso2": "bw",
+   "country": "Botswana",
+   "value": 163.999922257361,
+   "year": 2024,
+   "prev": 179.027305378019,
+   "prev_year": 2023,
+   "rank": 16
+  },
+  {
+   "code": "GEO",
+   "iso2": "ge",
+   "country": "Georgia",
+   "value": 161.201784818537,
+   "year": 2024,
+   "prev": 155.249965068869,
+   "prev_year": 2023,
+   "rank": 17
+  },
+  {
+   "code": "THA",
+   "iso2": "th",
+   "country": "Thailand",
+   "value": 160.639312286761,
+   "year": 2024,
+   "prev": 168.642808295144,
+   "prev_year": 2023,
+   "rank": 18
+  },
+  {
+   "code": "SAU",
+   "iso2": "sa",
+   "country": "Saudi Arabia",
+   "value": 159.541370566589,
+   "year": 2024,
+   "prev": 157.775388696083,
+   "prev_year": 2023,
+   "rank": 19
+  },
+  {
+   "code": "BHR",
+   "iso2": "bh",
+   "country": "Bahrain",
+   "value": 159.536143577452,
+   "year": 2024,
+   "prev": 153.899937948583,
+   "prev_year": 2023,
+   "rank": 19
+  },
+  {
+   "code": "PAN",
+   "iso2": "pa",
+   "country": "Panama",
+   "value": 156.586507591014,
+   "year": 2023,
+   "prev": 152.062171804817,
+   "prev_year": 2022,
+   "rank": 21
+  },
+  {
+   "code": "CYP",
+   "iso2": "cy",
+   "country": "Cyprus",
+   "value": 156.218025662252,
+   "year": 2024,
+   "prev": 148.333712748344,
+   "prev_year": 2023,
+   "rank": 22
+  },
+  {
+   "code": "QAT",
+   "iso2": "qa",
+   "country": "Qatar",
+   "value": 153.612474384296,
+   "year": 2024,
+   "prev": 157.82063065065,
+   "prev_year": 2023,
+   "rank": 23
+  },
+  {
+   "code": "MAR",
+   "iso2": "ma",
+   "country": "Morocco",
+   "value": 153.057260079672,
+   "year": 2024,
+   "prev": 148.155101338402,
+   "prev_year": 2023,
+   "rank": 24
+  },
+  {
+   "code": "EST",
+   "iso2": "ee",
+   "country": "Estonia",
+   "value": 151.131825017309,
+   "year": 2024,
+   "prev": 150.195729068839,
+   "prev_year": 2023,
+   "rank": 25
+  },
+  {
+   "code": "GNB",
+   "iso2": "gw",
+   "country": "Guinea-Bissau",
+   "value": 147.197631273872,
+   "year": 2024,
+   "prev": 128.110529740092,
+   "prev_year": 2023,
+   "rank": 26
+  },
+  {
+   "code": "URY",
+   "iso2": "uy",
+   "country": "Uruguay",
+   "value": 145.501755749445,
+   "year": 2024,
+   "prev": 141.71948663565,
+   "prev_year": 2023,
+   "rank": 27
+  },
+  {
+   "code": "SWE",
+   "iso2": "se",
+   "country": "Sweden",
+   "value": 140.686673016562,
+   "year": 2024,
+   "prev": 140.265691285045,
+   "prev_year": 2023,
+   "rank": 28
+  },
+  {
+   "code": "MNG",
+   "iso2": "mn",
+   "country": "Mongolia",
+   "value": 140.670025377351,
+   "year": 2024,
+   "prev": 141.08481753135,
+   "prev_year": 2023,
+   "rank": 28
+  },
+  {
+   "code": "ARG",
+   "iso2": "ar",
+   "country": "Argentina",
+   "value": 140.234979049333,
+   "year": 2024,
+   "prev": 137.706086781571,
+   "prev_year": 2023,
+   "rank": 30
+  },
+  {
+   "code": "SVK",
+   "iso2": "sk",
+   "country": "Slovakia",
+   "value": 139.967676092657,
+   "year": 2024,
+   "prev": 138.232946210214,
+   "prev_year": 2023,
+   "rank": 31
+  },
+  {
+   "code": "SWZ",
+   "iso2": "sz",
+   "country": "Eswatini",
+   "value": 139.833459658744,
+   "year": 2024,
+   "prev": 128.399211381334,
+   "prev_year": 2023,
+   "rank": 32
+  },
+  {
+   "code": "MYS",
+   "iso2": "my",
+   "country": "Malaysia",
+   "value": 139.664651283564,
+   "year": 2024,
+   "prev": 142.7320920639,
+   "prev_year": 2023,
+   "rank": 33
+  },
+  {
+   "code": "LTU",
+   "iso2": "lt",
+   "country": "Lithuania",
+   "value": 138.728835196967,
+   "year": 2024,
+   "prev": 137.203719983084,
+   "prev_year": 2023,
+   "rank": 34
+  },
+  {
+   "code": "POL",
+   "iso2": "pl",
+   "country": "Poland",
+   "value": 138.016156588197,
+   "year": 2024,
+   "prev": 135.146301442691,
+   "prev_year": 2023,
+   "rank": 35
+  },
+  {
+   "code": "CRI",
+   "iso2": "cr",
+   "country": "Costa Rica",
+   "value": 136.024511151268,
+   "year": 2024,
+   "prev": 133.527658761832,
+   "prev_year": 2023,
+   "rank": 36
+  },
+  {
+   "code": "ARM",
+   "iso2": "am",
+   "country": "Armenia",
+   "value": 134.88694751567,
+   "year": 2024,
+   "prev": 134.519957069953,
+   "prev_year": 2023,
+   "rank": 37
+  },
+  {
+   "code": "UKR",
+   "iso2": "ua",
+   "country": "Ukraine",
+   "value": 133.38012811971,
+   "year": 2023,
+   "prev": 120.261144906234,
+   "prev_year": 2022,
+   "rank": 38
+  },
+  {
+   "code": "CHL",
+   "iso2": "cl",
+   "country": "Chile",
+   "value": 132.660408764665,
+   "year": 2024,
+   "prev": 135.871118507277,
+   "prev_year": 2023,
+   "rank": 39
+  },
+  {
+   "code": "ITA",
+   "iso2": "it",
+   "country": "Italy",
+   "value": 132.575141676252,
+   "year": 2024,
+   "prev": 131.871674517747,
+   "prev_year": 2023,
+   "rank": 40
+  },
+  {
+   "code": "LKA",
+   "iso2": "lk",
+   "country": "Sri Lanka",
+   "value": 132.548743018664,
+   "year": 2024,
+   "prev": 142.277402587724,
+   "prev_year": 2023,
+   "rank": 41
+  },
+  {
+   "code": "CHN",
+   "iso2": "cn",
+   "country": "China",
+   "value": 131.753932036803,
+   "year": 2024,
+   "prev": 128.247014127486,
+   "prev_year": 2023,
+   "rank": 42
+  },
+  {
+   "code": "BLR",
+   "iso2": "by",
+   "country": "Belarus",
+   "value": 131.123016605614,
+   "year": 2024,
+   "prev": 128.979176539764,
+   "prev_year": 2023,
+   "rank": 43
+  },
+  {
+   "code": "SVN",
+   "iso2": "si",
+   "country": "Slovenia",
+   "value": 130.86090177123,
+   "year": 2024,
+   "prev": 129.227963043737,
+   "prev_year": 2023,
+   "rank": 44
+  },
+  {
+   "code": "ESP",
+   "iso2": "es",
+   "country": "Spain",
+   "value": 130.260997343256,
+   "year": 2024,
+   "prev": 127.715490236713,
+   "prev_year": 2023,
+   "rank": 45
+  },
+  {
+   "code": "NZL",
+   "iso2": "nz",
+   "country": "New Zealand",
+   "value": 130.093457083544,
+   "year": 2024,
+   "prev": 126.854978584281,
+   "prev_year": 2023,
+   "rank": 46
+  },
+  {
+   "code": "CHE",
+   "iso2": "ch",
+   "country": "Switzerland",
+   "value": 129.471369643132,
+   "year": 2024,
+   "prev": 130.221876609608,
+   "prev_year": 2023,
+   "rank": 47
+  },
+  {
+   "code": "DEU",
+   "iso2": "de",
+   "country": "Germany",
+   "value": 129.150921864378,
+   "year": 2024,
+   "prev": 124.662572774586,
+   "prev_year": 2023,
+   "rank": 48
+  },
+  {
+   "code": "NLD",
+   "iso2": "nl",
+   "country": "Netherlands",
+   "value": 128.538765867661,
+   "year": 2024,
+   "prev": 125.272736960305,
+   "prev_year": 2023,
+   "rank": 49
+  },
+  {
+   "code": "VNM",
+   "iso2": "vn",
+   "country": "Vietnam",
+   "value": 127.606471743496,
+   "year": 2024,
+   "prev": 130.991428667547,
+   "prev_year": 2023,
+   "rank": 50
+  },
+  {
+   "code": "KAZ",
+   "iso2": "kz",
+   "country": "Kazakhstan",
+   "value": 127.085151242164,
+   "year": 2024,
+   "prev": 127.114775212168,
+   "prev_year": 2023,
+   "rank": 51
+  },
+  {
+   "code": "DNK",
+   "iso2": "dk",
+   "country": "Denmark",
+   "value": 126.686532566268,
+   "year": 2024,
+   "prev": 126.717092547985,
+   "prev_year": 2023,
+   "rank": 52
+  },
+  {
+   "code": "PRY",
+   "iso2": "py",
+   "country": "Paraguay",
+   "value": 126.605481531224,
+   "year": 2023,
+   "prev": 128.088057269442,
+   "prev_year": 2022,
+   "rank": 53
+  },
+  {
+   "code": "CZE",
+   "iso2": "cz",
+   "country": "Czechia",
+   "value": 126.600163061009,
+   "year": 2024,
+   "prev": 126.004753501387,
+   "prev_year": 2023,
+   "rank": 53
+  },
+  {
+   "code": "TZA",
+   "iso2": "tz",
+   "country": "Tanzania",
+   "value": 126.559163217786,
+   "year": 2024,
+   "prev": 105.40028112088,
+   "prev_year": 2023,
+   "rank": 53
+  },
+  {
+   "code": "KEN",
+   "iso2": "ke",
+   "country": "Kenya",
+   "value": 126.477706000949,
+   "year": 2024,
+   "prev": 120.612416887959,
+   "prev_year": 2023,
+   "rank": 56
+  },
+  {
+   "code": "PRI",
+   "iso2": "pr",
+   "country": "Puerto Rico (US)",
+   "value": 126.426375391555,
+   "year": 2024,
+   "prev": 124.513459651582,
+   "prev_year": 2023,
+   "rank": 57
+  },
+  {
+   "code": "GMB",
+   "iso2": "gm",
+   "country": "Gambia",
+   "value": 126.243773523653,
+   "year": 2024,
+   "prev": 117.115660832998,
+   "prev_year": 2023,
+   "rank": 58
+  },
+  {
+   "code": "BEN",
+   "iso2": "bj",
+   "country": "Benin",
+   "value": 125.940873932186,
+   "year": 2024,
+   "prev": 116.036046685168,
+   "prev_year": 2023,
+   "rank": 59
+  },
+  {
+   "code": "FIN",
+   "iso2": "fi",
+   "country": "Finland",
+   "value": 125.860954798649,
+   "year": 2024,
+   "prev": 127.47302579722,
+   "prev_year": 2023,
+   "rank": 59
+  },
+  {
+   "code": "GAB",
+   "iso2": "ga",
+   "country": "Gabon",
+   "value": 125.337107593999,
+   "year": 2024,
+   "prev": 122.606627765979,
+   "prev_year": 2023,
+   "rank": 61
+  },
+  {
+   "code": "PER",
+   "iso2": "pe",
+   "country": "Peru",
+   "value": 124.623544414599,
+   "year": 2024,
+   "prev": 121.975084691173,
+   "prev_year": 2023,
+   "rank": 62
+  },
+  {
+   "code": "AUT",
+   "iso2": "at",
+   "country": "Austria",
+   "value": 124.45929984531,
+   "year": 2024,
+   "prev": 121.746207105931,
+   "prev_year": 2023,
+   "rank": 63
+  },
+  {
+   "code": "PRT",
+   "iso2": "pt",
+   "country": "Portugal",
+   "value": 124.129981203404,
+   "year": 2024,
+   "prev": 123.001507659381,
+   "prev_year": 2023,
+   "rank": 64
+  },
+  {
+   "code": "SEN",
+   "iso2": "sn",
+   "country": "Senegal",
+   "value": 123.894453697506,
+   "year": 2024,
+   "prev": 123.911572643075,
+   "prev_year": 2023,
+   "rank": 65
+  },
+  {
+   "code": "SRB",
+   "iso2": "rs",
+   "country": "Serbia",
+   "value": 123.822194984291,
+   "year": 2024,
+   "prev": 128.471147595832,
+   "prev_year": 2023,
+   "rank": 66
+  },
+  {
+   "code": "IDN",
+   "iso2": "id",
+   "country": "Indonesia",
+   "value": 122.514946500491,
+   "year": 2024,
+   "prev": 125.238194847046,
+   "prev_year": 2023,
+   "rank": 67
+  },
+  {
+   "code": "HRV",
+   "iso2": "hr",
+   "country": "Croatia",
+   "value": 121.732525659138,
+   "year": 2024,
+   "prev": 117.112604314708,
+   "prev_year": 2023,
+   "rank": 68
+  },
+  {
+   "code": "GBR",
+   "iso2": "gb",
+   "country": "United Kingdom",
+   "value": 121.643331373201,
+   "year": 2024,
+   "prev": 122.781542240418,
+   "prev_year": 2023,
+   "rank": 69
+  },
+  {
+   "code": "LVA",
+   "iso2": "lv",
+   "country": "Latvia",
+   "value": 121.262202363304,
+   "year": 2024,
+   "prev": 119.909944560018,
+   "prev_year": 2023,
+   "rank": 70
+  },
+  {
+   "code": "BIH",
+   "iso2": "ba",
+   "country": "Bosnia and Herzegovina",
+   "value": 121.232373011893,
+   "year": 2024,
+   "prev": 117.733690876159,
+   "prev_year": 2023,
+   "rank": 71
+  },
+  {
+   "code": "OMN",
+   "iso2": "om",
+   "country": "Oman",
+   "value": 120.61105087402,
+   "year": 2024,
+   "prev": 122.291457994634,
+   "prev_year": 2023,
+   "rank": 72
+  },
+  {
+   "code": "MDA",
+   "iso2": "md",
+   "country": "Moldova",
+   "value": 120.083487069521,
+   "year": 2024,
+   "prev": 129.546081439289,
+   "prev_year": 2023,
+   "rank": 73
+  },
+  {
+   "code": "ROU",
+   "iso2": "ro",
+   "country": "Romania",
+   "value": 119.804862328273,
+   "year": 2024,
+   "prev": 123.252482585042,
+   "prev_year": 2023,
+   "rank": 74
+  },
+  {
+   "code": "TTO",
+   "iso2": "tt",
+   "country": "Trinidad and Tobago",
+   "value": 118.786668099235,
+   "year": 2024,
+   "prev": 134.230557337258,
+   "prev_year": 2023,
+   "rank": 75
+  },
+  {
+   "code": "BGR",
+   "iso2": "bg",
+   "country": "Bulgaria",
+   "value": 118.067152838789,
+   "year": 2024,
+   "prev": 117.932685806225,
+   "prev_year": 2023,
+   "rank": 76
+  },
+  {
+   "code": "JAM",
+   "iso2": "jm",
+   "country": "Jamaica",
+   "value": 117.693907561175,
+   "year": 2024,
+   "prev": 115.092228780619,
+   "prev_year": 2023,
+   "rank": 77
+  },
+  {
+   "code": "TUN",
+   "iso2": "tn",
+   "country": "Tunisia",
+   "value": 117.606816067203,
+   "year": 2024,
+   "prev": 132.653682480562,
+   "prev_year": 2023,
+   "rank": 78
+  },
+  {
+   "code": "FRA",
+   "iso2": "fr",
+   "country": "France",
+   "value": 116.687800394775,
+   "year": 2023,
+   "prev": 115.950519429629,
+   "prev_year": 2022,
+   "rank": 79
+  },
+  {
+   "code": "BFA",
+   "iso2": "bf",
+   "country": "Burkina Faso",
+   "value": 116.5895933212,
+   "year": 2024,
+   "prev": 116.16313821519,
+   "prev_year": 2023,
+   "rank": 80
+  },
+  {
+   "code": "MEX",
+   "iso2": "mx",
+   "country": "Mexico",
+   "value": 116.486713265167,
+   "year": 2024,
+   "prev": 111.735420288549,
+   "prev_year": 2023,
+   "rank": 81
+  },
+  {
+   "code": "TLS",
+   "iso2": "tl",
+   "country": "Timor-Leste",
+   "value": 116.382391453038,
+   "year": 2024,
+   "prev": 112.647241971673,
+   "prev_year": 2023,
+   "rank": 82
+  },
+  {
+   "code": "KHM",
+   "iso2": "kh",
+   "country": "Cambodia",
+   "value": 116.091961125929,
+   "year": 2024,
+   "prev": 120.80911943838,
+   "prev_year": 2023,
+   "rank": 83
+  },
+  {
+   "code": "DZA",
+   "iso2": "dz",
+   "country": "Algeria",
+   "value": 115.457278573892,
+   "year": 2024,
+   "prev": 111.60623555659,
+   "prev_year": 2023,
+   "rank": 84
+  },
+  {
+   "code": "PHL",
+   "iso2": "ph",
+   "country": "Philippines",
+   "value": 115.298749599352,
+   "year": 2024,
+   "prev": 117.275521687262,
+   "prev_year": 2023,
+   "rank": 85
+  },
+  {
+   "code": "MMR",
+   "iso2": "mm",
+   "country": "Myanmar",
+   "value": 114.329042129489,
+   "year": 2024,
+   "prev": 121.027626770248,
+   "prev_year": 2023,
+   "rank": 86
+  },
+  {
+   "code": "GHA",
+   "iso2": "gh",
+   "country": "Ghana",
+   "value": 113.647966704673,
+   "year": 2024,
+   "prev": 98.8059221412722,
+   "prev_year": 2023,
+   "rank": 87
+  },
+  {
+   "code": "GRC",
+   "iso2": "gr",
+   "country": "Greece",
+   "value": 113.597610306796,
+   "year": 2024,
+   "prev": 110.79216956747,
+   "prev_year": 2023,
+   "rank": 87
+  },
+  {
+   "code": "USA",
+   "iso2": "us",
+   "country": "United States",
+   "value": 113.190481805755,
+   "year": 2024,
+   "prev": 112.410910606372,
+   "prev_year": 2023,
+   "rank": 89
+  },
+  {
+   "code": "IRL",
+   "iso2": "ie",
+   "country": "Ireland",
+   "value": 112.638817343502,
+   "year": 2024,
+   "prev": 110.798344311602,
+   "prev_year": 2023,
+   "rank": 90
+  },
+  {
+   "code": "AUS",
+   "iso2": "au",
+   "country": "Australia",
+   "value": 112.581025002429,
+   "year": 2024,
+   "prev": 112.513177133796,
+   "prev_year": 2023,
+   "rank": 90
+  },
+  {
+   "code": "GTM",
+   "iso2": "gt",
+   "country": "Guatemala",
+   "value": 112.520863034346,
+   "year": 2024,
+   "prev": 113.709374947241,
+   "prev_year": 2023,
+   "rank": 92
+  },
+  {
+   "code": "MLI",
+   "iso2": "ml",
+   "country": "Mali",
+   "value": 112.119852778009,
+   "year": 2022,
+   "prev": 108.693122357196,
+   "prev_year": 2021,
+   "rank": 93
+  },
+  {
+   "code": "UZB",
+   "iso2": "uz",
+   "country": "Uzbekistan",
+   "value": 110.492018573638,
+   "year": 2024,
+   "prev": 106.884847592051,
+   "prev_year": 2023,
+   "rank": 94
+  },
+  {
+   "code": "AZE",
+   "iso2": "az",
+   "country": "Azerbaijan",
+   "value": 109.543149535867,
+   "year": 2024,
+   "prev": 107.686732782159,
+   "prev_year": 2023,
+   "rank": 95
+  },
+  {
+   "code": "NOR",
+   "iso2": "no",
+   "country": "Norway",
+   "value": 109.348606513576,
+   "year": 2024,
+   "prev": 109.654228618195,
+   "prev_year": 2023,
+   "rank": 96
+  },
+  {
+   "code": "ZMB",
+   "iso2": "zm",
+   "country": "Zambia",
+   "value": 108.704779873813,
+   "year": 2024,
+   "prev": 102.06156495632,
+   "prev_year": 2023,
+   "rank": 97
+  },
+  {
+   "code": "MKD",
+   "iso2": "mk",
+   "country": "North Macedonia",
+   "value": 108.38712260883,
+   "year": 2024,
+   "prev": 106.458776658176,
+   "prev_year": 2023,
+   "rank": 98
+  },
+  {
+   "code": "CMR",
+   "iso2": "cm",
+   "country": "Cameroon",
+   "value": 108.213130152497,
+   "year": 2024,
+   "prev": 96.4817325902196,
+   "prev_year": 2023,
+   "rank": 99
+  },
+  {
+   "code": "BGD",
+   "iso2": "bd",
+   "country": "Bangladesh",
+   "value": 108.077037369691,
+   "year": 2024,
+   "prev": 111.280894357567,
+   "prev_year": 2023,
+   "rank": 100
+  },
+  {
+   "code": "SLE",
+   "iso2": "sl",
+   "country": "Sierra Leone",
+   "value": 107.882000873042,
+   "year": 2022,
+   "prev": 101.636782141976,
+   "prev_year": 2021,
+   "rank": 101
+  },
+  {
+   "code": "TUR",
+   "iso2": "tr",
+   "country": "T\u00fcrkiye",
+   "value": 107.826875714392,
+   "year": 2024,
+   "prev": 105.684032912794,
+   "prev_year": 2023,
+   "rank": 102
+  },
+  {
+   "code": "KGZ",
+   "iso2": "kg",
+   "country": "Kyrgyzstan",
+   "value": 107.49229509732,
+   "year": 2024,
+   "prev": 108.59118718329,
+   "prev_year": 2023,
+   "rank": 103
+  },
+  {
+   "code": "NIC",
+   "iso2": "ni",
+   "country": "Nicaragua",
+   "value": 105.961143065351,
+   "year": 2024,
+   "prev": 105.843136180202,
+   "prev_year": 2023,
+   "rank": 104
+  },
+  {
+   "code": "HUN",
+   "iso2": "hu",
+   "country": "Hungary",
+   "value": 104.58063059269,
+   "year": 2024,
+   "prev": 105.054424922699,
+   "prev_year": 2023,
+   "rank": 105
+  },
+  {
+   "code": "BEL",
+   "iso2": "be",
+   "country": "Belgium",
+   "value": 103.90465332676,
+   "year": 2024,
+   "prev": 103.196426365374,
+   "prev_year": 2023,
+   "rank": 106
+  },
+  {
+   "code": "BRA",
+   "iso2": "br",
+   "country": "Brazil",
+   "value": 101.926846460424,
+   "year": 2024,
+   "prev": 101.020256020808,
+   "prev_year": 2023,
+   "rank": 107
+  },
+  {
+   "code": "ECU",
+   "iso2": "ec",
+   "country": "Ecuador",
+   "value": 101.598265014024,
+   "year": 2024,
+   "prev": 101.031752745524,
+   "prev_year": 2023,
+   "rank": 108
+  },
+  {
+   "code": "IRQ",
+   "iso2": "iq",
+   "country": "Iraq",
+   "value": 100.080276677726,
+   "year": 2024,
+   "prev": 101.388721479182,
+   "prev_year": 2023,
+   "rank": 109
+  },
+  {
+   "code": "NPL",
+   "iso2": "np",
+   "country": "Nepal",
+   "value": 99.8471420273964,
+   "year": 2024,
+   "prev": 117.759577544938,
+   "prev_year": 2023,
+   "rank": 110
+  },
+  {
+   "code": "BOL",
+   "iso2": "bo",
+   "country": "Bolivia",
+   "value": 98.0287940811943,
+   "year": 2024,
+   "prev": 101.57150434614,
+   "prev_year": 2022,
+   "rank": 111
+  },
+  {
+   "code": "GIN",
+   "iso2": "gn",
+   "country": "Guinea",
+   "value": 97.8794996455513,
+   "year": 2023,
+   "prev": 95.3174629318803,
+   "prev_year": 2022,
+   "rank": 112
+  },
+  {
+   "code": "EGY",
+   "iso2": "eg",
+   "country": "Egypt",
+   "value": 97.1295066037455,
+   "year": 2024,
+   "prev": 92.8261626420085,
+   "prev_year": 2023,
+   "rank": 113
+  },
+  {
+   "code": "COG",
+   "iso2": "cg",
+   "country": "Congo",
+   "value": 95.5319320614796,
+   "year": 2024,
+   "prev": 94.8715365076336,
+   "prev_year": 2023,
+   "rank": 114
+  },
+  {
+   "code": "ZWE",
+   "iso2": "zw",
+   "country": "Zimbabwe",
+   "value": 94.2451753366358,
+   "year": 2024,
+   "prev": 91.6344110473757,
+   "prev_year": 2023,
+   "rank": 115
+  },
+  {
+   "code": "CAN",
+   "iso2": "ca",
+   "country": "Canada",
+   "value": 94.1059718794246,
+   "year": 2024,
+   "prev": 94.1497268194785,
+   "prev_year": 2023,
+   "rank": 116
+  },
+  {
+   "code": "DOM",
+   "iso2": "do",
+   "country": "Dominican Republic",
+   "value": 93.7095828968519,
+   "year": 2024,
+   "prev": 91.8676246650308,
+   "prev_year": 2023,
+   "rank": 117
+  },
+  {
+   "code": "RWA",
+   "iso2": "rw",
+   "country": "Rwanda",
+   "value": 93.201462876722,
+   "year": 2024,
+   "prev": 91.4622704078141,
+   "prev_year": 2023,
+   "rank": 118
+  },
+  {
+   "code": "MRT",
+   "iso2": "mr",
+   "country": "Mauritania",
+   "value": 92.0748946443443,
+   "year": 2024,
+   "prev": 90.7724948884417,
+   "prev_year": 2023,
+   "rank": 119
+  },
+  {
+   "code": "ALB",
+   "iso2": "al",
+   "country": "Albania",
+   "value": 89.1328603947682,
+   "year": 2024,
+   "prev": 92.9973271969712,
+   "prev_year": 2023,
+   "rank": 120
+  },
+  {
+   "code": "NAM",
+   "iso2": "na",
+   "country": "Namibia",
+   "value": 85.1648988113055,
+   "year": 2024,
+   "prev": 87.6760954339972,
+   "prev_year": 2023,
+   "rank": 121
+  },
+  {
+   "code": "UGA",
+   "iso2": "ug",
+   "country": "Uganda",
+   "value": 83.165031466902,
+   "year": 2024,
+   "prev": 76.2966796632588,
+   "prev_year": 2023,
+   "rank": 122
+  },
+  {
+   "code": "TGO",
+   "iso2": "tg",
+   "country": "Togo",
+   "value": 80.8035554767112,
+   "year": 2024,
+   "prev": 75.7906769713952,
+   "prev_year": 2023,
+   "rank": 123
+  },
+  {
+   "code": "IND",
+   "iso2": "in",
+   "country": "India",
+   "value": 79.3526921826412,
+   "year": 2024,
+   "prev": 80.5631998772888,
+   "prev_year": 2023,
+   "rank": 124
+  },
+  {
+   "code": "PAK",
+   "iso2": "pk",
+   "country": "Pakistan",
+   "value": 76.8544559649986,
+   "year": 2024,
+   "prev": 76.5397606213172,
+   "prev_year": 2023,
+   "rank": 125
+  },
+  {
+   "code": "PSE",
+   "iso2": "ps",
+   "country": "West Bank and Gaza",
+   "value": 76.6918854204372,
+   "year": 2023,
+   "prev": 76.5666403406424,
+   "prev_year": 2022,
+   "rank": 126
+  },
+  {
+   "code": "TJK",
+   "iso2": "tj",
+   "country": "Tajikistan",
+   "value": 76.215892145748,
+   "year": 2023,
+   "prev": 63.8442080716763,
+   "prev_year": 2022,
+   "rank": 127
+  },
+  {
+   "code": "MDG",
+   "iso2": "mg",
+   "country": "Madagascar",
+   "value": 75.4562966735535,
+   "year": 2023,
+   "prev": 64.7494924066919,
+   "prev_year": 2022,
+   "rank": 128
+  },
+  {
+   "code": "LBN",
+   "iso2": "lb",
+   "country": "Lebanon",
+   "value": 74.0148340435503,
+   "year": 2022,
+   "prev": 74.9935205999452,
+   "prev_year": 2021,
+   "rank": 129
+  },
+  {
+   "code": "CUB",
+   "iso2": "cu",
+   "country": "Cuba",
+   "value": 72.930002350684,
+   "year": 2024,
+   "prev": 69.5767786567811,
+   "prev_year": 2023,
+   "rank": 130
+  },
+  {
+   "code": "TCD",
+   "iso2": "td",
+   "country": "Chad",
+   "value": 72.9289782617702,
+   "year": 2024,
+   "prev": 70.1873962423852,
+   "prev_year": 2023,
+   "rank": 130
+  },
+  {
+   "code": "SYR",
+   "iso2": "sy",
+   "country": "Syria",
+   "value": 71.2231424453527,
+   "year": 2024,
+   "prev": 72.4405852977604,
+   "prev_year": 2023,
+   "rank": 132
+  },
+  {
+   "code": "VEN",
+   "iso2": "ve",
+   "country": "Venezuela",
+   "value": 71.0075917225029,
+   "year": 2024,
+   "prev": 70.2197325918151,
+   "prev_year": 2023,
+   "rank": 133
+  },
+  {
+   "code": "HND",
+   "iso2": "hn",
+   "country": "Honduras",
+   "value": 70.9397440517258,
+   "year": 2024,
+   "prev": 74.4148227156961,
+   "prev_year": 2023,
+   "rank": 134
+  },
+  {
+   "code": "NGA",
+   "iso2": "ng",
+   "country": "Nigeria",
+   "value": 70.7619057835431,
+   "year": 2024,
+   "prev": 98.4772822731425,
+   "prev_year": 2023,
+   "rank": 135
+  },
+  {
+   "code": "LSO",
+   "iso2": "ls",
+   "country": "Lesotho",
+   "value": 70.328049309004,
+   "year": 2024,
+   "prev": 69.3513051423509,
+   "prev_year": 2023,
+   "rank": 136
+  },
+  {
+   "code": "SDN",
+   "iso2": "sd",
+   "country": "Sudan",
+   "value": 70.2084038614961,
+   "year": 2022,
+   "prev": 71.767230205952,
+   "prev_year": 2021,
+   "rank": 137
+  },
+  {
+   "code": "AGO",
+   "iso2": "ao",
+   "country": "Angola",
+   "value": 69.7039467163584,
+   "year": 2024,
+   "prev": 70.0519587723571,
+   "prev_year": 2023,
+   "rank": 138
+  },
+  {
+   "code": "JOR",
+   "iso2": "jo",
+   "country": "Jordan",
+   "value": 69.6426153972396,
+   "year": 2024,
+   "prev": 67.545678186078,
+   "prev_year": 2023,
+   "rank": 139
+  },
+  {
+   "code": "MWI",
+   "iso2": "mw",
+   "country": "Malawi",
+   "value": 69.260530662121,
+   "year": 2024,
+   "prev": 61.0866071008045,
+   "prev_year": 2023,
+   "rank": 140
+  },
+  {
+   "code": "HTI",
+   "iso2": "ht",
+   "country": "Haiti",
+   "value": 65.1889329311174,
+   "year": 2022,
+   "prev": 64.3451990252656,
+   "prev_year": 2021,
+   "rank": 141
+  },
+  {
+   "code": "ETH",
+   "iso2": "et",
+   "country": "Ethiopia",
+   "value": 65.0825091944922,
+   "year": 2024,
+   "prev": 59.8748744402242,
+   "prev_year": 2023,
+   "rank": 142
+  },
+  {
+   "code": "LAO",
+   "iso2": "la",
+   "country": "Laos",
+   "value": 64.7588066942788,
+   "year": 2023,
+   "prev": 63.3546046458219,
+   "prev_year": 2022,
+   "rank": 143
+  },
+  {
+   "code": "BDI",
+   "iso2": "bi",
+   "country": "Burundi",
+   "value": 63.1631365759764,
+   "year": 2023,
+   "prev": 56.2599912004244,
+   "prev_year": 2022,
+   "rank": 144
+  },
+  {
+   "code": "NER",
+   "iso2": "ne",
+   "country": "Niger",
+   "value": 60.5939862118112,
+   "year": 2024,
+   "prev": 65.735032215569,
+   "prev_year": 2023,
+   "rank": 145
+  },
+  {
+   "code": "AFG",
+   "iso2": "af",
+   "country": "Afghanistan",
+   "value": 60.0990815591219,
+   "year": 2024,
+   "prev": 55.5474967036959,
+   "prev_year": 2023,
+   "rank": 146
+  },
+  {
+   "code": "ERI",
+   "iso2": "er",
+   "country": "Eritrea",
+   "value": 59.1248082166991,
+   "year": 2022,
+   "prev": 53.7582573847458,
+   "prev_year": 2021,
+   "rank": 147
+  },
+  {
+   "code": "COD",
+   "iso2": "cd",
+   "country": "DR Congo",
+   "value": 58.532153345468,
+   "year": 2024,
+   "prev": 53.1888827659463,
+   "prev_year": 2023,
+   "rank": 148
+  },
+  {
+   "code": "SOM",
+   "iso2": "so",
+   "country": "Somalia",
+   "value": 53.9579646939598,
+   "year": 2023,
+   "prev": 49.6800986995936,
+   "prev_year": 2022,
+   "rank": 149
+  },
+  {
+   "code": "YEM",
+   "iso2": "ye",
+   "country": "Yemen",
+   "value": 50.8937810578557,
+   "year": 2023,
+   "prev": 46.4534353720531,
+   "prev_year": 2022,
+   "rank": 150
+  },
+  {
+   "code": "GNQ",
+   "iso2": "gq",
+   "country": "Equatorial Guinea",
+   "value": 49.5380486763568,
+   "year": 2022,
+   "prev": 46.434813558898,
+   "prev_year": 2021,
+   "rank": 151
+  },
+  {
+   "code": "MOZ",
+   "iso2": "mz",
+   "country": "Mozambique",
+   "value": 49.5047696961223,
+   "year": 2024,
+   "prev": 47.5003032540948,
+   "prev_year": 2023,
+   "rank": 151
+  },
+  {
+   "code": "DJI",
+   "iso2": "dj",
+   "country": "Djibouti",
+   "value": 48.4504884885996,
+   "year": 2023,
+   "prev": 46.7770531248021,
+   "prev_year": 2022,
+   "rank": 153
+  },
+  {
+   "code": "SSD",
+   "iso2": "ss",
+   "country": "South Sudan",
+   "value": 46.6152369503945,
+   "year": 2023,
+   "prev": 48.4888320004297,
+   "prev_year": 2022,
+   "rank": 154
+  },
+  {
+   "code": "CAF",
+   "iso2": "cf",
+   "country": "Central African Republic",
+   "value": 38.8217901039988,
+   "year": 2022,
+   "prev": 35.8169832358522,
+   "prev_year": 2021,
+   "rank": 155
+  },
+  {
+   "code": "PNG",
+   "iso2": "pg",
+   "country": "Papua New Guinea",
+   "value": 38.7651796406789,
+   "year": 2024,
+   "prev": 34.0588961979896,
+   "prev_year": 2023,
+   "rank": 155
+  },
+  {
+   "code": "XKX",
+   "iso2": "xk",
+   "country": "Kosovo",
+   "value": 34.5402009143477,
+   "year": 2022,
+   "prev": null,
+   "prev_year": null,
+   "rank": 157
+  },
+  {
+   "code": "LBR",
+   "iso2": "lr",
+   "country": "Liberia",
+   "value": 32.0638885570006,
+   "year": 2022,
+   "prev": 31.429900768597,
+   "prev_year": 2021,
+   "rank": 158
+  },
+  {
+   "code": "PRK",
+   "iso2": "kp",
+   "country": "North Korea",
+   "value": 24.1311041179361,
+   "year": 2022,
+   "prev": 22.8723614729709,
+   "prev_year": 2021,
+   "rank": 159
+  }
+ ],
+ "total": 159,
+ "latest_year": 2024,
+ "top": [
+  {
+   "code": "HKG",
+   "iso2": "hk",
+   "country": "Hong Kong",
+   "value": 364.848981963231,
+   "year": 2024,
+   "prev": 319.493898344345,
+   "prev_year": 2023,
+   "rank": 1
+  },
+  {
+   "code": "ARE",
+   "iso2": "ae",
+   "country": "United Arab Emirates",
+   "value": 203.206410299544,
+   "year": 2024,
+   "prev": 199.423843889179,
+   "prev_year": 2023,
+   "rank": 2
+  },
+  {
+   "code": "LBY",
+   "iso2": "ly",
+   "country": "Libya",
+   "value": 192.97309381967,
+   "year": 2022,
+   "prev": 195.117849246865,
+   "prev_year": 2021,
+   "rank": 3
+  },
+  {
+   "code": "RUS",
+   "iso2": "ru",
+   "country": "Russia",
+   "value": 186.103787309059,
+   "year": 2024,
+   "prev": 180.841776534047,
+   "prev_year": 2023,
+   "rank": 4
+  },
+  {
+   "code": "CIV",
+   "iso2": "ci",
+   "country": "C\u00f4te d'Ivoire",
+   "value": 183.875985110648,
+   "year": 2024,
+   "prev": 171.988943341282,
+   "prev_year": 2023,
+   "rank": 5
+  },
+  {
+   "code": "ZAF",
+   "iso2": "za",
+   "country": "South Africa",
+   "value": 179.336329840585,
+   "year": 2024,
+   "prev": 171.508619260428,
+   "prev_year": 2023,
+   "rank": 6
+  },
+  {
+   "code": "JPN",
+   "iso2": "jp",
+   "country": "Japan",
+   "value": 178.432441299977,
+   "year": 2023,
+   "prev": 168.602943650636,
+   "prev_year": 2022,
+   "rank": 7
+  },
+  {
+   "code": "ISR",
+   "iso2": "il",
+   "country": "Israel",
+   "value": 177.393104798636,
+   "year": 2024,
+   "prev": 153.336641345572,
+   "prev_year": 2023,
+   "rank": 8
+  },
+  {
+   "code": "SLV",
+   "iso2": "sv",
+   "country": "El Salvador",
+   "value": 176.517423814642,
+   "year": 2024,
+   "prev": 179.705636976149,
+   "prev_year": 2023,
+   "rank": 9
+  },
+  {
+   "code": "COL",
+   "iso2": "co",
+   "country": "Colombia",
+   "value": 174.094289675393,
+   "year": 2024,
+   "prev": 166.980107777443,
+   "prev_year": 2023,
+   "rank": 10
+  }
+ ],
+ "bottom": [
+  {
+   "code": "CAF",
+   "iso2": "cf",
+   "country": "Central African Republic",
+   "value": 38.8217901039988,
+   "year": 2022,
+   "prev": 35.8169832358522,
+   "prev_year": 2021,
+   "rank": 155
+  },
+  {
+   "code": "PNG",
+   "iso2": "pg",
+   "country": "Papua New Guinea",
+   "value": 38.7651796406789,
+   "year": 2024,
+   "prev": 34.0588961979896,
+   "prev_year": 2023,
+   "rank": 155
+  },
+  {
+   "code": "XKX",
+   "iso2": "xk",
+   "country": "Kosovo",
+   "value": 34.5402009143477,
+   "year": 2022,
+   "prev": null,
+   "prev_year": null,
+   "rank": 157
+  },
+  {
+   "code": "LBR",
+   "iso2": "lr",
+   "country": "Liberia",
+   "value": 32.0638885570006,
+   "year": 2022,
+   "prev": 31.429900768597,
+   "prev_year": 2021,
+   "rank": 158
+  },
+  {
+   "code": "PRK",
+   "iso2": "kp",
+   "country": "North Korea",
+   "value": 24.1311041179361,
+   "year": 2022,
+   "prev": 22.8723614729709,
+   "prev_year": 2021,
+   "rank": 159
+  }
+ ],
+ "world": 111.5,
+ "world_year": 2025
+}
