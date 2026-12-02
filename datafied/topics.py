@@ -29,9 +29,15 @@ class Topic:
     tags: tuple = field(default_factory=tuple)
     unit_label: str | None = None  # overrides UNIT_LABEL when the generic label would be wrong
     # Where the numbers come from. "worldbank": World Bank indicator code. "owid": Our World in Data chart slug
-    # (countries). "census": US Census Bureau ACS 1-year variable (US states).
+    # (countries). "census": US Census Bureau ACS 1-year variable (US states). "who": WHO GHO code (countries).
+    # "imf": IMF World Economic Outlook code (countries). "cdc": CDC BRFSS "question|response" (US states).
     source: str = "worldbank"
     source_name: str | None = None  # credit line for non-World Bank sources, e.g. "Our World in Data (FAO)"
+    # IMF topics: which year to show, relative to the current one (0 = this year's estimate, 1 = next year's
+    # projection), and a World Bank indicator for the same measure, compared on the latest year both publish.
+    year_offset: int = 0
+    cross_wb: str | None = None
+    world_name: str | None = None  # overrides world_label, e.g. "Median state" for CDC data
 
     @property
     def unit_text(self):
@@ -40,7 +46,7 @@ class Topic:
     @property
     def scope(self):
         """'us' for US state topics, 'world' for country topics."""
-        return "us" if self.source == "census" else "world"
+        return "us" if self.source in ("census", "cdc") else "world"
 
     @property
     def formats(self):
@@ -50,6 +56,8 @@ class Topic:
         out = ["ranking", "map", "distribution", "giants"]
         if self.source == "census":
             return tuple(out)
+        if self.source == "cdc":  # no state populations without the Census key, so no "most populous" format
+            return ("ranking", "map", "distribution")
         if self.source == "worldbank" and self.indicator not in WORLD_TOTALS:
             out += ["regions", "income"]
         if self.id in CHANGE_NOUNS:
@@ -62,6 +70,8 @@ class Topic:
     def world_label(self):
         """The World Bank's world value is a sum for totals and an average for rates. For US states, the
         reference figure is the national one."""
+        if self.world_name:
+            return self.world_name
         if self.scope == "us":
             return "United States"
         return "World total" if self.indicator in WORLD_TOTALS else "World average"
@@ -84,6 +94,8 @@ CHANGE_NOUNS = {
     "obesity": "obesity", "calories": "the food supply", "meat": "meat consumption",
     "human-development": "human development", "dpt-vaccination": "childhood vaccination",
     "hiv": "HIV prevalence", "tuberculosis": "tuberculosis", "doctors": "the number of doctors",
+    "government-debt": "government debt",
+    "health-coverage": "health service coverage", "road-deaths": "the road death rate",
 }
 
 # Indicators whose world value is the sum over countries, not an average.
@@ -451,10 +463,10 @@ TOPICS = [
           "DTP3 (diphtheria, tetanus, whooping cough) immunization, % of children aged 12-23 months",
           "Highest 10", "Lowest 5", "pct", (0, 100), None,
           tags=("medicine", "vaccines", "childhealth")),
-    Topic("road-deaths", "Medicine", "SH.STA.TRAF.P5",
+    Topic("road-deaths", "Medicine", "RS_198",
           "Where are the <span class='hl'>roads</span> the most deadly?",
-          "Road traffic deaths per 100,000 people",
-          "Highest 10", "Lowest 5", "per100k", (0, 80), 0.30,
+          "Estimated road traffic deaths per 100,000 people",
+          "Highest 10", "Lowest 5", "per100k1", (0, 80), 0.30, source="who", source_name="WHO",
           tags=("roadsafety", "health", "transport")),
     Topic("obesity", "Medicine", "share-of-adults-defined-as-obese",
           "Where is <span class='hl'>obesity</span> most common?",
@@ -585,6 +597,129 @@ TOPICS = [
           "People without health insurance, %",
           "Highest 10", "Lowest 5", "pct", (1, 25), 0.30, source="census",
           tags=("usa", "healthinsurance", "healthcare")),
+
+    # WHO Global Health Observatory
+    Topic("life-expectancy-60", "Health", "WHOSIS_000015",
+          "Where do 60-year-olds have the most <span class='hl'>years ahead</span>?",
+          "Life expectancy at age 60, in further years",
+          "Highest 10", "Lowest 5", "years", (8, 32), 0.08, source="who", source_name="WHO",
+          tags=("health", "aging", "longevity")),
+    Topic("air-pollution", "Environment", "SDGPM25|RESIDENCEAREATYPE_TOTL",
+          "Where is the air the most <span class='hl'>polluted</span>?",
+          "Average fine particulate matter (PM2.5), micrograms per cubic meter",
+          "Highest 10", "Lowest 5", "ug", (1, 150), 0.30, source="who", source_name="WHO",
+          tags=("airpollution", "environment", "health")),
+    Topic("health-coverage", "Medicine", "UHC_INDEX_REPORTED",
+          "Where can people get the <span class='hl'>health care</span> they need?",
+          "Universal health coverage service index, 0 to 100",
+          "Highest 10", "Lowest 5", "index100", (10, 100), 0.20, source="who", source_name="WHO",
+          tags=("healthcare", "health", "uhc")),
+    Topic("inactivity", "Health", "NCD_PAC|AGEGROUP_YEARS18-PLUS",
+          "Where do adults move the <span class='hl'>least</span>?",
+          "Adults not getting enough physical activity, %",
+          "Highest 10", "Lowest 5", "pct", (1, 80), 0.30, source="who", source_name="WHO",
+          tags=("fitness", "health", "exercise")),
+    Topic("underweight", "Food", "NCD_BMI_18A|AGEGROUP_YEARS18-PLUS",
+          "Where are the most adults <span class='hl'>underweight</span>?",
+          "Adults with a BMI under 18.5, % (age-standardized)",
+          "Highest 10", "Lowest 5", "pct", (0, 40), 0.30, source="who", source_name="WHO",
+          tags=("nutrition", "health", "food")),
+
+    # IMF World Economic Outlook (this year's estimates and next year's projections)
+    Topic("gdp-growth", "Money", "NGDP_RPCH",
+          "Which economies are <span class='hl'>growing</span> fastest this year?",
+          "Real GDP growth this year, % (IMF estimate)",
+          "Fastest 10", "Slowest 5", "pct", (-40, 80), None, source="imf", cross_wb="NY.GDP.MKTP.KD.ZG",
+          tolerance=0.35, tags=("economy", "gdp", "growth")),
+    Topic("gdp-growth-next", "Money", "NGDP_RPCH",
+          "Which economies will grow <span class='hl'>fastest</span> next year?",
+          "Real GDP growth next year, % (IMF projection)",
+          "Fastest 10", "Slowest 5", "pct", (-40, 80), None, source="imf", year_offset=1,
+          cross_wb="NY.GDP.MKTP.KD.ZG", tolerance=0.35, tags=("economy", "forecast", "growth")),
+    Topic("inflation-next", "Money", "PCPIPCH",
+          "Where will prices rise <span class='hl'>fastest</span> next year?",
+          "Consumer price inflation next year, % (IMF projection)",
+          "Highest 10", "Lowest 5", "pct", (-30, 1000), None, source="imf", year_offset=1,
+          cross_wb="FP.CPI.TOTL.ZG", tolerance=0.35, tags=("inflation", "forecast", "prices")),
+    Topic("government-debt", "Money", "GGXWDG_NGDP",
+          "Which governments owe the <span class='hl'>most</span>?",
+          "General government gross debt, % of GDP (IMF estimate)",
+          "Highest 10", "Lowest 5", "pct", (0, 400), 0.70, source="imf",
+          tags=("debt", "economy", "government")),
+    Topic("gdp-per-capita-usd", "Money", "NGDPDPC",
+          "Where is output per person <span class='hl'>highest</span> in dollars?",
+          "GDP per person at market exchange rates, US$ (IMF estimate)",
+          "Highest 10", "Lowest 5", "usd", (100, 300_000), 0.45, source="imf", cross_wb="NY.GDP.PCAP.CD",
+          tolerance=0.15, tags=("economy", "income", "gdp")),
+
+    # CDC Behavioral Risk Factor Surveillance System (US states, % of adults)
+    Topic('us-smoking', 'Health', '_RFSMOK3|Yes',
+          "Where do the most adults <span class='hl'>smoke</span>?",
+          'Adults who currently smoke cigarettes, %',
+          "Highest 10", "Lowest 5", "pct", (3, 35), 0.35, source="cdc", world_name="Median state",
+          tags=('usa', 'smoking', 'health')),
+    Topic('us-obesity', 'Health', '_BMI5CAT|Obese (BMI 30.0 - 99.8)',
+          "Where is <span class='hl'>obesity</span> most common?",
+          'Adults with obesity (BMI 30 or more), %',
+          "Highest 10", "Lowest 5", "pct", (15, 50), 0.2, source="cdc", world_name="Median state",
+          tags=('usa', 'obesity', 'health')),
+    Topic('us-depression', 'Health', 'ADDEPEV3|Yes',
+          "Where have the most adults been diagnosed with <span class='hl'>depression</span>?",
+          'Adults ever told by a health professional they have a depressive disorder, %',
+          "Highest 10", "Lowest 5", "pct", (8, 40), 0.25, source="cdc", world_name="Median state",
+          tags=('usa', 'mentalhealth', 'health')),
+    Topic('us-diabetes', 'Medicine', 'DIABETE4|Yes',
+          "Where is <span class='hl'>diabetes</span> most common?",
+          'Adults ever told by a doctor they have diabetes, %',
+          "Highest 10", "Lowest 5", "pct", (4, 25), 0.25, source="cdc", world_name="Median state",
+          tags=('usa', 'diabetes', 'health')),
+    Topic('us-binge-drinking', 'Health', '_RFBING6|Yes',
+          "Where do the most adults <span class='hl'>binge drink</span>?",
+          'Adults who binge drank at least once in the past 30 days, %',
+          "Highest 10", "Lowest 5", "pct", (5, 30), 0.3, source="cdc", world_name="Median state",
+          tags=('usa', 'alcohol', 'health')),
+    Topic('us-vaping', 'Health', '_CURECI3|Current E-cigarette user',
+          "Where do the most adults <span class='hl'>vape</span>?",
+          'Adults who currently use e-cigarettes, %',
+          "Highest 10", "Lowest 5", "pct", (1, 20), 0.45, source="cdc", world_name="Median state",
+          tags=('usa', 'vaping', 'health')),
+    Topic('us-no-exercise', 'Health', '_TOTINDA|No',
+          "Where do the most adults get <span class='hl'>no exercise</span>?",
+          'Adults with no leisure-time physical activity in the past month, %',
+          "Highest 10", "Lowest 5", "pct", (10, 45), 0.25, source="cdc", world_name="Median state",
+          tags=('usa', 'fitness', 'health')),
+    Topic('us-cost-barrier', 'Medicine', 'MEDCOST1|Yes',
+          "Where do people skip the doctor because of <span class='hl'>cost</span>?",
+          'Adults who needed a doctor in the past year but could not afford one, %',
+          "Highest 10", "Lowest 5", "pct", (4, 30), 0.35, source="cdc", world_name="Median state",
+          tags=('usa', 'healthcare', 'cost')),
+    Topic('us-poor-health', 'Health', '_RFHLTH|Fair or Poor Health',
+          "Where do the most adults rate their health as <span class='hl'>poor</span>?",
+          'Adults who describe their health as fair or poor, %',
+          "Highest 10", "Lowest 5", "pct", (8, 35), 0.25, source="cdc", world_name="Median state",
+          tags=('usa', 'health', 'wellbeing')),
+    Topic('us-mental-distress', 'Health', '_MENT14D|14+ days when mental health not good',
+          "Where do the most adults struggle with <span class='hl'>mental health</span>?",
+          'Adults whose mental health was not good on 14 or more of the past 30 days, %',
+          "Highest 10", "Lowest 5", "pct", (6, 30), 0.3, source="cdc", world_name="Median state",
+          tags=('usa', 'mentalhealth', 'wellbeing')),
+    Topic('us-no-doctor', 'Medicine', 'PERSDOC3|No',
+          "Where do the most adults have <span class='hl'>no regular doctor</span>?",
+          'Adults with no personal doctor or health care provider, %',
+          "Highest 10", "Lowest 5", "pct", (5, 45), 0.3, source="cdc", world_name="Median state",
+          tags=('usa', 'healthcare', 'doctors')),
+    Topic('us-checkup', 'Medicine', 'CHECKUP1|Within the past year',
+          "Where do the most adults get a <span class='hl'>yearly checkup</span>?",
+          'Adults who had a routine checkup in the past year, %',
+          "Highest 10", "Lowest 5", "pct", (50, 95), 0.15, source="cdc", world_name="Median state",
+          tags=('usa', 'healthcare', 'prevention')),
+
+    # AI (country topics; the other AI posts are in stories.py)
+    Topic("ai-research", "AI", "annual-scholarly-publications-on-artificial-intelligence",
+          "Which countries publish the most <span class='hl'>AI research</span>?",
+          "Scholarly articles on artificial intelligence published in a year",
+          "Top 10", "Fewest 5", "count", (0, 2_000_000), 0.80, source="owid",
+          source_name="Our World in Data (CSET)", tags=("ai", "research", "science")),
 ]
 
 BY_ID = {t.id: t for t in TOPICS}
@@ -597,6 +732,9 @@ def fmt_change(unit, d):
     if unit == "pct":
         return f"{sign}{abs(d):.1f} pts"
     return sign + fmt(unit, abs(d))
+
+
+SUPERSCRIPT = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 
 
 def fmt(unit, v):
@@ -613,6 +751,20 @@ def fmt(unit, v):
         return f"{v:.2f}"
     if unit == "index":
         return f"{v:.3f}"
+    if unit in ("ug", "per100k1"):
+        return f"{v:.1f}"
+    if unit == "index100":
+        return f"{v:.0f}"
+    if unit == "flop":  # 9.4 × 10²⁶
+        exp = len(f"{v:.0f}") - 1
+        mant = v / 10 ** exp
+        if round(mant, 1) >= 10:
+            mant, exp = mant / 10, exp + 1
+        return f"{mant:.1f} × 10" + str(exp).translate(SUPERSCRIPT)
+    if unit == "hours":
+        return f"{v:.1f}" if v >= 1 else f"{v:.2f}"
+    if unit == "tonnes_big":
+        return f"{v / 1e9:.1f}B" if v >= 1e9 else f"{v / 1e6:.0f}M"
     if unit in ("per100k", "density", "kg_ha", "kcal"):
         return f"{v:,.0f}"
     if unit == "usd_big":
@@ -634,5 +786,6 @@ UNIT_LABEL = {
     "children": "children per woman", "ratio": "pupils per teacher", "liters": "liters", "tonnes": "tonnes",
     "per100k": "per 100,000", "density": "people per km²", "kg_ha": "kg per hectare", "count": "", "area": "",
     "score": "out of 10", "kcal": "kcal per person per day", "kg": "kg per person per year",
-    "index": "index, 0 to 1", "minutes": "minutes", "persons": "people per household",
+    "index": "index, 0 to 1", "ug": "µg/m³", "per100k1": "per 100,000", "index100": "index, 0 to 100",
+    "flop": "FLOP", "hours": "hours", "tonnes_big": "tonnes", "minutes": "minutes", "persons": "people per household",
 }

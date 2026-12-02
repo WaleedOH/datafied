@@ -9,6 +9,9 @@ regions       cover, the 7 World Bank regions, the top country in each region, o
 income        cover, the 4 income groups, highest and lowest 5, outro
 distribution  cover, histogram of all countries with the world average marked, highest and lowest 5, outro
 giants        cover, the 10 most populous countries, outro
+us_peers      cover, the US next to the G7, South Korea and Australia, outro
+leaders       (stories) cover, top 10 named items such as AI models or labs, outro
+trend         (stories) cover, a line over time, milestones (linear scales only), outro
 """
 
 import re
@@ -637,6 +640,168 @@ class UsPeers:
         return f"{facts['question']}\n\n{body}\n\nDoes this surprise you?"
 
 
+# ---------- stories (stories.py): leaders and trend ----------
+
+def _story_source(story, ds, period):
+    return f"{ds['source_name']}, {story.subtitle} ({period})"
+
+
+def _ranked(story, items):
+    """Ranks with ties: equal printed values share a rank."""
+    out = []
+    for i, it in enumerate(items, 1):
+        tied = out and fmt(story.unit, it["value"]) == fmt(story.unit, items[i - 2]["value"])
+        out.append({**it, "rank": out[-1]["rank"] if tied else i})
+    return out
+
+
+def _story_unit(story):
+    return "" if story.unit in ("pct", "count") and not story.unit_label else story.unit_text
+
+
+class Leaders:
+    name = "leaders"
+    description = "Top 10 bar chart of named items (AI models, labs, machines, countries or regions)"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        it = ds["items"]
+        return f"Leader: {it[0]['label']} {fmt(story.unit, it[0]['value'])}; {len(it)} shown"
+
+    @staticmethod
+    def facts(story, ds):
+        items = _ranked(story, ds["items"])
+        facts = {
+            "question": re.sub(r"<[^>]+>", "", story.title_html), "measure": story.subtitle,
+            "unit": story.unit_text or story.subtitle, "source": _story_source(story, ds, ds["period"]),
+            "format": "leaders", "data_as_of": ds["as_of"], "included": ds["count_line"],
+            "entities": "entries", "entity": "entry", "world_figure": None,
+            "top": [{"rank": it["rank"], "name": it["label"], "value": fmt(story.unit, it["value"]),
+                     **({"detail": it["sub"]} if it.get("sub") else {}),
+                     **({"flag_shown": it["country"]} if it.get("country") else {})} for it in items],
+            "flags": "Each flag is the country where the developer or owner is based (from the source)"
+                     if any(it.get("country") for it in items) else None,
+        }
+        facts["cover"] = {"country": items[0]["label"], "value": facts["top"][0]["value"]}
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        f = lambda v: fmt(story.unit, v)
+        items = _ranked(story, ds["items"])
+        source = f"{ds['source_name']} ({ds['period']})"
+        top = items[0]
+        hero = {"country": top["label"], "flag": flag_file(top["iso2"]) if top.get("iso2") else None,
+                "badge": "#1", "value": f(top["value"]), "unit": _story_unit(story)}
+        rows = [{"label": it["label"], "value": it["value"], "sub": it.get("sub"),
+                 **({"flag": flag_file(it["iso2"])} if any(i.get("iso2") for i in items) else {})} for it in items]
+        heading = f"Top {len(items)}" if len(items) > 1 else "The leader"
+        return [
+            slides.cover(story.theme, story.title_html, story.subtitle, hero, source, 1, 3,
+                         swipe="Swipe for the top 10 →" if len(items) >= 10 else "Swipe for the list →"),
+            slides.bars(story.theme, heading, ds["count_line"], rows, f, source, 2, 3,
+                        max(it["value"] for it in items), highlight=top["label"]),
+            slides.outro(story.theme, "Which of these <span class='hl'>surprises</span> you?", source, 3, 3),
+        ]
+
+    @staticmethod
+    def template(facts):
+        t = facts["top"]
+        body = f"{t[0]['name']} ranks first at {t[0]['value']}."
+        if len(t) > 1:
+            body += f" {t[1]['name']} follows at {t[1]['value']}."
+        return f"{facts['question']}\n\n{body}\n\nWhich of these surprises you?"
+
+
+def _milestones(points, n=6):
+    """Up to n points at round years (every 25, 10, 5 or 1 years, depending on the span), plus the latest.
+    Short series (up to 8 years) are shown in full, so no year is silently skipped."""
+    if len(points) <= 8:
+        return list(points)
+    have = dict(points)
+    (y0, _), (y1, _) = points[0], points[-1]
+    for step in (50, 25, 10, 5, 2, 1):
+        rounds = [y for y in range(y0 - y0 % step + (step if y0 % step else 0), y1, step) if y in have]
+        if y0 in have and y0 not in rounds and (not rounds or rounds[0] - y0 >= step / 2):
+            rounds.insert(0, y0)
+        if len(rounds) >= n - 2:
+            break
+    if len(rounds) > n - 1:
+        keep = [round(i * (len(rounds) - 1) / (n - 2)) for i in range(n - 1)]
+        rounds = [rounds[i] for i in sorted(set(keep))]
+    years = rounds + ([y1] if y1 - rounds[-1] >= 1 else [])
+    return [(y, have[y]) for y in years]
+
+
+class Trend:
+    name = "trend"
+    description = "Line chart over time with the first and latest values, and milestones along the way"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        (y0, v0), (y1, v1) = ds["points"][0], ds["points"][-1]
+        return f"{y0}: {fmt(story.unit, v0)} → {y1}: {fmt(story.unit, v1)}"
+
+    @staticmethod
+    def facts(story, ds):
+        f = lambda v: fmt(story.unit, v)
+        pts, labels = ds["points"], ds["labels"]
+        (y0, v0), (y1, v1) = pts[0], pts[-1]
+        hi, lo = max(pts, key=lambda p: p[1]), min(pts, key=lambda p: p[1])
+        entry = lambda y, v: {"year": y, "value": f(v), **({"detail": labels[y]} if y in labels else {})}
+        facts = {
+            "question": re.sub(r"<[^>]+>", "", story.title_html), "measure": story.subtitle,
+            "unit": story.unit_text or story.subtitle, "source": _story_source(story, ds, f"{y0}-{y1}"),
+            "format": "trend", "period": f"{y0} to {y1}", "included": ds["count_line"], "world_figure": None,
+            "entities": "years", "entity": "year",
+            "first": entry(y0, v0), "latest": entry(y1, v1), "highest": entry(*hi), "lowest": entry(*lo),
+            "milestones": [entry(y, v) for y, v in _milestones(pts)],
+        }
+        if story.log and v0 > 0:
+            facts["growth"] = f"{v1 / v0:,.0f} times the {y0} level"
+        else:
+            facts["change"] = fmt_change(story.unit, v1 - v0)
+        facts["cover"] = {"country": Trend.hero_name(story, ds), "value": f(v1)}
+        return facts
+
+    @staticmethod
+    def hero_name(story, ds):
+        y1 = ds["points"][-1][0]
+        return ds["labels"][y1].split(" (")[0] if y1 in ds["labels"] else story.hero_label
+
+    @staticmethod
+    def pages(story, ds, facts):
+        f = lambda v: fmt(story.unit, v)
+        pts = ds["points"]
+        (y0, v0), (y1, v1) = pts[0], pts[-1]
+        source = f"{ds['source_name']} ({y0}-{y1})"
+        hero = {"country": Trend.hero_name(story, ds), "flag": None, "badge": str(y1), "value": f(v1),
+                "unit": _story_unit(story)}
+        line = slides.world_line(story.theme, f"{y0} to {y1}", pts, f, source, 2, 4, ds["count_line"], log=story.log)
+        pages = [slides.cover(story.theme, story.title_html, story.subtitle, hero, source, 1, 4,
+                              swipe="Swipe for the full history →"), line]
+        if not story.log:  # bars on a linear scale; on a log scale they would hide the early values
+            ms = _milestones(pts)
+            rows = [{"label": str(y), "value": v, "sub": ds["labels"].get(y)} for y, v in ms]
+            pages.append(slides.bars(story.theme, "Along the way", "Selected years", rows, f, source, 3, 4,
+                                     max(v for _, v in ms), highlight=str(y1)))
+        pages.append(slides.outro(story.theme, "What do you think comes <span class='hl'>next</span>?", source, 4, 4))
+        return pages
+
+    @staticmethod
+    def template(facts):
+        a, b = facts["first"], facts["latest"]
+        return (f"{facts['question']}\n\nIn {a['year']} the figure was {a['value']}. By {b['year']} it was {b['value']}."
+                "\n\nWhat do you think comes next?")
+
 # Hints for the first three formats, defined here so every format sits in one table.
 Ranking.hint = staticmethod(lambda topic, ds: f"From {ds['bottom'][-1]['country']} {fmt(topic.unit, ds['bottom'][-1]['value'])} "
                                               f"to {ds['top'][0]['country']} {fmt(topic.unit, ds['top'][0]['value'])}")
@@ -646,7 +811,7 @@ Change.hint = staticmethod(lambda topic, ds: (lambda f: f"Biggest move: {f['bigg
                                                        + (f"; world {f['world_trend']['from']} to {f['world_trend']['to']}"
                                                           if f['world_trend'] else ""))(Change.facts(topic, ds)))
 
-FORMATS = {f.name: f for f in (Ranking, Map, Change, Regions, Income, Distribution, Giants, UsPeers)}
+FORMATS = {f.name: f for f in (Ranking, Map, Change, Regions, Income, Distribution, Giants, UsPeers, Leaders, Trend)}
 
 
 def post_scope(topic, format_name):

@@ -101,5 +101,5 @@ def series(indicator, start, end):
 
 def world(indicator, start, end):
     """World-level values as {year: value} (empty if the World Bank has no world figure)."""
-    rows = _get(f"country/WLD/indicator/{indicator}?format=json&date={start}:{end}")
+    rows = _get(f"country/WLD/indicator/{indicator}?format=json&date={start}:{end}&per_page=200")
     return {int(r["date"]): float(r["value"]) for r in rows if r["value"] is not None}

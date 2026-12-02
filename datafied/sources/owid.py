@@ -39,3 +39,25 @@ def series(slug):
 def world(slug):
     """Returns {year: value} for the world, or {} when the chart has no world figure."""
     return _download(slug)[1]
+
+
+@cache
+def table(slug):
+    """Every row of an OWID chart as (entity, code or None, year, value), regions and groups included.
+    Some charts (e.g. AI investment by type) have no code column."""
+    req = urllib.request.Request(URL.format(slug=slug), headers={"User-Agent": "datafied-checks/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        text = resp.read().decode("utf-8")
+    reader = csv.reader(io.StringIO(text))
+    header = next(reader)
+    has_code = header[:3] == ["entity", "code", "year"]
+    if not has_code and header[:2] != ["entity", "year"]:
+        raise RuntimeError(f"Unexpected OWID columns for {slug}: {header}")
+    out = []
+    for row in reader:
+        entity, code, year, value = (row[0], row[1], row[2], row[3]) if has_code else (row[0], None, row[1], row[2])
+        if value:
+            out.append((entity, code or None, int(year), float(value)))
+    if not out:
+        raise RuntimeError(f"No rows in OWID chart {slug}")
+    return out
