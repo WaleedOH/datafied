@@ -533,7 +533,7 @@ def make_reel(paths, out, seed, report, post=None):
             video, keys = motion.make(motion.spec(name, topic, ds, facts, paths), out / "reel.mp4", out)
             problems, info = reel.check(video, 0, expected=motion.TOTAL)
             if not problems:
-                approved, issues = agents.review(keys, facts, caption)
+                approved, issues = agents.review(keys, facts, caption, note=motion.REVIEW_NOTE)
                 if not approved:
                     problems = ["reviewer: " + "; ".join(issues)]
         except Exception as e:

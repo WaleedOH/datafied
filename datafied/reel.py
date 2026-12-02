@@ -19,8 +19,8 @@ HOLD = {0: 3.2}       # seconds per slide (the cover is shorter; it is also the 
 DEFAULT_HOLD = 4.0
 BEHIND_HOLD = 6.0     # the "Behind the numbers" slide has the most text
 SLIDE_IN = 0.45       # seconds for the next slide to slide in
-# Reels go out silent: the owner adds a trending sound in the Instagram app after publishing (the API cannot use
-# Instagram's music library). A silent audio track is still included so the file has the usual video+audio layout.
+# Reels go out with no audio track: the owner can add a sound in the Instagram app (the API cannot use
+# Instagram's music library).
 # Set to True to use the music composed by music.py instead.
 WITH_MUSIC = False
 
@@ -45,16 +45,17 @@ def make(slide_paths, out, seed, behind_index=None):
     holds = [HOLD.get(i, BEHIND_HOLD if i == behind_index else DEFAULT_HOLD) for i in range(len(slides))]
     seconds = sum(holds)
     if WITH_MUSIC:
-        audio = ["-i", str(music.compose(seconds + 0.5, seed, out.with_suffix(".wav")))]
-    else:
-        audio = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+        audio = ["-i", str(music.compose(seconds + 0.5, seed, out.with_suffix(".wav"))), "-shortest",
+                 "-c:a", "aac", "-b:a", "128k", "-ar", "48000"]
+    else:  # no audio track at all (a silent track becomes locked "original audio" on Instagram)
+        audio = ["-an"]
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     cmd = [ffmpeg, "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           *audio, "-shortest",
+           *audio,
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
-           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+           "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     base = Image.new("RGB", (W, H), NAVY)
     try:
