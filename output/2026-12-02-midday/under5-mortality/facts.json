@@ -1,0 +1,85 @@
+{
+ "question": "How does the US compare with other rich democracies?",
+ "measure": "Deaths of children under 5 per 1,000 live births",
+ "unit": "per 1,000",
+ "source": "World Bank, Mortality rate, under-5 (per 1,000 live births) (2024)",
+ "countries_compared": 158,
+ "entities": "countries",
+ "entity": "country",
+ "included": "The US, the rest of the G7, South Korea and Australia",
+ "world_figure": {
+  "label": "World average",
+  "value": "37.4",
+  "year": 2024
+ },
+ "format": "us_peers",
+ "united_states": {
+  "value": "6.5",
+  "year": 2024,
+  "rank_among_peers": 1,
+  "peers_compared": 9,
+  "rank_among_all_countries": 115
+ },
+ "peers": [
+  {
+   "rank": 115,
+   "country": "United States",
+   "value": "6.5",
+   "year": 2024
+  },
+  {
+   "rank": 123,
+   "country": "Canada",
+   "value": "5.4",
+   "year": 2024
+  },
+  {
+   "rank": 128,
+   "country": "United Kingdom",
+   "value": "4.7",
+   "year": 2024
+  },
+  {
+   "rank": 130,
+   "country": "France",
+   "value": "4.3",
+   "year": 2024
+  },
+  {
+   "rank": 137,
+   "country": "Germany",
+   "value": "3.7",
+   "year": 2024
+  },
+  {
+   "rank": 140,
+   "country": "Australia",
+   "value": "3.6",
+   "year": 2024
+  },
+  {
+   "rank": 146,
+   "country": "South Korea",
+   "value": "2.8",
+   "year": 2024
+  },
+  {
+   "rank": 148,
+   "country": "Italy",
+   "value": "2.7",
+   "year": 2024
+  },
+  {
+   "rank": 153,
+   "country": "Japan",
+   "value": "2.4",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "United States",
+  "value": "6.5"
+ },
+ "what_it_measures": "Children who die before their fifth birthday, per 1,000 born alive.",
+ "why_it_varies": "The main causes are complications around birth, pneumonia, diarrhea and malaria, most of which are preventable or treatable. Vaccines, clean water and basic care have cut it sharply since 2000."
+}
