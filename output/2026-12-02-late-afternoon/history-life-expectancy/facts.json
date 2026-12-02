@@ -1,0 +1,57 @@
+{
+ "question": "How much longer do people live than in 1900?",
+ "measure": "Life expectancy at birth, world, in years",
+ "unit": "years",
+ "source": "Our World in Data (UN, Riley, Zijdeman), Life expectancy at birth, world, in years (1900-2023)",
+ "format": "trend",
+ "period": "1900 to 2023",
+ "included": "Worldwide, each year with data",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 1900,
+  "value": "32.0"
+ },
+ "latest": {
+  "year": 2023,
+  "value": "73.2"
+ },
+ "highest": {
+  "year": 2023,
+  "value": "73.2"
+ },
+ "lowest": {
+  "year": 1900,
+  "value": "32.0"
+ },
+ "milestones": [
+  {
+   "year": 1900,
+   "value": "32.0"
+  },
+  {
+   "year": 1950,
+   "value": "46.4"
+  },
+  {
+   "year": 1975,
+   "value": "58.3"
+  },
+  {
+   "year": 2000,
+   "value": "66.4"
+  },
+  {
+   "year": 2023,
+   "value": "73.2"
+  }
+ ],
+ "change": "+41.2",
+ "cover": {
+  "country": "World",
+  "value": "73.2"
+ },
+ "what_it_measures": "How long a newborn would live on average at that year's death rates, for the world as a whole. Figures before 1950 are historical estimates.",
+ "why_it_varies": "Most of the gain came from fewer deaths in childhood, thanks to clean water, sanitation, vaccines, antibiotics and better nutrition. Wars and pandemics cause the dips."
+}

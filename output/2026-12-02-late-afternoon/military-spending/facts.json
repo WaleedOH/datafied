@@ -1,0 +1,116 @@
+{
+ "question": "Who spends the most on the military?",
+ "measure": "Military expenditure, % of GDP (SIPRI)",
+ "unit": "%",
+ "source": "World Bank, Military expenditure (% of GDP) (2024-2025)",
+ "countries_compared": 143,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people, with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "2.5%",
+  "year": 2025
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Ukraine",
+   "value": "39.6%",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Algeria",
+   "value": "8.8%",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Israel",
+   "value": "7.8%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Russia",
+   "value": "7.5%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Myanmar",
+   "value": "6.6%",
+   "year": 2024
+  },
+  {
+   "rank": 6,
+   "country": "Saudi Arabia",
+   "value": "6.5%",
+   "year": 2025
+  },
+  {
+   "rank": 6,
+   "country": "Azerbaijan",
+   "value": "6.5%",
+   "year": 2025
+  },
+  {
+   "rank": 8,
+   "country": "Armenia",
+   "value": "6.1%",
+   "year": 2025
+  },
+  {
+   "rank": 9,
+   "country": "Oman",
+   "value": "5.7%",
+   "year": 2025
+  },
+  {
+   "rank": 10,
+   "country": "Kuwait",
+   "value": "4.7%",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 139,
+   "country": "Ireland",
+   "value": "0.2%",
+   "year": 2025
+  },
+  {
+   "rank": 140,
+   "country": "Mauritius",
+   "value": "0.1%",
+   "year": 2025
+  },
+  {
+   "rank": 140,
+   "country": "Haiti",
+   "value": "0.1%",
+   "year": 2025
+  },
+  {
+   "rank": 142,
+   "country": "Costa Rica",
+   "value": "0.0%",
+   "year": 2025
+  },
+  {
+   "rank": 142,
+   "country": "Panama",
+   "value": "0.0%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "Ukraine",
+  "value": "39.6%"
+ },
+ "what_it_measures": "Spending on armed forces, as a share of the economy.",
+ "why_it_varies": "It is highest in countries at war or facing security threats. Large economies can spend more in total while spending a smaller share."
+}
