@@ -154,5 +154,16 @@
   "status": "published",
   "media_id": "18081572777424426",
   "published_at": "2026-12-03T13:00:36"
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "afternoon",
+  "topic": "ai-chess-puzzles",
+  "format": "leaders",
+  "scope": "world",
+  "media_type": "carousel",
+  "status": "published",
+  "media_id": "18134802767494323",
+  "published_at": "2026-12-03T15:00:44"
  }
 ]
