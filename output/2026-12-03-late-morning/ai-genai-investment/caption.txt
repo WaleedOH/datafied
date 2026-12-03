@@ -1,0 +1,13 @@
+How much money is pouring into generative AI?
+
+This chart tracks private investment in companies whose main business is generative AI, such as chatbots, image and code generators, worldwide each year.
+
+Investment rose from $889.3M in 2019 to $143.8B in 2025, a change of +$142.9B. The only yearly drop came in 2022, when the total fell to $3.7B from $5.3B in 2021. It then reached $25.4B in 2023 and $43.7B in 2024.
+
+Investment jumped after ChatGPT showed the commercial potential of large language models, and very large rounds for a few model developers make up much of the total.
+
+What do you expect the next figure to look like?
+
+Source: Our World in Data (Quid, AI Index), Private investment in generative AI companies worldwide, US$ (2019-2025)
+
+#generativeai #aiinvestment #artificialintelligence #venturecapital #dataviz #aiindex

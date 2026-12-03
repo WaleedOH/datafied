@@ -1,0 +1,65 @@
+{
+ "question": "How much money is pouring into generative AI?",
+ "measure": "Private investment in generative AI companies worldwide, US$",
+ "unit": "US$",
+ "source": "Our World in Data (Quid, AI Index), Private investment in generative AI companies worldwide, US$ (2019-2025)",
+ "format": "trend",
+ "period": "2019 to 2025",
+ "included": "Worldwide, each year with data",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 2019,
+  "value": "$889.3M"
+ },
+ "latest": {
+  "year": 2025,
+  "value": "$143.8B"
+ },
+ "highest": {
+  "year": 2025,
+  "value": "$143.8B"
+ },
+ "lowest": {
+  "year": 2019,
+  "value": "$889.3M"
+ },
+ "milestones": [
+  {
+   "year": 2019,
+   "value": "$889.3M"
+  },
+  {
+   "year": 2020,
+   "value": "$2.5B"
+  },
+  {
+   "year": 2021,
+   "value": "$5.3B"
+  },
+  {
+   "year": 2022,
+   "value": "$3.7B"
+  },
+  {
+   "year": 2023,
+   "value": "$25.4B"
+  },
+  {
+   "year": 2024,
+   "value": "$43.7B"
+  },
+  {
+   "year": 2025,
+   "value": "$143.8B"
+  }
+ ],
+ "change": "+$142.9B",
+ "cover": {
+  "country": "World",
+  "value": "$143.8B"
+ },
+ "what_it_measures": "Private investment in companies whose main business is generative AI, such as chatbots, image and code generators, worldwide each year (Quid data, Stanford AI Index).",
+ "why_it_varies": "Investment jumped after ChatGPT showed the commercial potential of large language models. Very large rounds for a few model developers make up much of the total."
+}

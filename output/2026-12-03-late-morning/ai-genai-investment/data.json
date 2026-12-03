@@ -1,0 +1,43 @@
+{
+ "story": true,
+ "kind": "trend",
+ "as_of": "2025-12-31",
+ "latest_year": 2025,
+ "source_name": "Our World in Data (Quid, AI Index)",
+ "indicator_name": "Private investment in generative AI companies worldwide, US$",
+ "count_line": "Worldwide, each year with data",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "points": [
+  [
+   2019,
+   889295685.0
+  ],
+  [
+   2020,
+   2481927099.0
+  ],
+  [
+   2021,
+   5320168495.0
+  ],
+  [
+   2022,
+   3685014789.0
+  ],
+  [
+   2023,
+   25433174472.0
+  ],
+  [
+   2024,
+   43731429590.0
+  ],
+  [
+   2025,
+   143815532431.0
+  ]
+ ],
+ "labels": {},
+ "total": 7
+}
