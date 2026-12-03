@@ -132,5 +132,16 @@
   "status": "published",
   "media_id": "18048339323837898",
   "published_at": "2026-12-03T09:00:59"
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "late-morning",
+  "topic": "ai-genai-investment",
+  "format": "trend",
+  "scope": "world",
+  "media_type": "carousel",
+  "status": "published",
+  "media_id": "17971803180226894",
+  "published_at": "2026-12-03T11:00:55"
  }
 ]
