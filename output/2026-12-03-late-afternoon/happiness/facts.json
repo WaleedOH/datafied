@@ -1,0 +1,116 @@
+{
+ "question": "Where are people the happiest?",
+ "measure": "Life satisfaction, average score from 0 to 10",
+ "unit": "out of 10",
+ "source": "World Happiness Report via Our World in Data, Life satisfaction, average score from 0 to 10 (2025)",
+ "countries_compared": 139,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people, with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "5.44",
+  "year": 2025
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Finland",
+   "value": "7.76",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Denmark",
+   "value": "7.54",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Costa Rica",
+   "value": "7.44",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Sweden",
+   "value": "7.25",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Norway",
+   "value": "7.24",
+   "year": 2025
+  },
+  {
+   "rank": 6,
+   "country": "Netherlands",
+   "value": "7.22",
+   "year": 2025
+  },
+  {
+   "rank": 7,
+   "country": "Israel",
+   "value": "7.19",
+   "year": 2025
+  },
+  {
+   "rank": 8,
+   "country": "Switzerland",
+   "value": "7.02",
+   "year": 2025
+  },
+  {
+   "rank": 9,
+   "country": "New Zealand",
+   "value": "7.00",
+   "year": 2025
+  },
+  {
+   "rank": 10,
+   "country": "Mexico",
+   "value": "6.97",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 135,
+   "country": "Botswana",
+   "value": "3.46",
+   "year": 2025
+  },
+  {
+   "rank": 136,
+   "country": "Zimbabwe",
+   "value": "3.35",
+   "year": 2025
+  },
+  {
+   "rank": 137,
+   "country": "Malawi",
+   "value": "3.28",
+   "year": 2025
+  },
+  {
+   "rank": 138,
+   "country": "Sierra Leone",
+   "value": "3.25",
+   "year": 2025
+  },
+  {
+   "rank": 139,
+   "country": "Afghanistan",
+   "value": "1.45",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "Finland",
+  "value": "7.76"
+ },
+ "what_it_measures": "How people rate their own lives on a ladder from 0 (worst possible) to 10 (best possible), averaged over three years of surveys.",
+ "why_it_varies": "The World Happiness Report finds that income, healthy life expectancy, social support, freedom, generosity and low corruption explain most differences between countries."
+}
