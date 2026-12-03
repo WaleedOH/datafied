@@ -1,0 +1,13 @@
+Which countries are the most crowded?
+
+This ranking compares 159 countries by the number of people per square kilometer of land.
+
+Singapore ranks first with 8,329 people per km², followed by Hong Kong at 7,166 and Bahrain at 1,986. Mongolia is the least crowded at 2 people per km², with Botswana, Libya, Namibia and Australia tied at 4. The World average was 62 in 2023.
+
+City-states and small, fertile countries are the most crowded, while countries with large deserts, ice or forest are the emptiest, even when their cities are packed.
+
+Where does your country rank?
+
+Source: World Bank, Population density (people per sq. km of land area) (2024)
+
+#populationdensity #data #worldbank #dataviz #population #geography

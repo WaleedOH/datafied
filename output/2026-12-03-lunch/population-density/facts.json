@@ -1,0 +1,116 @@
+{
+ "question": "Which countries are the most crowded?",
+ "measure": "People per square kilometer of land",
+ "unit": "people per km\u00b2",
+ "source": "World Bank, Population density (people per sq. km of land area) (2024)",
+ "countries_compared": 159,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people, with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "62",
+  "year": 2023
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Singapore",
+   "value": "8,329",
+   "year": 2024
+  },
+  {
+   "rank": 2,
+   "country": "Hong Kong",
+   "value": "7,166",
+   "year": 2024
+  },
+  {
+   "rank": 3,
+   "country": "Bahrain",
+   "value": "1,986",
+   "year": 2024
+  },
+  {
+   "rank": 4,
+   "country": "Bangladesh",
+   "value": "1,333",
+   "year": 2024
+  },
+  {
+   "rank": 5,
+   "country": "West Bank and Gaza",
+   "value": "878",
+   "year": 2024
+  },
+  {
+   "rank": 6,
+   "country": "Mauritius",
+   "value": "623",
+   "year": 2024
+  },
+  {
+   "rank": 7,
+   "country": "Rwanda",
+   "value": "600",
+   "year": 2024
+  },
+  {
+   "rank": 8,
+   "country": "Lebanon",
+   "value": "568",
+   "year": 2024
+  },
+  {
+   "rank": 9,
+   "country": "Burundi",
+   "value": "547",
+   "year": 2024
+  },
+  {
+   "rank": 10,
+   "country": "Netherlands",
+   "value": "534",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 155,
+   "country": "Botswana",
+   "value": "4",
+   "year": 2024
+  },
+  {
+   "rank": 155,
+   "country": "Libya",
+   "value": "4",
+   "year": 2024
+  },
+  {
+   "rank": 155,
+   "country": "Namibia",
+   "value": "4",
+   "year": 2024
+  },
+  {
+   "rank": 155,
+   "country": "Australia",
+   "value": "4",
+   "year": 2024
+  },
+  {
+   "rank": 159,
+   "country": "Mongolia",
+   "value": "2",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "Singapore",
+  "value": "8,329"
+ },
+ "what_it_measures": "The number of people per square kilometer of land.",
+ "why_it_varies": "City-states and small, fertile countries are the most crowded. Countries with large deserts, ice or forest are the emptiest, even when their cities are packed."
+}

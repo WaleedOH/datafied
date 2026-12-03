@@ -1,0 +1,13 @@
+How many people can read, then and now?
+
+This chart tracks the share of adults in the world who can read and write. Figures before 1950 are historical estimates.
+
+In 1820, 12.0% of adults worldwide could read and write. The share reached 36.0% by 1950 and 81.1% by 2000. In 2024 it stood at 87.7%, the highest in the series and a change of +75.7 pts since 1820.
+
+Literacy spread with free public schooling and laws requiring children to attend school, and the remaining gaps are largest where schooling is short or of low quality.
+
+Which part of this trend surprised you most?
+
+Source: Our World in Data (UNESCO, van Zanden), Share of adults who can read and write, world, % (1820-2024)
+
+#literacy #education #history #dataviz #worlddata #ourworldindata

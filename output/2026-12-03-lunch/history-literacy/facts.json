@@ -1,0 +1,57 @@
+{
+ "question": "How many people can read, then and now?",
+ "measure": "Share of adults who can read and write, world, %",
+ "unit": "%",
+ "source": "Our World in Data (UNESCO, van Zanden), Share of adults who can read and write, world, % (1820-2024)",
+ "format": "trend",
+ "period": "1820 to 2024",
+ "included": "Worldwide, each year with data",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 1820,
+  "value": "12.0%"
+ },
+ "latest": {
+  "year": 2024,
+  "value": "87.7%"
+ },
+ "highest": {
+  "year": 2024,
+  "value": "87.7%"
+ },
+ "lowest": {
+  "year": 1820,
+  "value": "12.0%"
+ },
+ "milestones": [
+  {
+   "year": 1820,
+   "value": "12.0%"
+  },
+  {
+   "year": 1900,
+   "value": "21.4%"
+  },
+  {
+   "year": 1950,
+   "value": "36.0%"
+  },
+  {
+   "year": 2000,
+   "value": "81.1%"
+  },
+  {
+   "year": 2024,
+   "value": "87.7%"
+  }
+ ],
+ "change": "+75.7 pts",
+ "cover": {
+  "country": "World",
+  "value": "87.7%"
+ },
+ "what_it_measures": "The share of adults in the world who can read and write. Figures before 1950 are historical estimates.",
+ "why_it_varies": "Literacy spread with free public schooling and laws requiring children to attend school. The remaining gaps are largest where schooling is short or of low quality."
+}
