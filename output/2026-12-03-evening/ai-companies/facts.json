@@ -1,0 +1,46 @@
+{
+ "question": "Where do the most companies use AI?",
+ "measure": "Share of surveyed companies using AI in at least one business function, %",
+ "unit": "%",
+ "source": "Our World in Data (McKinsey), Share of surveyed companies using AI in at least one business function, % (2025)",
+ "format": "leaders",
+ "data_as_of": "2025-12-31",
+ "included": "Survey of companies by McKinsey, by where they are based",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "Europe",
+   "value": "91.0%"
+  },
+  {
+   "rank": 2,
+   "name": "North America",
+   "value": "90.0%"
+  },
+  {
+   "rank": 3,
+   "name": "Developing markets",
+   "value": "88.0%"
+  },
+  {
+   "rank": 3,
+   "name": "Greater China",
+   "value": "88.0%"
+  },
+  {
+   "rank": 5,
+   "name": "Asia-Pacific",
+   "value": "82.0%"
+  }
+ ],
+ "flags": null,
+ "cover": {
+  "country": "Europe",
+  "value": "91.0%"
+ },
+ "what_it_measures": "The share of companies in McKinsey's global survey that use AI in at least one business function.",
+ "why_it_varies": "Adoption is higher among large companies and in sectors such as technology, finance and media. Survey answers depend on how each company defines using AI."
+}

@@ -1,0 +1,45 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2025-12-31",
+ "latest_year": 2025,
+ "source_name": "Our World in Data (McKinsey)",
+ "indicator_name": "Share of surveyed companies using AI in at least one business function, %",
+ "count_line": "Survey of companies by McKinsey, by where they are based",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Europe",
+   "value": 91.0,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "North America",
+   "value": 90.0,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Developing markets",
+   "value": 88.0,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Greater China",
+   "value": 88.0,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Asia-Pacific",
+   "value": 82.0,
+   "iso2": null,
+   "sub": null
+  }
+ ],
+ "period": "2025",
+ "total": 5
+}

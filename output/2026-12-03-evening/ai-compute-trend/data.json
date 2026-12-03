@@ -1,0 +1,91 @@
+{
+ "story": true,
+ "kind": "trend",
+ "as_of": "2026-11-10",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Training compute of the largest notable AI model each year, in FLOP (log scale)",
+ "count_line": "The most compute-intensive notable model released each year",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "points": [
+  [
+   2012,
+   6e+17
+  ],
+  [
+   2013,
+   2.612736e+18
+  ],
+  [
+   2014,
+   5.6e+19
+  ],
+  [
+   2015,
+   3.8e+20
+  ],
+  [
+   2016,
+   6.620000000001e+21
+  ],
+  [
+   2017,
+   8.43e+20
+  ],
+  [
+   2018,
+   8.74395e+21
+  ],
+  [
+   2019,
+   1.0773400001e+23
+  ],
+  [
+   2020,
+   3.14e+23
+  ],
+  [
+   2021,
+   2.047e+24
+  ],
+  [
+   2022,
+   2.7415e+24
+  ],
+  [
+   2023,
+   2.1e+25
+  ],
+  [
+   2024,
+   3.8e+25
+  ],
+  [
+   2025,
+   3.8e+26
+  ],
+  [
+   2026,
+   9.4e+26
+  ]
+ ],
+ "labels": {
+  "2012": "Unsupervised High-level Feature Learner (Google)",
+  "2013": "DistBelief NNLM (Google)",
+  "2014": "Seq2Seq LSTM (Google)",
+  "2015": "AlphaGo Fan (DeepMind)",
+  "2016": "GNMT (Google)",
+  "2017": "JFT (Google Research)",
+  "2018": "ResNeXt-101 32x48d (Facebook)",
+  "2019": "AlphaStar (DeepMind)",
+  "2020": "GPT-3 175B (davinci) (OpenAI)",
+  "2021": "FLAN 137B (Google Research)",
+  "2022": "Minerva (540B) (Google)",
+  "2023": "GPT-4 (Jun 2023) (OpenAI)",
+  "2024": "Llama 3.1-405B (Meta AI)",
+  "2025": "GPT-4.5 (OpenAI)",
+  "2026": "GPT-6 Astra (OpenAI)"
+ },
+ "total": 15
+}
