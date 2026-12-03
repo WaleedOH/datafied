@@ -1,0 +1,8 @@
+{
+ "topic": "history-child-mortality",
+ "format": "trend",
+ "scope": "world",
+ "dir": "output/2026-12-02-night/history-child-mortality",
+ "caption": "How many children die before age 5, then and now?\n\nThis chart shows the share of children worldwide who die before their fifth birthday. Figures before 1950 are historical estimates.\n\nIn 1900, 40.9% of children died before age 5. By 1950 the share was 24.7%, and by 2000 it was 7.7%. In 2024 it was 3.7%, a change of \u221237.2 pts since 1900.\n\nThe fall came from vaccines, clean water, sanitation, better nutrition, oral rehydration for diarrhea and treatment for infections such as malaria and pneumonia.\n\nWhich part of this trend surprised you most?\n\nSource: Our World in Data (UN IGME, Gapminder), Share of children who die before their fifth birthday, world, % (1900-2024)\n\n#childmortality #globalhealth #datavisualization #publichealth #history #data",
+ "slides": 5
+}

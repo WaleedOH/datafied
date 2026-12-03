@@ -1,0 +1,61 @@
+{
+ "question": "How many children die before age 5, then and now?",
+ "measure": "Share of children who die before their fifth birthday, world, %",
+ "unit": "%",
+ "source": "Our World in Data (UN IGME, Gapminder), Share of children who die before their fifth birthday, world, % (1900-2024)",
+ "format": "trend",
+ "period": "1900 to 2024",
+ "included": "Worldwide, each year with data",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 1900,
+  "value": "40.9%"
+ },
+ "latest": {
+  "year": 2024,
+  "value": "3.7%"
+ },
+ "highest": {
+  "year": 1900,
+  "value": "40.9%"
+ },
+ "lowest": {
+  "year": 2024,
+  "value": "3.7%"
+ },
+ "milestones": [
+  {
+   "year": 1900,
+   "value": "40.9%"
+  },
+  {
+   "year": 1925,
+   "value": "32.4%"
+  },
+  {
+   "year": 1950,
+   "value": "24.7%"
+  },
+  {
+   "year": 1975,
+   "value": "13.1%"
+  },
+  {
+   "year": 2000,
+   "value": "7.7%"
+  },
+  {
+   "year": 2024,
+   "value": "3.7%"
+  }
+ ],
+ "change": "\u221237.2 pts",
+ "cover": {
+  "country": "World",
+  "value": "3.7%"
+ },
+ "what_it_measures": "The share of children worldwide who die before their fifth birthday. Figures before 1950 are historical estimates.",
+ "why_it_varies": "The fall came from vaccines, clean water, sanitation, better nutrition, oral rehydration for diarrhea and treatment for infections such as malaria and pneumonia."
+}
