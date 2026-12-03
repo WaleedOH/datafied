@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-11-20",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Share of chess puzzles solved, %",
+ "count_line": "Best result of each of 110 models tested by Epoch AI",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "gemini-4-neon",
+   "value": 83.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Nov 2026"
+  },
+  {
+   "label": "claude-fable-5-2",
+   "value": 79.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "gpt-6.2-sol",
+   "value": 78.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "gemini-4-carbon",
+   "value": 78.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Nov 2026"
+  },
+  {
+   "label": "gpt-6.2-astra",
+   "value": 78.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "gpt-6-astra_promax",
+   "value": 76.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "gpt-6-astra",
+   "value": 74.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "gpt-5.6-sol_promax",
+   "value": 68.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Jul 2026"
+  },
+  {
+   "label": "gpt-6.1-sol",
+   "value": 68.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "claude-opus-5-5",
+   "value": 67.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  }
+ ],
+ "period": "up to Nov 2026",
+ "total": 10
+}

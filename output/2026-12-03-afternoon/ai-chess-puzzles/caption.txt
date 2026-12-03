@@ -1,0 +1,13 @@
+Which AI models solve the most chess puzzles?
+
+This ranking shows the share of chess puzzles each model solves by finding the right moves, in Epoch AI's test of language models. Dedicated chess engines are not included and are far stronger.
+
+gemini-4-neon from Google DeepMind leads with 83.0%, followed by Anthropic's claude-fable-5-2 at 79.0%. Three models share third place at 78.0%: gpt-6.2-sol, gemini-4-carbon and gpt-6.2-astra. OpenAI has six of the top 10 entries, and claude-opus-5-5 completes the list at 67.0%.
+
+General-purpose models were not built for chess, so scores reflect how well their reasoning carries over to a game that rewards calculating several moves ahead.
+
+Did any of these results surprise you?
+
+Source: Epoch AI, Share of chess puzzles solved, % (up to Nov 2026)
+
+#ai #chess #llm #benchmarks #machinelearning #datavisualization

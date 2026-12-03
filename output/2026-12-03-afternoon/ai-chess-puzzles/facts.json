@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models solve the most chess puzzles?",
+ "measure": "Share of chess puzzles solved, %",
+ "unit": "%",
+ "source": "Epoch AI, Share of chess puzzles solved, % (up to Nov 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-11-20",
+ "included": "Best result of each of 110 models tested by Epoch AI",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "gemini-4-neon",
+   "value": "83.0%",
+   "detail": "Google DeepMind, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "claude-fable-5-2",
+   "value": "79.0%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "gpt-6.2-sol",
+   "value": "78.0%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "gemini-4-carbon",
+   "value": "78.0%",
+   "detail": "Google DeepMind, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "gpt-6.2-astra",
+   "value": "78.0%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "gpt-6-astra_promax",
+   "value": "76.0%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "gpt-6-astra",
+   "value": "74.0%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "gpt-5.6-sol_promax",
+   "value": "68.0%",
+   "detail": "OpenAI, Jul 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "gpt-6.1-sol",
+   "value": "68.0%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "claude-opus-5-5",
+   "value": "67.0%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "gemini-4-neon",
+  "value": "83.0%"
+ },
+ "what_it_measures": "The share of chess puzzles a model solves by finding the right moves, in Epoch AI's test of language models (not dedicated chess engines, which are far stronger).",
+ "why_it_varies": "General-purpose models were not built for chess, so scores reflect how well their reasoning carries over to a game that rewards calculating several moves ahead."
+}
