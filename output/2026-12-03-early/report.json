@@ -1,0 +1,1043 @@
+{
+ "date": "2026-12-03",
+ "slot": "early",
+ "kind": "general",
+ "scope": "world",
+ "candidates": {
+  "birth-rate": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "160 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 15%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "160 of 160 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 15%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 15%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "smoking": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "140 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 20%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "140 of 140 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 20%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 20%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "gdp-growth": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "140 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2026 (0 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: indicator is volatile by nature"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "32 shown countries (same year) agree within 35%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "0 of 32 shown countries (same year) not covered by World Bank"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "90% of 189 countries agree with the World Bank on a shared year (minimum 85%); 19 left out"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "140 of 140 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "skipped: indicator is volatile by nature"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "skipped: indicator is volatile by nature"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "diabetes": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "160 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 30%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "160 of 160 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 30%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 30%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "armed-forces": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "156 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": false,
+     "detail": "latest data year 2020 (6 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 50%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "156 of 156 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 50%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 50%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "cereal-yield": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "156 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": false,
+     "detail": "out of range (50, 15000): Oman=27671.8, United Arab Emirates=22474.3"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 50%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "156 of 156 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 50%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 50%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "renewable-energy": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "159 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2022 (4 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 40%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "159 of 159 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 40%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "change": [
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "158 countries have a 2000-2002 baseline (minimum 80)"
+     },
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "10 countries moved in the world's direction"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 40%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 40%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "population": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "160 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2025 (1 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 8%"
+    },
+    {
+     "layer": "second-source",
+     "passed": false,
+     "detail": "disagreement: Ethiopia: World Bank 135472051.00 (2025) vs OWID 128691695.00 (2023); Trinidad and Tobago: World Bank 1367764.00 (2025) vs OWID 1502938.00 (2023)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "0 of 15 shown values not covered by OWID"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "160 of 160 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": false,
+      "detail": "disagreement: Ethiopia: World Bank 135472051.00 (2025) vs OWID 128691695.00 (2023)"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 values of the 10 most populous not covered by OWID"
+     }
+    ]
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "renewable-energy",
+   "format": "income",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "767 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": false,
+    "issues": [
+     "Slide 3 (Highest and lowest) shows country values whose years differ from what the slide says. The fact sheet dates DR Congo 96.3% and Gabon 91.3% to 2021, and Somalia 95.4%, Liberia 92.8% and Central African Republic 90.9% to 2022. Oman, Saudi Arabia, Turkmenistan, Bahrain and Qatar are dated 2021. But the slide's only date is the footer 'Source: World Bank (2020)', so readers will take these as 2020 figures. Add the correct year to each value, or a note such as 'latest year available, 2021\u20132022', and do not label the slide 2020.",
+     "Slide 3's subtitle says 'Out of 159 countries with at least 1 million people'. The fact sheet gives countries_compared = 159 but does not mention a 1-million population threshold. This inclusion rule is not supported by the fact sheet. Remove it or replace it with wording the fact sheet supports (e.g. 'Out of 159 countries')."
+    ]
+   },
+   "result": "rejected by reviewer"
+  },
+  {
+   "topic": "birth-rate",
+   "format": "ranking",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "691 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "renewable-energy",
+  "format": "income",
+  "reason": "The surprise is that the poorest countries get 74.6% of their energy from renewables and the richest get only 12.8%, so the rich-versus-poor gap is the whole story."
+ },
+ "post": {
+  "topic": "birth-rate",
+  "format": "ranking",
+  "scope": "world",
+  "dir": "output/2026-12-03-early/birth-rate",
+  "caption": "Where are the most babies born?\n\nThis ranking shows the number of babies born each year per 1,000 people, across 160 countries with at least 1 million people.\n\nCentral African Republic has the highest birth rate at 46.2 per 1,000, followed by Chad at 43.3 and Somalia at 42.3. South Korea has the lowest at 4.7, with Hong Kong at 4.9 and Ukraine at 5.5. The world average is 16.3.\n\nBirth rates depend on how many children families have and on the age of the population, since young populations have many people of childbearing age.\n\nWhere does your country rank?\n\nSource: World Bank, Birth rate, crude (per 1,000 people) (2024)\n\n#birthrate #demographics #population #data #worldbank #dataviz",
+  "slides": 5
+ },
+ "failure": null
+}

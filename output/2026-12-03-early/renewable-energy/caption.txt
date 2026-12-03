@@ -1,0 +1,13 @@
+How do rich and poor countries compare?
+
+This measures renewable energy, including hydropower, wood, solar and wind, as a share of all energy used in 2020.
+
+Low income countries get 74.6% of their energy from renewable sources, and lower middle income countries get 43.3%. Upper middle income countries are at 16.8% and high income countries at 12.8%. Both are below the world average of 19.7%.
+
+Shares are highest in poor countries that cook with wood and in countries with large hydropower, while rich industrial economies still rely mostly on fossil fuels.
+
+Where does your country fall?
+
+Source: World Bank, Renewable energy consumption (% of total final energy consumption) (2020)
+
+#renewableenergy #energydata #incomegroups #dataviz #worldbank #energytransition

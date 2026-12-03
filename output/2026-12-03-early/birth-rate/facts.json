@@ -1,0 +1,116 @@
+{
+ "question": "Where are the most babies born?",
+ "measure": "Births per 1,000 people per year",
+ "unit": "per 1,000",
+ "source": "World Bank, Birth rate, crude (per 1,000 people) (2024)",
+ "countries_compared": 160,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people, with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "16.3",
+  "year": 2024
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Central African Republic",
+   "value": "46.2",
+   "year": 2024
+  },
+  {
+   "rank": 2,
+   "country": "Chad",
+   "value": "43.3",
+   "year": 2024
+  },
+  {
+   "rank": 3,
+   "country": "Somalia",
+   "value": "42.3",
+   "year": 2024
+  },
+  {
+   "rank": 4,
+   "country": "Niger",
+   "value": "41.4",
+   "year": 2024
+  },
+  {
+   "rank": 5,
+   "country": "DR Congo",
+   "value": "40.9",
+   "year": 2024
+  },
+  {
+   "rank": 6,
+   "country": "Mali",
+   "value": "39.5",
+   "year": 2024
+  },
+  {
+   "rank": 7,
+   "country": "Angola",
+   "value": "37.2",
+   "year": 2024
+  },
+  {
+   "rank": 8,
+   "country": "Mozambique",
+   "value": "37.0",
+   "year": 2024
+  },
+  {
+   "rank": 9,
+   "country": "Afghanistan",
+   "value": "35.0",
+   "year": 2024
+  },
+  {
+   "rank": 10,
+   "country": "Tanzania",
+   "value": "34.8",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 156,
+   "country": "Japan",
+   "value": "5.7",
+   "year": 2024
+  },
+  {
+   "rank": 156,
+   "country": "Puerto Rico (US)",
+   "value": "5.7",
+   "year": 2024
+  },
+  {
+   "rank": 158,
+   "country": "Ukraine",
+   "value": "5.5",
+   "year": 2024
+  },
+  {
+   "rank": 159,
+   "country": "Hong Kong",
+   "value": "4.9",
+   "year": 2024
+  },
+  {
+   "rank": 160,
+   "country": "South Korea",
+   "value": "4.7",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "Central African Republic",
+  "value": "46.2"
+ },
+ "what_it_measures": "Babies born each year per 1,000 people.",
+ "why_it_varies": "It depends on how many children families have and on the age of the population: young populations have many people of childbearing age."
+}

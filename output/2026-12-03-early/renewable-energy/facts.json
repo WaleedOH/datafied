@@ -1,0 +1,108 @@
+{
+ "question": "How do rich and poor countries compare?",
+ "measure": "Renewable energy, % of total final energy consumption",
+ "unit": "%",
+ "source": "World Bank, Renewable energy consumption (% of total final energy consumption) (2020)",
+ "countries_compared": 159,
+ "entities": "countries",
+ "entity": "country",
+ "included": "World Bank figures for each group, covering all its countries.",
+ "world_figure": {
+  "label": "World average",
+  "value": "19.7%",
+  "year": 2020
+ },
+ "format": "income",
+ "income_groups": [
+  {
+   "group": "High income",
+   "value": "12.8%",
+   "year": 2020
+  },
+  {
+   "group": "Upper middle income",
+   "value": "16.8%",
+   "year": 2020
+  },
+  {
+   "group": "Lower middle income",
+   "value": "43.3%",
+   "year": 2020
+  },
+  {
+   "group": "Low income",
+   "value": "74.6%",
+   "year": 2020
+  }
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "DR Congo",
+   "value": "96.3%",
+   "year": 2021
+  },
+  {
+   "rank": 2,
+   "country": "Somalia",
+   "value": "95.4%",
+   "year": 2022
+  },
+  {
+   "rank": 3,
+   "country": "Liberia",
+   "value": "92.8%",
+   "year": 2022
+  },
+  {
+   "rank": 4,
+   "country": "Gabon",
+   "value": "91.3%",
+   "year": 2021
+  },
+  {
+   "rank": 5,
+   "country": "Central African Republic",
+   "value": "90.9%",
+   "year": 2022
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 153,
+   "country": "Oman",
+   "value": "0.1%",
+   "year": 2021
+  },
+  {
+   "rank": 153,
+   "country": "Saudi Arabia",
+   "value": "0.1%",
+   "year": 2021
+  },
+  {
+   "rank": 153,
+   "country": "Turkmenistan",
+   "value": "0.1%",
+   "year": 2021
+  },
+  {
+   "rank": 158,
+   "country": "Bahrain",
+   "value": "0.0%",
+   "year": 2021
+  },
+  {
+   "rank": 158,
+   "country": "Qatar",
+   "value": "0.0%",
+   "year": 2021
+  }
+ ],
+ "cover": {
+  "country": "Low income",
+  "value": "74.6%"
+ },
+ "what_it_measures": "Renewable energy, including hydropower, wood, solar and wind, as a share of all energy used.",
+ "why_it_varies": "Shares are highest in poor countries that cook with wood and in countries with large hydropower. Rich industrial economies still rely mostly on fossil fuels."
+}
