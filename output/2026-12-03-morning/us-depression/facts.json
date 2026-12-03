@@ -1,0 +1,93 @@
+{
+ "question": "Where have the most adults been diagnosed with depression?",
+ "measure": "Adults ever told by a health professional they have a depressive disorder, %",
+ "unit": "%",
+ "source": "CDC BRFSS, Adults ever told by a health professional they have a depressive disorder, % (2024-2025)",
+ "countries_compared": 51,
+ "entities": "states",
+ "entity": "state",
+ "included": "States (counting dc as one), with recent data",
+ "world_figure": {
+  "label": "Median state",
+  "value": "22.3%",
+  "year": 2025
+ },
+ "format": "map",
+ "map_legend": [
+  "Under 19.2%",
+  "19.2% to 20.9%",
+  "20.9% to 23.6%",
+  "23.6% to 24.7%",
+  "24.7% and up"
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "West Virginia",
+   "value": "29.6%",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Kentucky",
+   "value": "29.0%",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Ohio",
+   "value": "27.8%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Michigan",
+   "value": "27.0%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Vermont",
+   "value": "26.9%",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 46,
+   "country": "Connecticut",
+   "value": "17.8%",
+   "year": 2025
+  },
+  {
+   "rank": 48,
+   "country": "Georgia",
+   "value": "17.6%",
+   "year": 2025
+  },
+  {
+   "rank": 49,
+   "country": "New York",
+   "value": "15.7%",
+   "year": 2025
+  },
+  {
+   "rank": 50,
+   "country": "Hawaii",
+   "value": "13.4%",
+   "year": 2025
+  },
+  {
+   "rank": 51,
+   "country": "New Jersey",
+   "value": "13.1%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "West Virginia",
+  "value": "29.6%"
+ },
+ "what_it_measures": "Adults who have ever been told by a doctor or other health professional that they have depression.",
+ "why_it_varies": "Diagnosed rates depend both on how common depression is and on how often people see providers who diagnose it. Poverty, chronic illness and isolation raise the risk."
+}
