@@ -187,5 +187,16 @@
   "status": "published",
   "media_id": "17947937004368566",
   "published_at": "2026-12-03T19:00:40"
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "night",
+  "topic": "gdp-per-capita-usd",
+  "format": "ranking",
+  "scope": "world",
+  "media_type": "carousel",
+  "status": "published",
+  "media_id": "18130635359484363",
+  "published_at": "2026-12-03T21:00:55"
  }
 ]
