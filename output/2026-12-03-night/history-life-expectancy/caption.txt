@@ -1,0 +1,13 @@
+How much longer do people live than in 1900?
+
+This chart shows life expectancy at birth for the world as a whole: how long a newborn would live on average at that year's death rates. Figures before 1950 are historical estimates.
+
+In 1900, world life expectancy was 32.0 years. It reached 46.4 in 1950, 58.3 in 1975 and 66.4 in 2000. In 2023 it stood at 73.2 years, the highest on record and a change of +41.2 years since 1900.
+
+Most of the gain came from fewer deaths in childhood, thanks to clean water, sanitation, vaccines, antibiotics and better nutrition, while wars and pandemics cause the dips.
+
+What surprised you most about this trend?
+
+Source: Our World in Data (UN, Riley, Zijdeman), Life expectancy at birth, world, in years (1900-2023)
+
+#lifeexpectancy #globalhealth #datavisualization #publichealth #demographics #history

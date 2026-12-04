@@ -1,0 +1,110 @@
+{
+ "question": "Where does everyone have a toilet?",
+ "measure": "People using at least basic sanitation services, % of population",
+ "unit": "%",
+ "source": "World Bank, People using at least basic sanitation services (% of population) (2024)",
+ "countries_compared": 152,
+ "entities": "countries",
+ "entity": "country",
+ "included": "World Bank figures for each group, covering all its countries.",
+ "world_figure": {
+  "label": "World average",
+  "value": "82.2%",
+  "year": 2024
+ },
+ "format": "regions",
+ "regions": [
+  {
+   "group": "North America",
+   "value": "99.5%",
+   "year": 2024
+  },
+  {
+   "group": "Europe & Central Asia",
+   "value": "97.4%",
+   "year": 2024
+  },
+  {
+   "group": "East Asia & Pacific",
+   "value": "94.8%",
+   "year": 2024
+  },
+  {
+   "group": "Latin America & Caribbean",
+   "value": "90.3%",
+   "year": 2024
+  },
+  {
+   "group": "Middle East, North Africa, Afghanistan & Pakistan",
+   "value": "83.7%",
+   "year": 2024
+  },
+  {
+   "group": "South Asia",
+   "value": "82.0%",
+   "year": 2024
+  },
+  {
+   "group": "Sub-Saharan Africa",
+   "value": "37.1%",
+   "year": 2024
+  }
+ ],
+ "top_country_per_region": [
+  {
+   "region": "East Asia & Pacific",
+   "rank": 1,
+   "country": "Australia",
+   "value": "100.0%",
+   "year": 2024
+  },
+  {
+   "region": "Europe & Central Asia",
+   "rank": 1,
+   "country": "Austria",
+   "value": "100.0%",
+   "year": 2024
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "rank": 1,
+   "country": "Puerto Rico (US)",
+   "value": "100.0%",
+   "year": 2024
+  },
+  {
+   "region": "Middle East & North Africa",
+   "rank": 1,
+   "country": "Bahrain",
+   "value": "100.0%",
+   "year": 2024
+  },
+  {
+   "region": "North America",
+   "rank": 19,
+   "country": "United States",
+   "value": "99.6%",
+   "year": 2024
+  },
+  {
+   "region": "South Asia",
+   "rank": 68,
+   "country": "Sri Lanka",
+   "value": "95.4%",
+   "year": 2024
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "rank": 57,
+   "country": "Mauritius",
+   "value": "97.4%",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "North America",
+  "value": "99.5%"
+ },
+ "what_it_measures": "People who use a toilet or latrine that is not shared with other households and keeps waste away from people.",
+ "why_it_varies": "Poor sanitation spreads disease. It is most common in rural areas of low-income countries."
+}

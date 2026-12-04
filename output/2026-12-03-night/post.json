@@ -1,0 +1,8 @@
+{
+ "topic": "gdp-per-capita-usd",
+ "format": "ranking",
+ "scope": "world",
+ "dir": "output/2026-12-03-night/gdp-per-capita-usd",
+ "caption": "Where is output per person highest in dollars?\n\nThis ranks 139 countries by the value of everything their economy produces in a year, divided by population and converted to US dollars at market exchange rates, without adjusting for local prices.\n\nIreland ranks first at $127,837, followed by Switzerland at $124,478 and Norway at $115,188. The United States is fifth at $95,212. Madagascar is lowest at $649, and the world average is $15,889.\n\nThe figure reflects productivity, education, capital and natural resources, and exchange rates move it a lot: a weaker currency lowers the dollar figure even if nothing changes at home.\n\nWhere does your country rank?\n\nSource: IMF World Economic Outlook, GDP per person at market exchange rates, US$ (IMF estimate) (2026)\n\n#gdppercapita #economy #imf #worldeconomy #data #datavisualization",
+ "slides": 5
+}

@@ -1,0 +1,116 @@
+{
+ "question": "Where is output per person highest in dollars?",
+ "measure": "GDP per person at market exchange rates, US$ (IMF estimate)",
+ "unit": "US$",
+ "source": "IMF World Economic Outlook, GDP per person at market exchange rates, US$ (IMF estimate) (2026)",
+ "countries_compared": 139,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people (12 left out where imf and world bank figures disagree), with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "$15,889",
+  "year": 2026
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "Ireland",
+   "value": "$127,837",
+   "year": 2026
+  },
+  {
+   "rank": 2,
+   "country": "Switzerland",
+   "value": "$124,478",
+   "year": 2026
+  },
+  {
+   "rank": 3,
+   "country": "Norway",
+   "value": "$115,188",
+   "year": 2026
+  },
+  {
+   "rank": 4,
+   "country": "Singapore",
+   "value": "$109,117",
+   "year": 2026
+  },
+  {
+   "rank": 5,
+   "country": "United States",
+   "value": "$95,212",
+   "year": 2026
+  },
+  {
+   "rank": 6,
+   "country": "Denmark",
+   "value": "$82,714",
+   "year": 2026
+  },
+  {
+   "rank": 7,
+   "country": "Netherlands",
+   "value": "$78,535",
+   "year": 2026
+  },
+  {
+   "rank": 8,
+   "country": "Australia",
+   "value": "$75,172",
+   "year": 2026
+  },
+  {
+   "rank": 9,
+   "country": "Israel",
+   "value": "$72,441",
+   "year": 2026
+  },
+  {
+   "rank": 10,
+   "country": "Sweden",
+   "value": "$69,244",
+   "year": 2026
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 135,
+   "country": "Sierra Leone",
+   "value": "$946",
+   "year": 2026
+  },
+  {
+   "rank": 136,
+   "country": "Niger",
+   "value": "$774",
+   "year": 2026
+  },
+  {
+   "rank": 137,
+   "country": "Malawi",
+   "value": "$740",
+   "year": 2026
+  },
+  {
+   "rank": 138,
+   "country": "Mozambique",
+   "value": "$673",
+   "year": 2026
+  },
+  {
+   "rank": 139,
+   "country": "Madagascar",
+   "value": "$649",
+   "year": 2026
+  }
+ ],
+ "cover": {
+  "country": "Ireland",
+  "value": "$127,837"
+ },
+ "what_it_measures": "The value of everything an economy produces in a year, divided by its population, converted to US dollars at market exchange rates (IMF estimate for this year). It is not adjusted for local prices.",
+ "why_it_varies": "It reflects productivity, education, capital and natural resources. Exchange rates move it a lot: a weaker currency lowers the dollar figure even if nothing changes at home."
+}
