@@ -1,0 +1,85 @@
+{
+ "question": "How does the US compare with other rich democracies?",
+ "measure": "General government gross debt, % of GDP (IMF estimate)",
+ "unit": "%",
+ "source": "IMF World Economic Outlook, General government gross debt, % of GDP (IMF estimate) (2026)",
+ "countries_compared": 147,
+ "entities": "countries",
+ "entity": "country",
+ "included": "The US, the rest of the G7, South Korea and Australia",
+ "world_figure": {
+  "label": "World average",
+  "value": "94.6%",
+  "year": 2026
+ },
+ "format": "us_peers",
+ "united_states": {
+  "value": "126.8%",
+  "year": 2026,
+  "rank_among_peers": 3,
+  "peers_compared": 9,
+  "rank_among_all_countries": 7
+ },
+ "peers": [
+  {
+   "rank": 2,
+   "country": "Japan",
+   "value": "199.4%",
+   "year": 2026
+  },
+  {
+   "rank": 5,
+   "country": "Italy",
+   "value": "137.9%",
+   "year": 2026
+  },
+  {
+   "rank": 7,
+   "country": "United States",
+   "value": "126.8%",
+   "year": 2026
+  },
+  {
+   "rank": 9,
+   "country": "France",
+   "value": "118.5%",
+   "year": 2026
+  },
+  {
+   "rank": 10,
+   "country": "Canada",
+   "value": "115.6%",
+   "year": 2026
+  },
+  {
+   "rank": 14,
+   "country": "United Kingdom",
+   "value": "102.0%",
+   "year": 2026
+  },
+  {
+   "rank": 51,
+   "country": "Germany",
+   "value": "64.6%",
+   "year": 2026
+  },
+  {
+   "rank": 71,
+   "country": "Australia",
+   "value": "52.6%",
+   "year": 2026
+  },
+  {
+   "rank": 85,
+   "country": "South Korea",
+   "value": "47.3%",
+   "year": 2026
+  }
+ ],
+ "cover": {
+  "country": "United States",
+  "value": "126.8%"
+ },
+ "what_it_measures": "Everything a country's governments owe, as a share of one year of its economic output (GDP), as estimated by the IMF.",
+ "why_it_varies": "Debt builds up through years of deficits, recessions, wars and bank rescues. Rich countries can usually borrow more cheaply and for longer, so they can carry higher debt than poorer ones."
+}

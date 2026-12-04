@@ -1,0 +1,13 @@
+How does the US compare with other rich democracies?
+
+This measures everything a country's governments owe, as a share of one year of its economic output (GDP), as estimated by the IMF. The comparison covers the US, the rest of the G7, South Korea and Australia.
+
+US government debt is estimated at 126.8% of GDP in 2026. That ranks 3rd of the 9 countries shown and 7th of 147 countries. Japan is highest in the group at 199.4%, followed by Italy at 137.9%, while South Korea is lowest at 47.3%. The world average is 94.6%.
+
+Debt builds up through years of deficits, recessions, wars and bank rescues, and rich countries can usually borrow more cheaply and for longer, so they can carry higher debt than poorer ones.
+
+Where does your country stand?
+
+Source: IMF World Economic Outlook, General government gross debt, % of GDP (IMF estimate) (2026)
+
+#governmentdebt #publicdebt #economics #g7 #imf #dataviz
