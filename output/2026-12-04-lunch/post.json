@@ -1,0 +1,9 @@
+{
+ "topic": "homicide",
+ "format": "us_peers",
+ "scope": "us",
+ "dir": "output/2026-12-04-lunch/homicide",
+ "caption": "How does the US compare with other rich democracies?\n\nThis ranking counts intentional killings per 100,000 people, as recorded by police and health authorities.\n\nThe United States records 6 per 100,000, the highest of the 9 countries compared and 29th of 99 countries overall. Canada follows at 2. France, the United Kingdom, Germany, Australia and Italy each record 1, and Japan and South Korea record 0. The world average is 5. All figures are for 2023, except the UK figure, which is for 2021.\n\nRates are highest where organized crime, drug trafficking and gun availability combine with weak policing and courts, especially in parts of Latin America and southern Africa.\n\nWhere does your country stand?\n\nSource: World Bank, Intentional homicides (per 100,000 people) (2021-2023)\n\n#homicide #crimedata #unitedstates #g7 #worldbank #datavisualization",
+ "slides": 4,
+ "reel": "output/2026-12-04-lunch/homicide/reel.mp4"
+}

@@ -1,0 +1,85 @@
+{
+ "question": "How does the US compare with other rich democracies?",
+ "measure": "Intentional homicides per 100,000 people",
+ "unit": "per 100,000",
+ "source": "World Bank, Intentional homicides (per 100,000 people) (2021-2023)",
+ "countries_compared": 99,
+ "entities": "countries",
+ "entity": "country",
+ "included": "The US, the rest of the G7, South Korea and Australia",
+ "world_figure": {
+  "label": "World average",
+  "value": "5",
+  "year": 2023
+ },
+ "format": "us_peers",
+ "united_states": {
+  "value": "6",
+  "year": 2023,
+  "rank_among_peers": 1,
+  "peers_compared": 9,
+  "rank_among_all_countries": 29
+ },
+ "peers": [
+  {
+   "rank": 29,
+   "country": "United States",
+   "value": "6",
+   "year": 2023
+  },
+  {
+   "rank": 45,
+   "country": "Canada",
+   "value": "2",
+   "year": 2023
+  },
+  {
+   "rank": 56,
+   "country": "France",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 56,
+   "country": "United Kingdom",
+   "value": "1",
+   "year": 2021
+  },
+  {
+   "rank": 56,
+   "country": "Germany",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 56,
+   "country": "Australia",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 56,
+   "country": "Italy",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 92,
+   "country": "South Korea",
+   "value": "0",
+   "year": 2023
+  },
+  {
+   "rank": 92,
+   "country": "Japan",
+   "value": "0",
+   "year": 2023
+  }
+ ],
+ "cover": {
+  "country": "United States",
+  "value": "6"
+ },
+ "what_it_measures": "Intentional killings per 100,000 people, as recorded by police and health authorities.",
+ "why_it_varies": "Rates are highest where organized crime, drug trafficking and gun availability combine with weak policing and courts, especially in parts of Latin America and southern Africa."
+}
