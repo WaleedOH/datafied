@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models get the most facts right?",
+ "measure": "SimpleQA Verified: share of short factual questions answered correctly, %",
+ "unit": "%",
+ "source": "Epoch AI, SimpleQA Verified: share of short factual questions answered correctly, % (up to Dec 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-12-01",
+ "included": "Best result of each of 106 models tested by Epoch AI",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "claude-fable-5-2",
+   "value": "94.0%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "gpt-6.2-astra",
+   "value": "78.5%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "gemini-4-carbon",
+   "value": "77.7%",
+   "detail": "Google DeepMind, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "gemini-4-argon",
+   "value": "76.0%",
+   "detail": "Google DeepMind, Oct 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "gpt-6-astra",
+   "value": "75.6%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "gemini-4-neon",
+   "value": "75.2%",
+   "detail": "Google DeepMind, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "gpt-6.1-sol",
+   "value": "73.9%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "gemini-3.1-pro-preview",
+   "value": "73.5%",
+   "detail": "Google DeepMind, Feb 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "claude-opus-5-5",
+   "value": "72.2%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "gemini-4-hydrogen",
+   "value": "70.9%",
+   "detail": "Google DeepMind, Nov 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "claude-fable-5-2",
+  "value": "94.0%"
+ },
+ "what_it_measures": "The share of short factual questions a model answers correctly without searching the web (SimpleQA Verified), run by Epoch AI.",
+ "why_it_varies": "It mostly reflects how much factual knowledge a model has absorbed in training and how well it avoids guessing. Larger models tend to know more."
+}

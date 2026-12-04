@@ -1,0 +1,91 @@
+{
+ "question": "Which AI labs release the most notable models?",
+ "measure": "Notable AI models released in the past 12 months, by developer",
+ "unit": "Notable AI models released in the past 12 months, by developer",
+ "source": "Epoch AI, Notable AI models released in the past 12 months, by developer (Dec 2025 to Nov 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-11-10",
+ "included": "Out of 116 notable models released since Dec 2025",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "OpenAI",
+   "value": "23",
+   "detail": "United States",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Alibaba",
+   "value": "11",
+   "detail": "China",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 2,
+   "name": "Anthropic",
+   "value": "11",
+   "detail": "United States",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Google DeepMind",
+   "value": "7",
+   "detail": "United States",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Meta AI",
+   "value": "5",
+   "detail": "United States",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Z.ai (Zhipu AI)",
+   "value": "5",
+   "detail": "China",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 7,
+   "name": "DeepSeek",
+   "value": "4",
+   "detail": "China",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 7,
+   "name": "Microsoft",
+   "value": "4",
+   "detail": "United States",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "Xiaomi Corp",
+   "value": "4",
+   "detail": "China",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 10,
+   "name": "ByteDance",
+   "value": "3",
+   "detail": "China",
+   "flag_shown": "China"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "OpenAI",
+  "value": "23"
+ },
+ "what_it_measures": "How many notable AI models each developer released in the past 12 months. Epoch AI counts a model as notable if it was state of the art, highly cited, historically important or widely used.",
+ "why_it_varies": "Releasing many notable models takes large amounts of computing power, money and research staff, which only a few companies have. Labs also differ in how often they publish versions rather than one big model."
+}

@@ -1,0 +1,13 @@
+Which AI labs release the most notable models?
+
+This counts how many notable AI models each developer released in the past 12 months, where Epoch AI treats a model as notable if it was state of the art, highly cited, historically important or widely used.
+
+OpenAI leads with 23 of the 116 notable models released since Dec 2025. Alibaba and Anthropic share second place with 11 each, followed by Google DeepMind with 7. ByteDance rounds out the top 10 with 3.
+
+Releasing many notable models takes large amounts of computing power, money and research staff, which only a few companies have, and labs also differ in how often they publish versions rather than one big model.
+
+Which lab on this list surprised you, and who do you expect to move up next year?
+
+Source: Epoch AI, Notable AI models released in the past 12 months, by developer (Dec 2025 to Nov 2026)
+
+#ai #artificialintelligence #machinelearning #aimodels #datavisualization #data

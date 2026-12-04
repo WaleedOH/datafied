@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-01",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "SimpleQA Verified: share of short factual questions answered correctly, %",
+ "count_line": "Best result of each of 106 models tested by Epoch AI",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "claude-fable-5-2",
+   "value": 94.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "gpt-6.2-astra",
+   "value": 78.5,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "gemini-4-carbon",
+   "value": 77.7,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Nov 2026"
+  },
+  {
+   "label": "gemini-4-argon",
+   "value": 76.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Oct 2026"
+  },
+  {
+   "label": "gpt-6-astra",
+   "value": 75.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "gemini-4-neon",
+   "value": 75.2,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Nov 2026"
+  },
+  {
+   "label": "gpt-6.1-sol",
+   "value": 73.9,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "gemini-3.1-pro-preview",
+   "value": 73.5,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Feb 2026"
+  },
+  {
+   "label": "claude-opus-5-5",
+   "value": 72.2,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "gemini-4-hydrogen",
+   "value": 70.89999999999999,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, Nov 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}

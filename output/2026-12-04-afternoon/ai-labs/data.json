@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-11-10",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Notable AI models released in the past 12 months, by developer",
+ "count_line": "Out of 116 notable models released since Dec 2025",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "OpenAI",
+   "value": 23,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "United States"
+  },
+  {
+   "label": "Alibaba",
+   "value": 11,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "China"
+  },
+  {
+   "label": "Anthropic",
+   "value": 11,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "United States"
+  },
+  {
+   "label": "Google DeepMind",
+   "value": 7,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "United States"
+  },
+  {
+   "label": "Meta AI",
+   "value": 5,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "United States"
+  },
+  {
+   "label": "Z.ai (Zhipu AI)",
+   "value": 5,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "China"
+  },
+  {
+   "label": "DeepSeek",
+   "value": 4,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "China"
+  },
+  {
+   "label": "Microsoft",
+   "value": 4,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "United States"
+  },
+  {
+   "label": "Xiaomi Corp",
+   "value": 4,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "China"
+  },
+  {
+   "label": "ByteDance",
+   "value": 3,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "China"
+  }
+ ],
+ "period": "Dec 2025 to Nov 2026",
+ "total": 10
+}

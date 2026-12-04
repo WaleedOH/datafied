@@ -1,0 +1,13 @@
+Which AI models get the most facts right?
+
+SimpleQA Verified, run by Epoch AI, measures the share of short factual questions a model answers correctly without searching the web. The ranking uses the best result of each of 106 models tested.
+
+claude-fable-5-2 from Anthropic leads with 94.0%. gpt-6.2-astra from OpenAI is second at 78.5%, and gemini-4-carbon from Google DeepMind is third at 77.7%. gemini-4-hydrogen from Google DeepMind is tenth at 70.9%.
+
+Scores mostly reflect how much factual knowledge a model took in during training and how well it avoids guessing, and larger models tend to know more.
+
+Which result surprised you?
+
+Source: Epoch AI, SimpleQA Verified: share of short factual questions answered correctly, % (up to Dec 2026)
+
+#ai #artificialintelligence #llm #aibenchmarks #datavisualization #machinelearning
