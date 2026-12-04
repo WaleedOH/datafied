@@ -1,0 +1,93 @@
+{
+ "question": "Where is obesity most common?",
+ "measure": "Adults with obesity (BMI 30 or more), %",
+ "unit": "%",
+ "source": "CDC BRFSS, Adults with obesity (BMI 30 or more), % (2024-2025)",
+ "countries_compared": 51,
+ "entities": "states",
+ "entity": "state",
+ "included": "States (counting dc as one), with recent data",
+ "world_figure": {
+  "label": "Median state",
+  "value": "33.9%",
+  "year": 2025
+ },
+ "format": "map",
+ "map_legend": [
+  "Under 30.2%",
+  "30.2% to 33.0%",
+  "33.0% to 35.3%",
+  "35.3% to 36.7%",
+  "36.7% and up"
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "Mississippi",
+   "value": "40.4%",
+   "year": 2024
+  },
+  {
+   "rank": 2,
+   "country": "Alabama",
+   "value": "39.7%",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "North Dakota",
+   "value": "39.1%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Kentucky",
+   "value": "38.9%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Oklahoma",
+   "value": "38.1%",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 47,
+   "country": "Massachusetts",
+   "value": "27.0%",
+   "year": 2025
+  },
+  {
+   "rank": 47,
+   "country": "New Jersey",
+   "value": "27.0%",
+   "year": 2025
+  },
+  {
+   "rank": 49,
+   "country": "Hawaii",
+   "value": "26.4%",
+   "year": 2025
+  },
+  {
+   "rank": 50,
+   "country": "Colorado",
+   "value": "25.7%",
+   "year": 2025
+  },
+  {
+   "rank": 51,
+   "country": "District of Columbia",
+   "value": "24.2%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "Mississippi",
+  "value": "40.4%"
+ },
+ "what_it_measures": "Adults whose body mass index is 30 or higher, based on the height and weight they report in the CDC survey.",
+ "why_it_varies": "Rates are higher where incomes are lower, healthy food costs more or is harder to reach, and daily life involves more driving and less walking. Self-reported weight tends to understate the true rate."
+}

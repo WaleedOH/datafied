@@ -1,0 +1,13 @@
+Where is obesity most common?
+
+This map shows the share of adults whose body mass index is 30 or higher, based on the height and weight they report in the CDC survey, across the 50 states and the District of Columbia.
+
+Mississippi has the highest rate at 40.4% (2024 data), followed by Alabama at 39.7% and North Dakota at 39.1%. The District of Columbia has the lowest at 24.2%, with Colorado at 25.7% and Hawaii at 26.4%. The median state is at 33.9%.
+
+Rates tend to be higher where incomes are lower, healthy food costs more or is harder to reach, and daily life involves more driving and less walking, and because weight is self-reported, the survey tends to understate the true rate.
+
+Where does your state fall on the map?
+
+Source: CDC BRFSS, Adults with obesity (BMI 30 or more), % (2024-2025)
+
+#obesity #publichealth #datavisualization #unitedstates #cdc #maps

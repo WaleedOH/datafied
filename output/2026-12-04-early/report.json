@@ -1,0 +1,829 @@
+{
+ "date": "2026-12-04",
+ "slot": "early",
+ "kind": "general",
+ "scope": "us",
+ "candidates": {
+  "us-smoking": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "51 states with recent data (minimum 50)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2025 (1 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 35%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "51 of 51 states on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ]
+   }
+  },
+  "us-obesity": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "51 states with recent data (minimum 50)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2025 (1 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 20%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "51 of 51 states on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ]
+   }
+  },
+  "us-cost-barrier": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "51 states with recent data (minimum 50)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2025 (1 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 35%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "51 of 51 states on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ]
+   }
+  },
+  "us-no-doctor": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "51 states with recent data (minimum 50)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2025 (1 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 30%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "51 of 51 states on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ]
+   }
+  },
+  "air-pollution": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "158 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2023 (3 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 30%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "158 of 158 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 30%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": false,
+      "detail": "implausible jumps: Canada 2022->2023: 6.60->8.83 (34%)"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "research-spending": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "91 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 40%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "91 of 91 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": false,
+      "detail": "5 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 40%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": false,
+      "detail": "4 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": false,
+      "detail": "2 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 8 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 40%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "fertility": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "160 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 15%"
+    },
+    {
+     "layer": "second-source",
+     "passed": false,
+     "detail": "disagreement: Hong Kong: World Bank 0.84 (2024) vs OWID 0.72 (2023)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "0 of 15 shown values not covered by OWID"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "160 of 160 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 15%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "10 values of the 10 most populous agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 values of the 10 most populous not covered by OWID"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "change": [
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "160 countries have a 2000-2002 baseline (minimum 80)"
+     },
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "10 countries moved in the world's direction"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 15%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "10 latest values of the movers agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 latest values of the movers not covered by OWID"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "10 baseline values of the movers agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 baseline values of the movers not covered by OWID"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 15%"
+     },
+     {
+      "layer": "second-source",
+      "passed": false,
+      "detail": "disagreement: Australia: World Bank 1.48 (2024) vs OWID 1.64 (2023)"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 9 values of the US and its peers not covered by OWID"
+     }
+    ]
+   }
+  },
+  "forest-area": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "158 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 10%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "15 shown values agree within 8%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "0 of 15 shown values not covered by OWID"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "158 of 158 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 10%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "10 values of the 10 most populous agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 values of the 10 most populous not covered by OWID"
+     }
+    ],
+    "regions": [
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "7 of 7 regions figures available"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "regions",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "income": [
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "4 of 4 income groups figures available"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group values inside plausible range"
+     },
+     {
+      "layer": "income groups",
+      "passed": true,
+      "detail": "group figures are recent"
+     }
+    ],
+    "change": [
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "155 countries have a 2000-2002 baseline (minimum 80)"
+     },
+     {
+      "layer": "change",
+      "passed": true,
+      "detail": "10 countries moved in the world's direction"
+     },
+     {
+      "layer": "history",
+      "passed": false,
+      "detail": "implausible jumps: Nicaragua 2022->2023: 40.28->25.82 (36%)"
+     },
+     {
+      "layer": "second-source",
+      "passed": false,
+      "detail": "disagreement: Nicaragua: World Bank 25.82 (2023) vs OWID 40.09 (2023)"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 latest values of the movers not covered by OWID"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "10 baseline values of the movers agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 10 baseline values of the movers not covered by OWID"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 10%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "9 values of the US and its peers agree within 8%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "0 of 9 values of the US and its peers not covered by OWID"
+     }
+    ]
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "us-obesity",
+   "format": "map",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "868 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "us-obesity",
+  "format": "map",
+  "reason": "US obesity is a topic people worldwide already recognise, it moves the feed away from money, and a state map shows the clear Southern and Midwestern cluster, including a surprise like North Dakota near the top, better than a list could."
+ },
+ "post": {
+  "topic": "us-obesity",
+  "format": "map",
+  "scope": "us",
+  "dir": "output/2026-12-04-early/us-obesity",
+  "caption": "Where is obesity most common?\n\nThis map shows the share of adults whose body mass index is 30 or higher, based on the height and weight they report in the CDC survey, across the 50 states and the District of Columbia.\n\nMississippi has the highest rate at 40.4% (2024 data), followed by Alabama at 39.7% and North Dakota at 39.1%. The District of Columbia has the lowest at 24.2%, with Colorado at 25.7% and Hawaii at 26.4%. The median state is at 33.9%.\n\nRates tend to be higher where incomes are lower, healthy food costs more or is harder to reach, and daily life involves more driving and less walking, and because weight is self-reported, the survey tends to understate the true rate.\n\nWhere does your state fall on the map?\n\nSource: CDC BRFSS, Adults with obesity (BMI 30 or more), % (2024-2025)\n\n#obesity #publichealth #datavisualization #unitedstates #cdc #maps",
+  "slides": 5
+ },
+ "failure": null
+}
