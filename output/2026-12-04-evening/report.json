@@ -1,0 +1,495 @@
+{
+ "date": "2026-12-04",
+ "slot": "evening",
+ "kind": "ai",
+ "scope": null,
+ "candidates": {
+  "ai-swe-bench": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-06-16 (171 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-labs": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (24 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-biggest-models": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (24 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-frontiermath": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-05-28 (190 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-research": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "153 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 80%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "153 of 153 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "ai-compute-trend": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "15 years (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-11-10 (24 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-open-share": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 years (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (338 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-job-postings": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (338 days old, maximum 800)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Our World in Data (Lightcast, AI Index) only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "ai-compute-trend",
+   "format": "trend",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "943 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": false,
+    "issues": [
+     "Slide 3 and the caption contradict the chart on slide 2. Both say 'each gridline is ten times the one below', but the slide 2 gridlines are labelled 10\u00b9\u2077, 10\u00b2\u2070, 10\u00b2\u00b3 and 10\u00b2\u2076. That makes each gridline 1,000 times the one below. Either add gridlines for every power of ten or change the text to say each gridline is 1,000 times the one below.",
+     "Slide 2 shows no unit. The big numbers '6.0 \u00d7 10\u00b9\u2077 \u2192 9.4 \u00d7 10\u00b2\u2076' and the y-axis labels never say FLOP, so a reader who starts on this slide cannot tell what is being measured. Add 'FLOP' to the headline values or the axis."
+    ]
+   },
+   "result": "rejected by reviewer"
+  },
+  {
+   "topic": "ai-swe-bench",
+   "format": "leaders",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "967 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "ai-compute-trend",
+  "format": "trend",
+  "reason": "Since 2012 the compute used to train the biggest AI model each year has grown about 1.5 billion times, a striking story for a general audience; the data is recent (November 2026) and moves the feed away from the previous money post."
+ },
+ "reel_animated": {
+  "problems": [
+   "reviewer: Slide 1, row #3 (gemini-3.5-flash, 79.3%): the filled bar is about as long as the #1 bar (83.5%) and longer than the #2 bar (80.6%), which contradicts the values. At the scale the other rows use, it should stop a little short of the #2 bar.; Slide 1, row #3: the row is misaligned. Its grey bar track runs further right than every other row, likely because the longer developer label stretched it, and the '79.3%' value is pushed right of the other values and slightly past the right edge of the highlighted #1 card. Give all rows the same track width and value position."
+  ],
+  "seconds": 21.2,
+  "frames": 636,
+  "mb": 4.6,
+  "sound": {
+   "audio_seconds": 21.2,
+   "peak": 0.63,
+   "rms": 0.14,
+   "mood": "tech",
+   "problems": []
+  }
+ },
+ "reel": {
+  "problems": [],
+  "seconds": 17.2,
+  "frames": 516,
+  "mb": 0.6
+ },
+ "post": {
+  "topic": "ai-swe-bench",
+  "format": "leaders",
+  "scope": "world",
+  "dir": "output/2026-12-04-evening/ai-swe-bench",
+  "caption": "Which AI models fix the most real software bugs?\n\nThe score is the share of 500 real GitHub issues from open-source Python projects that a model fixes so the project's tests pass (SWE-bench Verified), as run by Epoch AI.\n\nAnthropic's claude-opus-4-7 ranks first with 83.5%. OpenAI's gpt-5.5-pre-release follows at 80.6%, and Google DeepMind's gemini-3.5-flash at 79.3%. Anthropic's claude-opus-4-6 and Z.ai (Zhipu AI)'s glm-5.2 tie for fourth at 78.7%, and five of the top 10 entries come from developers based in China. The ranking uses the best result of each of 32 models tested by Epoch AI.\n\nResults depend on the model's coding ability and on the agent setup around it, such as the tools it can use and how many steps it may take.\n\nWhich result surprised you, and what do you expect next?\n\nSource: Epoch AI, SWE-bench Verified: share of 500 real GitHub issues resolved, % (up to Jun 2026)\n\n#ai #swebench #aibenchmarks #softwareengineering #llm #datavisualization",
+  "slides": 4,
+  "reel": "output/2026-12-04-evening/ai-swe-bench/reel.mp4"
+ },
+ "failure": null
+}

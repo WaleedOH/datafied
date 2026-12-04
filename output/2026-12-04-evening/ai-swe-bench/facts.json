@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models fix the most real software bugs?",
+ "measure": "SWE-bench Verified: share of 500 real GitHub issues resolved, %",
+ "unit": "%",
+ "source": "Epoch AI, SWE-bench Verified: share of 500 real GitHub issues resolved, % (up to Jun 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-06-16",
+ "included": "Best result of each of 32 models tested by Epoch AI",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "claude-opus-4-7",
+   "value": "83.5%",
+   "detail": "Anthropic, Apr 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "gpt-5.5-pre-release",
+   "value": "80.6%",
+   "detail": "OpenAI, Apr 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "gemini-3.5-flash",
+   "value": "79.3%",
+   "detail": "Google DeepMind, May 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "claude-opus-4-6",
+   "value": "78.7%",
+   "detail": "Anthropic, Feb 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "glm-5.2",
+   "value": "78.7%",
+   "detail": "Z.ai (Zhipu AI), Jun 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 6,
+   "name": "deepseek-v4-pro",
+   "value": "77.6%",
+   "detail": "DeepSeek, Apr 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 7,
+   "name": "qwen3.7-max",
+   "value": "77.3%",
+   "detail": "Alibaba, May 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 8,
+   "name": "gpt-5.4-2026-03-05",
+   "value": "76.9%",
+   "detail": "OpenAI, Mar 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "qwen3.6-max-preview",
+   "value": "76.7%",
+   "detail": "Alibaba, Apr 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 9,
+   "name": "kimi-k2.6",
+   "value": "76.7%",
+   "detail": "Moonshot, Apr 2026",
+   "flag_shown": "China"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "claude-opus-4-7",
+  "value": "83.5%"
+ },
+ "what_it_measures": "The share of 500 real GitHub issues from open-source Python projects that a model fixes so that the project's tests pass (SWE-bench Verified), run by Epoch AI.",
+ "why_it_varies": "Results depend on the model's coding ability and on the agent setup around it, such as the tools it can use and how many steps it may take."
+}

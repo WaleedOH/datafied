@@ -1,0 +1,9 @@
+{
+ "topic": "ai-swe-bench",
+ "format": "leaders",
+ "scope": "world",
+ "dir": "output/2026-12-04-evening/ai-swe-bench",
+ "caption": "Which AI models fix the most real software bugs?\n\nThe score is the share of 500 real GitHub issues from open-source Python projects that a model fixes so the project's tests pass (SWE-bench Verified), as run by Epoch AI.\n\nAnthropic's claude-opus-4-7 ranks first with 83.5%. OpenAI's gpt-5.5-pre-release follows at 80.6%, and Google DeepMind's gemini-3.5-flash at 79.3%. Anthropic's claude-opus-4-6 and Z.ai (Zhipu AI)'s glm-5.2 tie for fourth at 78.7%, and five of the top 10 entries come from developers based in China. The ranking uses the best result of each of 32 models tested by Epoch AI.\n\nResults depend on the model's coding ability and on the agent setup around it, such as the tools it can use and how many steps it may take.\n\nWhich result surprised you, and what do you expect next?\n\nSource: Epoch AI, SWE-bench Verified: share of 500 real GitHub issues resolved, % (up to Jun 2026)\n\n#ai #swebench #aibenchmarks #softwareengineering #llm #datavisualization",
+ "slides": 4,
+ "reel": "output/2026-12-04-evening/ai-swe-bench/reel.mp4"
+}

@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-06-16",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "SWE-bench Verified: share of 500 real GitHub issues resolved, %",
+ "count_line": "Best result of each of 32 models tested by Epoch AI",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "claude-opus-4-7",
+   "value": 83.47107438016529,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Apr 2026"
+  },
+  {
+   "label": "gpt-5.5-pre-release",
+   "value": 80.57851239669421,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Apr 2026"
+  },
+  {
+   "label": "gemini-3.5-flash",
+   "value": 79.33884297520662,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google DeepMind, May 2026"
+  },
+  {
+   "label": "claude-opus-4-6",
+   "value": 78.71900826446281,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Feb 2026"
+  },
+  {
+   "label": "glm-5.2",
+   "value": 78.7,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "Z.ai (Zhipu AI), Jun 2026"
+  },
+  {
+   "label": "deepseek-v4-pro",
+   "value": 77.63975155279503,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "DeepSeek, Apr 2026"
+  },
+  {
+   "label": "qwen3.7-max",
+   "value": 77.27272727272727,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "Alibaba, May 2026"
+  },
+  {
+   "label": "gpt-5.4-2026-03-05",
+   "value": 76.85950413223141,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Mar 2026"
+  },
+  {
+   "label": "qwen3.6-max-preview",
+   "value": 76.65289256198346,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "Alibaba, Apr 2026"
+  },
+  {
+   "label": "kimi-k2.6",
+   "value": 76.65289256198346,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "Moonshot, Apr 2026"
+  }
+ ],
+ "period": "up to Jun 2026",
+ "total": 10
+}

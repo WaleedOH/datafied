@@ -1,0 +1,66 @@
+{
+ "question": "How fast is the computing power behind AI growing?",
+ "measure": "Training compute of the largest notable AI model each year, in FLOP (log scale)",
+ "unit": "FLOP",
+ "source": "Epoch AI, Training compute of the largest notable AI model each year, in FLOP (log scale) (2012-2026)",
+ "format": "trend",
+ "period": "2012 to 2026",
+ "included": "The most compute-intensive notable model released each year",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 2012,
+  "value": "6.0 \u00d7 10\u00b9\u2077",
+  "detail": "Unsupervised High-level Feature Learner (Google)"
+ },
+ "latest": {
+  "year": 2026,
+  "value": "9.4 \u00d7 10\u00b2\u2076",
+  "detail": "GPT-6 Astra (OpenAI)"
+ },
+ "highest": {
+  "year": 2026,
+  "value": "9.4 \u00d7 10\u00b2\u2076",
+  "detail": "GPT-6 Astra (OpenAI)"
+ },
+ "lowest": {
+  "year": 2012,
+  "value": "6.0 \u00d7 10\u00b9\u2077",
+  "detail": "Unsupervised High-level Feature Learner (Google)"
+ },
+ "milestones": [
+  {
+   "year": 2012,
+   "value": "6.0 \u00d7 10\u00b9\u2077",
+   "detail": "Unsupervised High-level Feature Learner (Google)"
+  },
+  {
+   "year": 2015,
+   "value": "3.8 \u00d7 10\u00b2\u2070",
+   "detail": "AlphaGo Fan (DeepMind)"
+  },
+  {
+   "year": 2020,
+   "value": "3.1 \u00d7 10\u00b2\u00b3",
+   "detail": "GPT-3 175B (davinci) (OpenAI)"
+  },
+  {
+   "year": 2025,
+   "value": "3.8 \u00d7 10\u00b2\u2076",
+   "detail": "GPT-4.5 (OpenAI)"
+  },
+  {
+   "year": 2026,
+   "value": "9.4 \u00d7 10\u00b2\u2076",
+   "detail": "GPT-6 Astra (OpenAI)"
+  }
+ ],
+ "growth": "1,566,666,667 times the 2012 level",
+ "cover": {
+  "country": "GPT-6 Astra",
+  "value": "9.4 \u00d7 10\u00b2\u2076"
+ },
+ "what_it_measures": "The computing power used to train the most compute-intensive notable AI model of each year, in FLOP (floating-point operations, single arithmetic steps). The scale is logarithmic: each gridline is ten times the one below. Only estimates Epoch AI rates confident or likely are used.",
+ "why_it_varies": "Developers found that larger models trained on more data with more compute perform better, so they have spent more on chips and electricity every year. Better chips also make each operation cheaper."
+}
