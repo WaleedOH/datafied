@@ -358,6 +358,13 @@ def histogram(kicker, heading, count_line, bins, fmt, source, page_no, total, ma
     return _page(kicker, head + svg + key + tail, source, page_no, total)
 
 
+def chart_page(kicker, heading, count_line, chart_html, source, page_no, total, note=None):
+    """A slide with a heading and any chart from charts.py (already drawn at the right size)."""
+    body = (f"<div class='head'><h2>{escape(heading)}</h2><p class='count'>{escape(count_line)}</p></div>{chart_html}"
+            + (f"<p class='note'>{escape(note)}</p>" if note else ""))
+    return _page(kicker, body, source, page_no, total)
+
+
 def behind(kicker, measure, measures, why, source, page_no, total):
     """"Behind the numbers": what the figure measures and why it differs between places."""
     body = (f"<div class='head'><h2>Behind the numbers</h2></div>"

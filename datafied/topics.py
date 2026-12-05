@@ -761,6 +761,8 @@ def fmt(unit, v):
         if round(mant, 1) >= 10:
             mant, exp = mant / 10, exp + 1
         return f"{mant:.1f} × 10" + str(exp).translate(SUPERSCRIPT)
+    if unit == "eci":
+        return f"{v:.1f}"
     if unit == "hours":
         return f"{v:.1f}" if v >= 1 else f"{v:.2f}"
     if unit == "tonnes_big":
@@ -787,5 +789,5 @@ UNIT_LABEL = {
     "per100k": "per 100,000", "density": "people per km²", "kg_ha": "kg per hectare", "count": "", "area": "",
     "score": "out of 10", "kcal": "kcal per person per day", "kg": "kg per person per year",
     "index": "index, 0 to 1", "ug": "µg/m³", "per100k1": "per 100,000", "index100": "index, 0 to 100",
-    "flop": "FLOP", "hours": "hours", "tonnes_big": "tonnes", "minutes": "minutes", "persons": "people per household",
+    "flop": "FLOP", "hours": "hours", "tonnes_big": "tonnes", "eci": "ECI points", "minutes": "minutes", "persons": "people per household",
 }

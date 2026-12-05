@@ -52,7 +52,7 @@ WIPE = 0.55
 # or end badge stands in for the cover card), then the hook, the context and the outro.
 KEYFRAMES = (13.0, 2.9, 17.8, 21.0)
 REVIEW_NOTE = ("These are stills from a short video (a Reel), not carousel slides. Still 1 is the finished data "
-               "scene: its highlighted #1 row (or the badge at the end of the line) is the highlight card. "
+               "scene: its highlighted #1 row (or the mint badge at the end of the line or chart) is the highlight card. "
                "Still 2 is the opening question, still 3 the context, still 4 the closing call to follow.")
 
 
@@ -78,11 +78,52 @@ def _bar_rows(topic, ds, rows, label="country"):
             for r in rows]
 
 
+CHART_KINDS = ("race", "records", "heatmap", "scatter", "donut")
+
+
+def _chart_main(kind, topic, ds, facts):
+    """Main scene for the AI capability charts: the same drawing as the carousel slide, animated."""
+    from . import charts
+    f = lambda v: fmt(topic.unit, v)
+    dur = 5.2
+    note = None
+    if kind == "race":
+        draw = lambda t0: charts.race(ds["series"], 908, 760, f, t0=t0, dur=dur)
+        heading = f"{int(ds['series'][0]['points'][0][0])} to now"
+    elif kind == "records":
+        draw = lambda t0: charts.records(ds["points"], ds["records"], 908, 760, f, t0=t0, dur=dur,
+                                         log=ds.get("log", False))
+        heading = "Every new record"
+        note = "Grey dots: every model. Mint line: the best so far."
+    elif kind == "heatmap":
+        from .formats import Heatmap
+        texts = Heatmap.texts(topic, ds)
+        shade = [[None if v is None else v / 100 for v in row] for row in ds["cells"]]
+        draw = lambda t0: charts.heatmap(ds["rows"], ds["cols"], shade, texts, 908, t0=t0)[0]
+        heading = "Six skills, six labs"
+        note = "Brighter = higher score. Ringed: best in each column. n/a: no score available."
+    elif kind == "scatter":
+        draw = lambda t0: (charts.scatter(ds["points"], ds["groups"], 908, 700, f, t0=t0, dur=dur, labels=ds["labels"])
+                           + charts.legend(list(ds["groups"].items()), t0=t0))
+        heading = "Every model"
+    else:  # donut
+        cols = charts.PALETTE
+        slices = [(l, v, cols[i % len(cols)]) for i, (l, v) in enumerate(ds["slices"])]
+        draw = lambda t0: ("<div style='display:flex;justify-content:center'>"
+                           + charts.donut(slices, 640, ds["center"], ds["center_small"], t0=t0, dur=2.6) + "</div>"
+                           + charts.legend([(f"{x['name']}: {x['count']} ({x['share']})", c)
+                                            for x, (_, _, c) in zip(facts["slices"], slices)], t0=t0 + 2.8))
+        heading = "Who built them"
+    return {"type": "chart", "heading": heading, "count": ds["count_line"], "draw": draw, "note": note}
+
+
 def spec(fmt_name, topic, ds, facts, slide_paths):
     """Everything the animation shows. Numbers come from ds (bar lengths) and facts (printed text)."""
     f = lambda v: fmt(topic.unit, v)
     main = {"type": "bars", "highlight": None}
-    if fmt_name == "leaders":
+    if fmt_name in CHART_KINDS:
+        main = _chart_main(fmt_name, topic, ds, facts)
+    elif fmt_name == "leaders":
         main.update(heading=f"Top {len(ds['items'])}", count=ds["count_line"],
                     rows=[{"label": it["label"], "sub": it.get("sub"), "value": it["value"], "text": f(it["value"]),
                            "rank": it["rank"],  # tied values share a rank, as in the fact sheet
@@ -203,6 +244,11 @@ h2 {{ font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -2px
 .legend {{ display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 18px 0 26px; font-size: 25px; color: {INK}; }}
 .legend span {{ display: inline-flex; align-items: center; gap: 10px; }}
 .legend i {{ width: 30px; height: 18px; border-radius: 5px; display: inline-block; }}
+svg [data-anim] {{ transform-box: fill-box; transform-origin: center; }}
+svg [data-anim='left'] {{ transform-origin: left center; }}
+.badge2 {{ align-self: flex-start; margin-top: 22px; background: {MINT}; color: {NAVY}; border-radius: 18px;
+           padding: 14px 24px; font-weight: 700; font-size: 32px; box-shadow: 0 10px 40px rgba(46,230,166,.35); }}
+.legend .sw {{ display: inline-flex; align-items: center; gap: 10px; }}
 .ctx {{ background: rgba(18,40,61,.92); border-radius: 28px; padding: 34px 38px; margin-top: 24px;
         border-left: 8px solid {MINT}; }}
 .ctx span {{ color: {MINT}; font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }}
@@ -248,12 +294,19 @@ function render(t) {
     else if (k === 'slam') { const q = B(raw); el.style.opacity = Math.min(1, raw * 3); el.style.transform = `scale(${1.8 - 0.8 * q})`; }
     else if (k === 'left') { el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -120}px)`; }
     else if (k === 'drop') { const q = B(raw); el.style.opacity = Math.min(1, raw * 2.5); el.style.transform = `translateX(${(1 - q) * 260}px)`; }
+    else if (k === 'pop') { const q = B(raw); el.style.opacity = Math.min(1, raw * 3); el.style.transform = `scale(${0.4 + 0.6 * q})`; }
     else if (k === 'punch') { const q = B(raw); el.style.opacity = Math.min(1, raw * 3); el.style.transform = `scale(${1.25 - 0.25 * q})`; }
     else if (k === 'grow') { el.style.width = (p * +el.dataset.w) + '%'; }
     else if (k === 'count') { el.textContent = countText(el.dataset.final, p); }
     else if (k === 'uline') { el.style.width = (p * 100) + '%'; }
     else if (k === 'ring') { el.style.opacity = raw > 0 && raw < 1 ? 1 - raw : 0; el.style.transform = `scale(${1 + raw * 0.12})`; }
     else if (k === 'draw') { el.style.strokeDashoffset = 230 * (1 - p); }
+    else if (k === 'drawpath') { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L * (1 - P(t, +el.dataset.in, +el.dataset.dur)); }
+    else if (k === 'sweep') {
+      if (!el.dataset.da) el.dataset.da = el.getAttribute('stroke-dasharray');
+      const [len, gap] = el.dataset.da.split(' ').map(Number);
+      el.style.strokeDasharray = `${len * P(t, +el.dataset.in, +el.dataset.dur)} ${gap}`;
+    }
   });
   if (typeof LINE !== 'undefined' && LINE) renderLine(t);
   if (typeof MAP !== 'undefined' && MAP) renderMap(t);
@@ -445,6 +498,13 @@ def page(s):
         body = f"<div data-in='{a + 0.35:.2f}'>{body}</div>"
     elif m["type"] == "map":
         body, map_js = _map(m, a + 0.5)
+    elif m["type"] == "chart":
+        hero = s["hero"]
+        note = (f"<p class='count' style='margin:16px 0 0' data-in='{a + 0.8:.2f}'>{escape(m['note'])}</p>"
+                if m.get("note") else "")
+        body = (m["draw"](a + 0.6) + note
+                + f"<div class='badge2' data-in='{MAIN[1] - 2.2:.2f}' data-dur='0.5' data-anim='punch' data-sfx='chime'>"
+                f"{escape(hero['name'])} · <b>{escape(hero['value'])}</b></div>")
     else:
         body = _bars(m, a + 0.6, MAIN[1] - a - 1.0)
     main = f"<div class='scene' data-from='{MAIN[0]}' data-to='{MAIN[1]}'>{head}{body}</div>"
@@ -491,7 +551,7 @@ def add_sound(s, html, silent, out):
         problems, info = soundtrack.check(wav)
     except Exception as e:
         problems, info = [f"soundtrack failed: {e}"], {}
-    LAST_AUDIO.update(info, mood=s["mood"], problems=problems)
+    LAST_AUDIO.update(info, mood=s["mood"], problems=problems, track=soundtrack.LAST_TRACK.get("name", "composed"))
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     if problems:
         cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(silent), "-c", "copy", str(out)]

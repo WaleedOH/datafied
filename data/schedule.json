@@ -1,0 +1,4 @@
+{
+ "slots": ["morning", "lunch", "evening"],
+ "note": "Post times in use (see SLOTS in datafied/pipeline.py). Raise slowly: Instagram blocked the account at 8 a day."
+}

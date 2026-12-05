@@ -22,7 +22,7 @@ ABS_FLOOR = {"pct": 1.0, "years": 0.5, "per1000": 1.0, "per100": 3.0, "children"
              "usd_big": 1e8, "count": 1000.0, "area": 10.0, "density": 1.0, "per100k": 2.0, "tonnes": 0.2,
              "liters": 0.2, "ratio": 1.0, "kg_ha": 50.0, "score": 0.15, "kcal": 50.0, "kg": 1.0,
              "index": 0.01, "minutes": 0.5, "persons": 0.05, "ug": 1.0, "per100k1": 1.0, "index100": 2.0,
-             "flop": 0.0, "hours": 0.0, "tonnes_big": 1e7}
+             "flop": 0.0, "hours": 0.0, "tonnes_big": 1e7, "eci": 0.5}
 
 BANNED = [
     "delve", "fascinating", "intriguing", "captivating", "unveil", "unlock", "journey", "landscape",
@@ -182,10 +182,24 @@ def data_checks(ds, topic, other):
 def story_checks(story, ds, cross=None):
     """Layers 1-3 for a story (stories.py). cross: {year: value} from the World Bank, or None."""
     out = []
-    values = [it["value"] for it in ds["items"]] if ds["kind"] == "leaders" else [v for _, v in ds["points"]]
-    n = len(values)
-    out.append(Check("source", n >= story.min_items, f"{n} {'items' if ds['kind'] == 'leaders' else 'years'} "
-                                                     f"(minimum {story.min_items})"))
+    kind = ds["kind"]
+    if kind == "leaders":
+        values, n, what = [it["value"] for it in ds["items"]], len(ds["items"]), "items"
+    elif kind == "race":
+        values = [v for s in ds["series"] for _, v in s["points"]]
+        n, what = len(ds["series"]), "series"
+    elif kind == "records":
+        values, n, what = [v for _, v in ds["points"]], len(ds["records"]), "records"
+    elif kind == "scatter":
+        values, n, what = [p[1] for p in ds["points"]], len(ds["points"]), "points"
+    elif kind == "donut":
+        values, n, what = [v for _, v in ds["slices"]], len(ds["slices"]), "slices"
+    elif kind == "heatmap":
+        values = [v for row in ds["cells"] for v in row if v is not None]
+        n, what = len(ds["rows"]), "rows"
+    else:
+        values, n, what = [v for _, v in ds["points"]], len(ds["points"]), "years"
+    out.append(Check("source", n >= story.min_items, f"{n} {what} (minimum {story.min_items})"))
     age = (date.today() - date.fromisoformat(ds["as_of"])).days
     out.append(Check("source", age <= story.max_age_days,
                      f"newest data from {ds['as_of']} ({age} days old, maximum {story.max_age_days})"))
@@ -193,10 +207,31 @@ def story_checks(story, ds, cross=None):
     bad = [v for v in values if not lo <= v <= hi]
     out.append(Check("source", not bad, "all values inside plausible range" if not bad else
                      f"out of range {story.value_range}: {bad[:5]}"))
-    if ds["kind"] == "leaders":
+    if kind == "leaders":
         labels = [it["label"] for it in ds["items"]]
         out.append(Check("source", len(set(labels)) == len(labels) and all(labels), "names are unique and present"))
         out.append(Check("source", values == sorted(values, reverse=True), "items are in descending order"))
+        tied = sum(v == values[0] for v in values)
+        out.append(Check("source", tied <= 3, f"{tied} entries tied at the top (maximum 3: otherwise the test no "
+                                               "longer separates them)"))
+    elif kind == "race":
+        short = [s["name"] for s in ds["series"] if len(s["points"]) < 6]
+        names = [s["name"] for s in ds["series"]]
+        out.append(Check("source", not short and len(set(names)) == len(names),
+                         "every series has at least 6 points and a unique name" if not short else
+                         f"series with too few points: {short}"))
+    elif kind == "heatmap":
+        cells = [v for row in ds["cells"] for v in row]
+        filled = sum(v is not None for v in cells) / max(len(cells), 1)
+        out.append(Check("source", filled >= 0.8, f"{filled:.0%} of cells have a result (minimum 80%)"))
+        out.append(Check("source", len(set(ds["rows"])) == len(ds["rows"]), "model names are unique"))
+    elif kind == "donut":
+        out.append(Check("source", sum(values) > 0 and all(v > 0 for v in values), "every slice is positive"))
+    elif kind in ("records", "scatter"):
+        recs = ds.get("records") or []
+        rising = all(b[1] > a[1] for a, b in zip(recs, recs[1:]))
+        out.append(Check("source", rising, "each record is higher than the one before" if rising else
+                         "records are not increasing"))
     else:
         years = [y for y, _ in ds["points"]]
         out.append(Check("source", years == sorted(set(years)), "years are unique and in order"))

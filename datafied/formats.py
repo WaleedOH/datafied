@@ -17,7 +17,7 @@ trend         (stories) cover, a line over time, milestones (linear scales only)
 import re
 from pathlib import Path
 
-from . import checks, slides
+from . import charts, checks, slides
 from .flags import flag_file
 from .sources import worldbank
 from .topics import CHANGE_NOUNS, fmt, fmt_change
@@ -802,6 +802,261 @@ class Trend:
         return (f"{facts['question']}\n\nIn {a['year']} the figure was {a['value']}. By {b['year']} it was {b['value']}."
                 "\n\nWhat do you think comes next?")
 
+# ---------- AI capability stories (stories_ai.py): race, records, heatmap, scatter, donut ----------
+
+def _q(story):
+    return re.sub(r"<[^>]+>", "", story.title_html)
+
+
+def _story_hero(story, name, value, badge, iso2=None):
+    return {"country": name, "flag": flag_file(iso2) if iso2 else None, "badge": badge, "value": value,
+            "unit": _story_unit(story)}
+
+
+def _yr(x):
+    return int(x)
+
+
+def _story_pages(story, ds, hero, chart, heading, swipe, note=None, outro="What do you <span class='hl'>expect</span> next?"):
+    source = f"{ds['source_name']} ({ds['period']})"
+    return [
+        slides.cover(story.theme, story.title_html, story.subtitle, hero, source, 1, 3, swipe=swipe),
+        slides.chart_page(story.theme, heading, ds["count_line"], chart, source, 2, 3, note),
+        slides.outro(story.theme, outro, source, 3, 3),
+    ]
+
+
+def _base_facts(story, ds, fmt_name):
+    return {"question": _q(story), "measure": story.subtitle, "unit": story.unit_text or story.subtitle,
+            "source": f"{ds['source_name']}, {story.subtitle} ({ds['period']})", "format": fmt_name,
+            "data_as_of": ds["as_of"], "included": ds["count_line"], "world_figure": None,
+            "entities": "entries", "entity": "entry"}
+
+
+class Race:
+    name = "race"
+    description = "Race chart: two to five lines over time (labs, countries, open vs closed), each ending in its value"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        return "; ".join(f"{s['name']} {fmt(story.unit, s['points'][-1][1])}" for s in ds["series"])
+
+    @staticmethod
+    def facts(story, ds):
+        f = lambda v: fmt(story.unit, v)
+        facts = _base_facts(story, ds, "race")
+        series = sorted(ds["series"], key=lambda s: -s["points"][-1][1])
+        month = lambda x: f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][min(11, int((x % 1) * 12))]} {int(x)}"
+        facts["lines"] = [{"name": s["name"], "first_value": f(s["points"][0][1]), "line_starts": month(s["points"][0][0]),
+                           "latest": f(s["points"][-1][1])} for s in series]
+        facts["note"] = "Each line starts at the first month that group released a scored model; lines may start at different times."
+        lead, second = series[0], series[1]
+        facts["leader"] = lead["name"]
+        facts["gap_to_second"] = fmt_change(story.unit, lead["points"][-1][1] - second["points"][-1][1])
+        facts["cover"] = {"country": lead["name"], "value": f(lead["points"][-1][1])}
+        facts["preview"] = [f"{s['name']} {f(s['points'][-1][1])}" for s in series]
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        f = lambda v: fmt(story.unit, v)
+        lead = max(ds["series"], key=lambda s: s["points"][-1][1])
+        chart = charts.race(ds["series"], 920, 620, f)
+        from .stories import iso2_of
+        hero = _story_hero(story, lead["name"], f(lead["points"][-1][1]), "In the lead", iso2_of(lead["name"]))
+        return _story_pages(story, ds, hero, chart, f"{_yr(ds['series'][0]['points'][0][0])} to now",
+                            "Swipe for the race →")
+
+    @staticmethod
+    def template(facts):
+        l = facts["lines"]
+        return (f"{facts['question']}\n\n{l[0]['name']} leads at {l[0]['latest']}, ahead of {l[1]['name']} at "
+                f"{l[1]['latest']}.\n\nWhat do you expect next?")
+
+
+class Records:
+    name = "records"
+    description = "Record chart: every model as a dot over time, with a step line rising at each new record"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        r = ds["records"]
+        return f"{len(r)} records; latest {r[-1][2]} {fmt(story.unit, r[-1][1])}"
+
+    @staticmethod
+    def facts(story, ds):
+        f = lambda v: fmt(story.unit, v)
+        facts = _base_facts(story, ds, "records")
+        recs = ds["records"]
+        facts["records"] = [{"model": n, "value": f(v), "year": _yr(x)} for x, v, n in recs[-6:]]
+        facts["record_count"] = len(recs)
+        facts["first_record"] = {"model": recs[0][2], "value": f(recs[0][1]), "year": _yr(recs[0][0])}
+        facts["current_record"] = {"model": recs[-1][2], "value": f(recs[-1][1]), "year": _yr(recs[-1][0])}
+        if ds.get("log", story.log) and recs[0][1] > 0:
+            facts["growth"] = f"{recs[-1][1] / recs[0][1]:,.0f} times the first record"
+            facts["scale"] = "logarithmic: each gridline is ten times the one below"
+        facts["cover"] = {"country": recs[-1][2], "value": f(recs[-1][1])}
+        facts["preview"] = [f"{n} {f(v)}" for _, v, n in recs[-3:]]
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        f = lambda v: fmt(story.unit, v)
+        rec = ds["records"][-1]
+        chart = charts.records(ds["points"], ds["records"], 920, 640, f, log=ds.get("log", story.log))
+        hero = _story_hero(story, rec[2], f(rec[1]), "Current record")
+        return _story_pages(story, ds, hero, chart, "Every new record", "Swipe for every record →",
+                            note="Grey dots: every model. Mint line: the best so far.")
+
+    @staticmethod
+    def template(facts):
+        c = facts["current_record"]
+        return f"{facts['question']}\n\nThe current record is {c['model']} at {c['value']}.\n\nWhat do you expect next?"
+
+
+class Heatmap:
+    name = "heatmap"
+    description = "Heatmap: leading models (rows) by skills (columns), darker = higher score, best in each column ringed"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        return f"{len(ds['rows'])} models x {len(ds['cols'])} skills"
+
+    @staticmethod
+    def texts(story, ds):
+        return [["n/a" if v is None else f"{v:.0f}%" for v in row] for row in ds["cells"]]
+
+    @staticmethod
+    def facts(story, ds):
+        facts = _base_facts(story, ds, "heatmap")
+        texts = Heatmap.texts(story, ds)
+        facts["models"] = [{"model": m, "lab": lab, "scores": dict(zip(ds["cols"], t))}
+                           for m, lab, t in zip(ds["rows"], ds["labs"], texts)]
+        facts["skills"] = {c: b for c, b in zip(ds["cols"], ds["benchmarks"])}
+        best = {}
+        for j, c in enumerate(ds["cols"]):
+            vals = [(row[j], ds["rows"][i]) for i, row in enumerate(ds["cells"]) if row[j] is not None]
+            if vals:
+                top = max(v for v, _ in vals)
+                best[c] = {"models": [m for v, m in vals if v == top], "score": f"{top:.0f}%"}
+        facts["best_per_skill"] = best
+        facts["note"] = ("Brighter cells mean higher scores. Scores are rounded to whole percent; the best in each "
+                         "column is ringed (ties are all ringed). n/a means no score is available for that model and test.")
+        led = {m: sum(m in b["models"] for b in best.values()) for m in ds["rows"]}
+        top = max(ds["rows"], key=lambda m: (led[m], -ds["rows"].index(m)))
+        facts["skills_led"] = {m: n for m, n in led.items() if n}
+        facts["cover"] = {"country": top, "value": f"{led[top]} of {len(ds['cols'])}"}
+        facts["preview"] = [f"{c}: {b['models'][0]} {b['score']}" for c, b in list(best.items())[:3]]
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        texts = Heatmap.texts(story, ds)
+        shade = [[None if v is None else v / 100 for v in row] for row in ds["cells"]]
+        svg, _ = charts.heatmap(ds["rows"], ds["cols"], shade, texts, 920)
+        first = facts["cover"]
+        hero = _story_hero(story, first["country"], first["value"], "Skills led")
+        hero["unit"] = "skills where it scores highest"
+        return _story_pages(story, ds, hero, svg, "Six skills, six labs", "Swipe for every skill →",
+                            note="Brighter = higher score. Ringed: best in each column. n/a: no score available.")
+
+    @staticmethod
+    def template(facts):
+        lines = [f"{c}: {b['models'][0]} ({b['score']})" for c, b in facts["best_per_skill"].items()]
+        return f"{facts['question']}\n\n" + "\n".join(lines) + "\n\nWhich result surprises you?"
+
+
+class Scatter:
+    name = "scatter"
+    description = "Scatter plot: every model by release date and score, coloured by group, the leaders called out"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        return f"{len(ds['points'])} models; called out: " + ", ".join(t for _, _, t in ds["labels"])
+
+    @staticmethod
+    def facts(story, ds):
+        f = lambda v: fmt(story.unit, v)
+        facts = _base_facts(story, ds, "scatter")
+        facts["models_plotted"] = len(ds["points"])
+        facts["groups"] = {g: sum(p[2] == g for p in ds["points"]) for g in ds["groups"]}
+        facts["called_out"] = [{"model": t, "value": f(y), "year": _yr(x)} for x, y, t in ds["labels"]]
+        facts["cover"] = {"country": ds["labels"][0][2], "value": f(ds["labels"][0][1])}
+        facts["preview"] = [f"{t} {f(y)}" for _, y, t in ds["labels"]]
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        f = lambda v: fmt(story.unit, v)
+        svg = charts.scatter(ds["points"], ds["groups"], 920, 600, f, labels=ds["labels"])
+        lab = ds["labels"][0]
+        hero = _story_hero(story, lab[2], f(lab[1]), "Highest")
+        legend = charts.legend(list(ds["groups"].items()))
+        return _story_pages(story, ds, hero, svg + legend, "Every model", "Swipe for every model →")
+
+    @staticmethod
+    def template(facts):
+        c = facts["called_out"][0]
+        return f"{facts['question']}\n\n{c['model']} scores highest at {c['value']}.\n\nWhat do you expect next?"
+
+
+class Donut:
+    name = "donut"
+    description = "Donut chart: how a total splits between labs or groups"
+
+    @staticmethod
+    def checks(story, ds, other):
+        return []
+
+    @staticmethod
+    def hint(story, ds):
+        return ", ".join(f"{l} {v}" for l, v in ds["slices"][:3])
+
+    @staticmethod
+    def facts(story, ds):
+        facts = _base_facts(story, ds, "donut")
+        total = sum(v for _, v in ds["slices"])
+        facts["total"] = total
+        facts["slices"] = [{"name": l, "count": v, "share": f"{100 * v / total:.0f}%"} for l, v in ds["slices"]]
+        top = ds["slices"][0]
+        facts["cover"] = {"country": top[0], "value": str(top[1])}
+        facts["preview"] = [f"{l} {v}" for l, v in ds["slices"][:3]]
+        return facts
+
+    @staticmethod
+    def pages(story, ds, facts):
+        cols = charts.PALETTE
+        slices = [(l, v, cols[i % len(cols)]) for i, (l, v) in enumerate(ds["slices"])]
+        svg = f"<div style='display:flex;justify-content:center'>{charts.donut(slices, 560, ds['center'], ds['center_small'])}</div>"
+        legend = charts.legend([(f"{s['name']}: {s['count']} ({s['share']})", c)
+                                for s, (_, _, c) in zip(facts["slices"], slices)])
+        top = ds["slices"][0]
+        hero = _story_hero(story, top[0], str(top[1]), "#1")
+        return _story_pages(story, ds, hero, svg + legend, "Who built them", "Swipe for the split →",
+                            outro="Does this <span class='hl'>surprise</span> you?")
+
+    @staticmethod
+    def template(facts):
+        s = facts["slices"]
+        return (f"{facts['question']}\n\n{s[0]['name']} built {s[0]['count']} of the {facts['total']}, "
+                f"{s[1]['name']} {s[1]['count']}.\n\nDoes this surprise you?")
+
 # Hints for the first three formats, defined here so every format sits in one table.
 Ranking.hint = staticmethod(lambda topic, ds: f"From {ds['bottom'][-1]['country']} {fmt(topic.unit, ds['bottom'][-1]['value'])} "
                                               f"to {ds['top'][0]['country']} {fmt(topic.unit, ds['top'][0]['value'])}")
@@ -811,7 +1066,8 @@ Change.hint = staticmethod(lambda topic, ds: (lambda f: f"Biggest move: {f['bigg
                                                        + (f"; world {f['world_trend']['from']} to {f['world_trend']['to']}"
                                                           if f['world_trend'] else ""))(Change.facts(topic, ds)))
 
-FORMATS = {f.name: f for f in (Ranking, Map, Change, Regions, Income, Distribution, Giants, UsPeers, Leaders, Trend)}
+FORMATS = {f.name: f for f in (Ranking, Map, Change, Regions, Income, Distribution, Giants, UsPeers, Leaders, Trend,
+                               Race, Records, Heatmap, Scatter, Donut)}
 
 
 def post_scope(topic, format_name):

@@ -1,4 +1,5 @@
-"""Eight posts a day (SLOTS), three of them about AI, each on the topic and format the editor judges best.
+"""Posts at the times in data/schedule.json, about 7 in 10 on AI and half of them Reels, each on the topic and
+format the editor judges best. Publishing stops for 48 hours if Instagram blocks the account (data/paused.json).
 
   py -m datafied.pipeline due                    prints the slot that should run now, e.g. "2026-12-02 lunch", or "none"
   py -m datafied.pipeline prepare <date> <slot>  build, check and review that post; writes output/<date>-<slot>/
@@ -27,8 +28,9 @@ from .formats import FORMATS, post_scope
 from .publish import PublishError, publish_carousel, publish_reel
 from .render import html_to_png
 from .sources import cdc, census, imf, owid, who, worldbank
-from .stories import STORIES, Story
-from .stories import BY_ID as STORY_BY_ID
+from .stories import Story
+from .stories_ai import ALL_STORIES as STORIES
+from .stories_ai import BY_ID as STORY_BY_ID
 from .topics import BY_ID as TOPIC_BY_ID
 from .topics import TOPICS, fmt
 
@@ -37,17 +39,20 @@ OUTPUT = ROOT / "output"
 HISTORY = ROOT / "data" / "history.json"
 ITEMS = TOPICS + STORIES                 # everything the editor can choose from
 BY_ID = {**TOPIC_BY_ID, **STORY_BY_ID}
-# Eight posts a day, every two hours from 7 am to 9 pm local time: Buffer's 2026 study of 9.6M posts and Sprout
-# Social both find engagement high through the whole working day into the evening, with 9 am, noon and 6 pm
-# strongest. Three of the eight are about AI.
+# Every possible post time (local). Which of them are used is set in data/schedule.json ("slots"), so the
+# number of posts a day can be raised gradually: Instagram blocks new accounts that post a lot through the API.
 SLOTS = {"early": 7, "morning": 9, "late-morning": 11, "lunch": 13, "afternoon": 15, "late-afternoon": 17,
          "evening": 19, "night": 21}
-AI_SLOTS = {"late-morning", "afternoon", "evening"}
-# These slots post as a Reel: the same reviewed slides as a short video with music composed by code (music.py).
-# Reels reach people who do not follow the page yet. If a Reel fails, the slot posts the carousel instead.
-REEL_SLOTS = {"lunch", "evening"}
-US_SHARE = 0.4      # about 4 in 10 of the other posts are about the US (states, or the US next to its peers)
-SHARE_WINDOW = 10   # measured over the last 10 of those posts
+SCHEDULE = ROOT / "data" / "schedule.json"
+PAUSE = ROOT / "data" / "paused.json"
+DEFAULT_ACTIVE = ["morning", "lunch", "evening"]
+BLOCK_PAUSE_HOURS = 48   # after Instagram blocks an action, no posting attempts for this long
+# The mix, measured over the last SHARE_WINDOW published posts: each post becomes whatever is furthest below its
+# target. About 7 in 10 posts are about AI; of the others, about 1 in 4 is about the US. Half are Reels.
+AI_SHARE = 0.7
+US_SHARE = 0.25
+REEL_SHARE = 0.5
+SHARE_WINDOW = 10
 CATCH_UP_HOURS = 1            # a missed slot still posts if at most this late (slots are 2 hours apart)
 LEAD_MINUTES = 45             # building and reviewing a post takes ~40 min, so runs start this early
 REPEAT_DAYS = 30
@@ -75,12 +80,47 @@ def published(history, day, slot):
     return any(h["date"] == day.isoformat() and h.get("slot") == slot and h["status"] == "published" for h in history)
 
 
+def active_slots():
+    """The post times in use (data/schedule.json), in time order."""
+    try:
+        names = json.loads(SCHEDULE.read_text(encoding="utf-8"))["slots"]
+    except (OSError, ValueError, KeyError):
+        names = DEFAULT_ACTIVE
+    return sorted((n for n in names if n in SLOTS), key=SLOTS.get)
+
+
+def paused(now=None):
+    """The pause notice if posting is paused (e.g. after Instagram blocked an action), else None."""
+    try:
+        p = json.loads(PAUSE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if datetime.fromisoformat(p["until"]) <= (now or datetime.now()):
+        return None
+    return p
+
+
+def pause(reason, hours=BLOCK_PAUSE_HOURS):
+    until = datetime.now() + timedelta(hours=hours)
+    PAUSE.parent.mkdir(parents=True, exist_ok=True)
+    PAUSE.write_text(json.dumps({"until": until.isoformat(timespec="minutes"), "reason": reason}, indent=1),
+                     encoding="utf-8")
+    log(f"POSTING PAUSED until {until:%Y-%m-%d %H:%M}: {reason}")
+
+
 def due(now=None):
-    """The (date, slot) that should run now, or None. Covers yesterday's evening slot just after midnight."""
+    """The (date, slot) that should run now, or None. Covers yesterday's evening slot just after midnight.
+    Nothing is due while posting is paused, or once today's number of posts has been reached."""
     now = now or datetime.now()
+    if paused(now):
+        return None
     history = load_history()
+    active = active_slots()
+    today = sum(h["date"] == now.date().isoformat() and h["status"] == "published" for h in history)
     for day in (now.date(), now.date() - timedelta(days=1)):
-        for slot, hour in sorted(SLOTS.items(), key=lambda s: -s[1]):
+        for slot, hour in sorted(((s, SLOTS[s]) for s in active), key=lambda s: -s[1]):
+            if day == now.date() and today >= len(active):
+                return None
             scheduled = datetime(day.year, day.month, day.day, hour)
             if scheduled - timedelta(minutes=LEAD_MINUTES) <= now <= scheduled + timedelta(hours=CATCH_UP_HOURS):
                 return None if published(history, day, slot) else (day, slot)
@@ -157,8 +197,12 @@ def build_story_dataset(story):
           "noun": "entries", "unit_noun": "entry", "_cross": cross}
     if data["kind"] == "leaders":
         ds.update(items=data["items"], period=data["period"], total=len(data["items"]))
-    else:
+    elif data["kind"] == "trend":
         ds.update(points=data["points"], labels=data["labels"], total=len(data["points"]))
+    else:  # race, records, heatmap, scatter, donut: their own fields, plus the period they cover
+        ds.update({k: v for k, v in data.items() if k not in ("kind", "as_of", "count_line")})
+        ds["period"] = f"up to {last:%b %Y}"
+        ds["total"] = len(data.get("points") or data.get("series") or data.get("rows") or data.get("slices") or [])
     return ds
 
 
@@ -341,6 +385,22 @@ def is_ai(entry):
     return bool(t) and t.theme == "AI"
 
 
+def _recent(history):
+    return [h for h in history if h.get("status") == "published"][-SHARE_WINDOW:]
+
+
+def wanted_ai(history):
+    """True if AI posts are under AI_SHARE of the last SHARE_WINDOW posts."""
+    recent = _recent(history)
+    return sum(is_ai(h) for h in recent) < AI_SHARE * (len(recent) + 1)
+
+
+def wanted_reel(history):
+    """True if Reels are under REEL_SHARE of the last SHARE_WINDOW posts."""
+    recent = _recent(history)
+    return sum(h.get("media_type") == "reel" for h in recent) < REEL_SHARE * (len(recent) + 1)
+
+
 def wanted_scope(history):
     """'us' if US posts are under US_SHARE of the last SHARE_WINDOW non-AI posts, else 'world'."""
     recent = [h for h in history if h.get("status") == "published" and not is_ai(h)][-SHARE_WINDOW:]
@@ -357,11 +417,10 @@ def _group(t):
     return t.group if isinstance(t, Story) and t.theme == "AI" else ("AI research" if t.theme == "AI" else t.theme)
 
 
-def candidates(day, slot, history, scope):
-    """Up to MAX_CANDIDATES items for this slot (AI items in AI slots, the rest elsewhere) that can make a
-    `scope` post (None = any): not posted in REPEAT_DAYS, least recently used first, mixed groups, avoiding the
-    group of the previous post of the same kind."""
-    ai = slot in AI_SLOTS
+def candidates(day, slot, history, scope, ai):
+    """Up to MAX_CANDIDATES items (AI items for an AI post, the rest otherwise) that can make a `scope` post
+    (None = any): not posted in REPEAT_DAYS, least recently used first, mixed groups, avoiding the group of the
+    previous post of the same kind."""
     posts = [h for h in history if h.get("status") == "published"]
     last = {}
     for h in posts:
@@ -410,9 +469,13 @@ def editor_menu(passing, days):
             options[name] = f"{FORMATS[name].description}. {hint}"
         if isinstance(topic, Story):
             facts = FORMATS[topic.kind].facts(topic, ds)
-            preview = ([f"{t['name']} {t['value']}" for t in facts["top"][:3]] if topic.kind == "leaders" else
-                       [f"{facts['first']['year']}: {facts['first']['value']}",
-                        f"{facts['latest']['year']}: {facts['latest']['value']}"])
+            if topic.kind == "leaders":
+                preview = [f"{t['name']} {t['value']}" for t in facts["top"][:3]]
+            elif topic.kind == "trend":
+                preview = [f"{facts['first']['year']}: {facts['first']['value']}",
+                           f"{facts['latest']['year']}: {facts['latest']['value']}"]
+            else:
+                preview = facts.get("preview", [])
             menu.append({"id": tid, "question": facts["question"], "theme": topic.theme, "group": _group(topic),
                          "measure": topic.subtitle, "days_since_posted": days(topic), "data_as_of": ds["as_of"],
                          "preview": preview, "formats": options})
@@ -454,21 +517,21 @@ def prepare(day, slot, force=None):
     if (out_root / "post.json").exists():  # a retry after a failed publish reuses the approved post
         log(f"{day} {slot} already prepared and approved; reusing it.")
         return 0
-    ai = slot in AI_SLOTS
-    scope = None if ai else wanted_scope(history)  # AI slots: any scope
-    report = {"date": day.isoformat(), "slot": slot, "kind": "ai" if ai else "general", "scope": scope,
-              "candidates": {}, "attempts": []}
+    ai, as_reel = wanted_ai(history), wanted_reel(history)
+    scope = None if ai else wanted_scope(history)  # AI posts: any scope
+    report = {"date": day.isoformat(), "slot": slot, "kind": "ai" if ai else "general", "reel": as_reel,
+              "scope": scope, "candidates": {}, "attempts": []}
     if force:
         passing, days, previous_theme = check_pool([BY_ID[force[0]]], None, report), (lambda t: None), None
     else:
-        pool, days, previous_theme = candidates(day, slot, history, scope)
+        pool, days, previous_theme = candidates(day, slot, history, scope, ai)
         log(f"{day} {slot}: {'an AI' if ai else 'a ' + scope.upper()} post. Previous: {previous_theme}. "
             f"Candidates: {[t.id for t in pool]}")
         passing = check_pool(pool, scope, report)
         if not passing and not ai:  # e.g. no US option passed: post about the world rather than skip the slot
             scope = "world" if scope == "us" else "us"
             report["scope"] = scope
-            pool, days, previous_theme = candidates(day, slot, history, scope)
+            pool, days, previous_theme = candidates(day, slot, history, scope, ai)
             log(f"Nothing passed; trying a {scope.upper()} post instead: {[t.id for t in pool]}")
             passing = check_pool(pool, scope, report)
     if not passing:
@@ -516,7 +579,7 @@ def prepare(day, slot, force=None):
         if attempt["result"] == "approved":
             post = {"topic": tid, "format": name, "scope": post_scope(topic, name),
                     "dir": out.relative_to(ROOT).as_posix(), "caption": caption, "slides": len(paths)}
-            if slot in REEL_SLOTS:
+            if as_reel:
                 post["reel"] = make_reel(paths, out, f"{day}-{slot}", report,
                                          (name, topic, ds, facts, caption))
             return finish(out_root, report, post, None)
@@ -587,17 +650,27 @@ def publish(day, slot):
         log("Instagram credentials not configured; post prepared but not published.")
         return 1
     urls = [f"{base.rstrip('/')}/{post['dir']}/slide-{i}.jpg" for i in range(1, post["slides"] + 1)]
+    if paused():
+        log(f"Posting is paused ({paused()['reason']}); not publishing.")
+        return 1
     if slot in SLOTS:
         wait_for_slot(day, slot)
     media_type = "carousel"
-    if post.get("reel") and (ROOT / post["reel"]).exists():
-        try:
-            media_id = publish_reel(user_id, token, ROOT / post["reel"], post["caption"], cover_url=urls[0])
-            media_type = "reel"
-        except PublishError as e:
-            log(f"Reel failed ({e}); publishing the carousel instead")
-    if media_type == "carousel":
-        media_id = publish_carousel(user_id, token, urls, post["caption"])
+    try:
+        if post.get("reel") and (ROOT / post["reel"]).exists():
+            try:
+                media_id = publish_reel(user_id, token, ROOT / post["reel"], post["caption"], cover_url=urls[0])
+                media_type = "reel"
+            except PublishError as e:
+                if is_block(e):
+                    raise
+                log(f"Reel failed ({e}); publishing the carousel instead")
+        if media_type == "carousel":
+            media_id = publish_carousel(user_id, token, urls, post["caption"])
+    except PublishError as e:
+        if is_block(e):  # retrying while blocked makes a block longer: stop all attempts for a while
+            pause(f"Instagram blocked publishing: {str(e)[:200]}")
+        raise
     history.append({"date": day.isoformat(), "slot": slot, "topic": post["topic"], "format": post.get("format"),
                     "scope": post.get("scope", "world"), "media_type": media_type,
                     "status": "published", "media_id": media_id,
@@ -605,6 +678,12 @@ def publish(day, slot):
     save_history(history)
     log(f"Published {post['topic']} as {media_type} {media_id}")
     return 0
+
+
+def is_block(err):
+    """Instagram's anti-spam block ("action is blocked", subcode 2207051), as opposed to a technical error."""
+    text = str(err)
+    return "2207051" in text or "action is blocked" in text.lower() or "restrict certain activity" in text
 
 
 def audit():
