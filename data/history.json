@@ -231,5 +231,16 @@
   "status": "published",
   "media_id": "17908967283351697",
   "published_at": "2026-12-04T13:00:38"
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "evening",
+  "topic": "ai-swe-bench",
+  "format": "leaders",
+  "scope": "world",
+  "media_type": "reel",
+  "status": "published",
+  "media_id": "17926726815225388",
+  "published_at": "2026-12-04T19:00:34"
  }
 ]
