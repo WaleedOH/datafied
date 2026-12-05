@@ -1,12 +1,14 @@
 # Datafied
 
-Automated Instagram page (@thedatafied) that publishes eight data visuals a day from public sources. Three are
-about AI; of the other five, about 4 in 10 are on the United States and 6 in 10 on the world.
+Automated Instagram page (@thedatafied) that publishes data visuals from public sources at the times listed in
+`data/schedule.json` (3 a day for now). About 7 in 10 posts are about AI; of the others, about 1 in 4 is about the
+United States. Half of the posts are animated Reels, half are carousels.
 
 ## How a post is made
 
-1. **AI or general**: the 11:00, 15:00 and 19:00 slots are AI posts; the others are general.
-   **US or world** (general slots): if fewer than 40% of the last 10 general posts were about the US, this post is a
+1. **AI or general, Reel or carousel**: each post becomes whatever is furthest below its target share over the
+   last 10 posts (70% AI, 50% Reels).
+   **US or world** (general posts): if fewer than 25% of the last 10 general posts were about the US, this post is a
    US post (a US state topic, or the US next to its peers); otherwise a world post. If nothing passes, it switches
    rather than skips. **Candidates**: up to 8 topics or stories not posted in the last 30 days, mixed themes (for AI:
    models, benchmarks, compute, money), avoiding the previous post's theme.
@@ -89,3 +91,22 @@ Earth (public domain). US state shapes: us-atlas (ISC), from Census Bureau bound
 Add a `Topic` to `datafied/topics.py` (and its noun to `CHANGE_NOUNS` if it has a long-run trend), or a `Story`
 to `datafied/stories.py`, write its "Behind the numbers" text in `datafied/context_more.py`, then run `audit` to
 confirm it passes.
+
+## Pausing
+
+If Instagram blocks an action ("action is blocked", which happens when a new account posts too often), the
+publisher writes `data/paused.json` and nothing is attempted for 48 hours. Delete that file to resume sooner.
+Raise the number of posts a day gradually by adding times to `data/schedule.json`, then run `register_task.ps1`.
+
+## AI capability posts
+
+`datafied/stories_ai.py` reads Epoch AI's Benchmarking Hub: raw benchmark results (never the hub's rescaled
+table), model metadata and the Epoch Capabilities Index. Formats: leaderboards, race lines (`race`), record steps
+(`records`), a models-by-skills `heatmap`, a `scatter` of every model and a `donut`. Charts are drawn once in
+`datafied/charts.py` and animated for Reels by `motion.py`. A leaderboard where more than 3 models tie at the top
+is not posted (the test no longer separates them).
+
+## Music
+
+Reels use a licensed track from `brand/music/<mood>/` when one is there (see the README in that folder), otherwise
+music composed by code. Timed sound effects are added either way.

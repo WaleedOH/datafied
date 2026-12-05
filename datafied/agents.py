@@ -92,6 +92,9 @@ with a summary of what each would show. Guidance:
 - us_peers: when where the US stands among other rich democracies is the surprising part
 - leaders: a top-10 list of named things (AI models, labs, supercomputers, regions); the only format for those stories
 - trend: a line over time; the only format for long-run history and AI growth stories
+- race, records, heatmap, scatter, donut: AI capability stories, each with its own chart (lines racing over time,
+  record-breaking steps, models x skills grid, every model as a dot, a split between labs)
+Vary the look of the feed: do not pick the same format as the previous post when a good alternative exists.
 
 Some candidates are about US states (from the Census Bureau or the CDC); for them, map means a map of the US.
 Some slots are reserved for AI posts: then every candidate is about AI; prefer fresh data ("data_as_of") and a
@@ -126,7 +129,9 @@ def write_caption(facts, feedback=None):
 
 The fact sheet's "format" says what the post shows (a ranking, a world map, change since 2000, world regions,
 income groups, the spread of all countries, the 10 most populous countries, the US next to its peers, a top-10
-list of named items such as AI models ("leaders"), or a line over time ("trend")). Write for that format.
+list of named items such as AI models ("leaders"), a line over time ("trend"), lines racing over time ("race"),
+record-breaking steps ("records"), a models-by-skills grid ("heatmap"), every model as a dot ("scatter"), or a
+split between labs ("donut")). Write for that format.
 For AI posts, name models and labs exactly as the fact sheet writes them, and say what the benchmark or measure
 tests in plain words; do not describe any model as better overall than the measure shows.
 

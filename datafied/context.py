@@ -303,3 +303,7 @@ CONTEXT = {
 from .context_more import MORE  # noqa: E402  (WHO, IMF, CDC, AI and history additions)
 
 CONTEXT.update(MORE)
+
+from .context_ai import AI_MORE  # noqa: E402  (AI capability stories)
+
+CONTEXT.update(AI_MORE)

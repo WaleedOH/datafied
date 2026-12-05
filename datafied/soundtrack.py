@@ -13,10 +13,12 @@ Everything is seeded by the post, so a Reel always gets the same sound, and diff
 import random
 import re
 import wave
+from pathlib import Path
 
 import numpy as np
 
 RATE = 44100
+LAST_TRACK = {}
 
 SERIOUS = re.compile(r"mortality|death|depress|mental|suicide|hiv|tubercul|malaria|homicide|poverty|undernour|"
                      r"underweight|hunger|uninsured|cost-barrier|poor-health|diabetes|obesity|smoking|vaping|"
@@ -182,14 +184,43 @@ def events_from_page(html):
         mp = json.loads(m.group(1))
         n = len(re.findall(r"<span><i style='background:", html))
         ev += [(mp["start"] + b * mp["step"], "maptick") for b in range(n)]
+    for at, kind in re.findall(r"data-in='([\d.]+)'[^>]*?data-sfx='([^']+)'", html):  # charts.py cues
+        ev.append((float(at), kind))
     hl = re.search(r"class='w hl' data-in='([\d.]+)'", html)
     if hl:
         ev.append((float(hl.group(1)), "pop"))
     return sorted(ev)
 
 
+MUSIC = Path(__file__).resolve().parent.parent / "brand" / "music"  # optional licensed tracks: music/<mood>/*.mp3
+
+
+def library_track(mood, seed):
+    """A licensed track for this mood from brand/music/<mood>/ (mp3, wav, m4a), chosen by the post's seed,
+    or None when the folder is empty. Tracks must be free for commercial social-media use without credit."""
+    folder = MUSIC / mood
+    tracks = sorted(t for t in folder.glob("*") if t.suffix.lower() in (".mp3", ".wav", ".m4a")) if folder.exists() else []
+    return random.Random(seed).choice(tracks) if tracks else None
+
+
+def _load_track(track, seconds):
+    """Decodes a track to mono samples at RATE, from a seeded start point, trimmed to `seconds`."""
+    import subprocess
+    import imageio_ffmpeg
+    raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(track), "-f", "s16le", "-ac", "1",
+                          "-ar", str(RATE), "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(float) / 32768
+    n = int(seconds * RATE)
+    if len(x) < n:  # loop a short track
+        x = np.tile(x, n // max(len(x), 1) + 1)
+    start = 0 if len(x) < n * 1.5 else int(len(x) * 0.15)  # skip a long intro
+    return x[start:start + n]
+
+
 def compose(seconds, mood, seed, events, path):
     rng = random.Random(seed)
+    LAST_TRACK.clear()
+    track = library_track(mood, seed)
     m = MOODS[mood]
     bpm = rng.randint(*m["bpm"])
     beat = 60 / bpm
@@ -226,6 +257,11 @@ def compose(seconds, mood, seed, events, path):
         t += bar
         i += 1
     music = _lp_fast(music, 1800 + 4000 * m["bright"])
+    if track is not None:  # a licensed track replaces the composed music and beat; the timed effects stay
+        music = np.zeros(n)
+        music[:int(seconds * RATE)] = _load_track(track, seconds) * 2.2
+        drums = np.zeros(n)
+        LAST_TRACK["name"] = track.name
     # the first second builds up, so the hook does not start with a wall of sound
     music *= np.clip(np.arange(n) / (1.2 * RATE), 0, 1)
     drums *= np.clip((np.arange(n) / RATE - 1.0) / 0.5, 0, 1)
