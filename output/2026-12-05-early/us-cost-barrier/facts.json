@@ -1,0 +1,93 @@
+{
+ "question": "Where do people skip the doctor because of cost?",
+ "measure": "Adults who needed a doctor in the past year but could not afford one, %",
+ "unit": "%",
+ "source": "CDC BRFSS, Adults who needed a doctor in the past year but could not afford one, % (2024-2025)",
+ "countries_compared": 51,
+ "entities": "states",
+ "entity": "state",
+ "included": "States (counting dc as one), with recent data",
+ "world_figure": {
+  "label": "Median state",
+  "value": "11.8%",
+  "year": 2025
+ },
+ "format": "map",
+ "map_legend": [
+  "Under 10.4%",
+  "10.4% to 11.6%",
+  "11.6% to 12.2%",
+  "12.2% to 13.6%",
+  "13.6% and up"
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "Texas",
+   "value": "18.1%",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Nevada",
+   "value": "16.7%",
+   "year": 2024
+  },
+  {
+   "rank": 3,
+   "country": "Georgia",
+   "value": "15.9%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Oklahoma",
+   "value": "15.1%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Arkansas",
+   "value": "14.9%",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 47,
+   "country": "Massachusetts",
+   "value": "8.9%",
+   "year": 2025
+  },
+  {
+   "rank": 48,
+   "country": "District of Columbia",
+   "value": "8.8%",
+   "year": 2025
+  },
+  {
+   "rank": 49,
+   "country": "Iowa",
+   "value": "8.6%",
+   "year": 2025
+  },
+  {
+   "rank": 50,
+   "country": "Vermont",
+   "value": "8.3%",
+   "year": 2025
+  },
+  {
+   "rank": 51,
+   "country": "Hawaii",
+   "value": "7.3%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "Texas",
+  "value": "18.1%"
+ },
+ "what_it_measures": "Adults who needed to see a doctor in the past year but did not because of the cost.",
+ "why_it_varies": "It is higher where more people are uninsured or underinsured, which depends on Medicaid rules, job-based coverage and incomes."
+}

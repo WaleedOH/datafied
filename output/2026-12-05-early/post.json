@@ -1,0 +1,8 @@
+{
+ "topic": "us-cost-barrier",
+ "format": "map",
+ "scope": "us",
+ "dir": "output/2026-12-05-early/us-cost-barrier",
+ "caption": "Where do people skip the doctor because of cost?\n\nThis map shows the share of adults who needed to see a doctor in the past year but did not because of the cost.\n\nTexas has the highest share at 18.1%, followed by Nevada at 16.7% and Georgia at 15.9%. Hawaii has the lowest at 7.3%, with Vermont at 8.3% and Iowa at 8.6%. The median state is at 11.8%.\n\nThe share is higher where more people are uninsured or underinsured, which depends on Medicaid rules, job-based coverage and incomes.\n\nWhere does your state fall on the map?\n\nSource: CDC BRFSS, Adults who needed a doctor in the past year but could not afford one, % (2024-2025)\n\n#healthcare #healthinsurance #medicaid #publichealth #usmap #data",
+ "slides": 5
+}
