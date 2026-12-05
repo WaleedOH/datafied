@@ -1,0 +1,93 @@
+{
+ "question": "Where is diabetes most common?",
+ "measure": "Adults ever told by a doctor they have diabetes, %",
+ "unit": "%",
+ "source": "CDC BRFSS, Adults ever told by a doctor they have diabetes, % (2024-2025)",
+ "countries_compared": 51,
+ "entities": "states",
+ "entity": "state",
+ "included": "States (counting dc as one), with recent data",
+ "world_figure": {
+  "label": "Median state",
+  "value": "12.3%",
+  "year": 2025
+ },
+ "format": "map",
+ "map_legend": [
+  "Under 10.1%",
+  "10.1% to 11.5%",
+  "11.5% to 12.6%",
+  "12.6% to 13.4%",
+  "13.4% and up"
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "West Virginia",
+   "value": "16.7%",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Kentucky",
+   "value": "15.9%",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Alabama",
+   "value": "15.6%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Louisiana",
+   "value": "15.5%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Mississippi",
+   "value": "15.2%",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 47,
+   "country": "District of Columbia",
+   "value": "9.1%",
+   "year": 2025
+  },
+  {
+   "rank": 48,
+   "country": "Idaho",
+   "value": "8.8%",
+   "year": 2025
+  },
+  {
+   "rank": 48,
+   "country": "Colorado",
+   "value": "8.8%",
+   "year": 2025
+  },
+  {
+   "rank": 50,
+   "country": "Utah",
+   "value": "8.5%",
+   "year": 2025
+  },
+  {
+   "rank": 51,
+   "country": "Alaska",
+   "value": "8.2%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "West Virginia",
+  "value": "16.7%"
+ },
+ "what_it_measures": "Adults who have ever been told by a doctor that they have diabetes, not counting diabetes during pregnancy.",
+ "why_it_varies": "Diabetes is linked to obesity, age, inactivity and income. States with older, lower-income populations and higher obesity rates have more of it."
+}

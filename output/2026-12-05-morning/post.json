@@ -1,0 +1,8 @@
+{
+ "topic": "us-diabetes",
+ "format": "map",
+ "scope": "us",
+ "dir": "output/2026-12-05-morning/us-diabetes",
+ "caption": "Where is diabetes most common?\n\nThis map shows the share of adults who have ever been told by a doctor that they have diabetes, not counting diabetes during pregnancy.\n\nWest Virginia has the highest share at 16.7%, followed by Kentucky at 15.9% and Alabama at 15.6%. Alaska has the lowest at 8.2%, followed by Utah at 8.5%. The median state is at 12.3%.\n\nDiabetes is linked to obesity, age, inactivity and income, and states with older, lower-income populations and higher obesity rates have more of it.\n\nWhere does your state fall on the map?\n\nSource: CDC BRFSS, Adults ever told by a doctor they have diabetes, % (2024-2025)\n\n#diabetes #publichealth #usstates #healthdata #datavisualization #maps",
+ "slides": 5
+}
