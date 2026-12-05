@@ -1,0 +1,93 @@
+{
+ "question": "Where do the most adults smoke?",
+ "measure": "Adults who currently smoke cigarettes, %",
+ "unit": "%",
+ "source": "CDC BRFSS, Adults who currently smoke cigarettes, % (2024-2025)",
+ "countries_compared": 51,
+ "entities": "states",
+ "entity": "state",
+ "included": "States (counting dc as one), with recent data",
+ "world_figure": {
+  "label": "Median state",
+  "value": "10.6%",
+  "year": 2025
+ },
+ "format": "map",
+ "map_legend": [
+  "Under 8.3%",
+  "8.3% to 9.7%",
+  "9.7% to 11.3%",
+  "11.3% to 13.2%",
+  "13.2% and up"
+ ],
+ "highest_5": [
+  {
+   "rank": 1,
+   "country": "West Virginia",
+   "value": "17.8%",
+   "year": 2025
+  },
+  {
+   "rank": 2,
+   "country": "Louisiana",
+   "value": "15.7%",
+   "year": 2025
+  },
+  {
+   "rank": 3,
+   "country": "Kentucky",
+   "value": "15.2%",
+   "year": 2025
+  },
+  {
+   "rank": 4,
+   "country": "Tennessee",
+   "value": "14.9%",
+   "year": 2025
+  },
+  {
+   "rank": 5,
+   "country": "Ohio",
+   "value": "14.4%",
+   "year": 2025
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 47,
+   "country": "Arizona",
+   "value": "7.7%",
+   "year": 2025
+  },
+  {
+   "rank": 48,
+   "country": "California",
+   "value": "7.6%",
+   "year": 2024
+  },
+  {
+   "rank": 49,
+   "country": "Connecticut",
+   "value": "7.5%",
+   "year": 2025
+  },
+  {
+   "rank": 50,
+   "country": "New Jersey",
+   "value": "7.1%",
+   "year": 2025
+  },
+  {
+   "rank": 51,
+   "country": "Utah",
+   "value": "5.7%",
+   "year": 2025
+  }
+ ],
+ "cover": {
+  "country": "West Virginia",
+  "value": "17.8%"
+ },
+ "what_it_measures": "Adults who have smoked at least 100 cigarettes in their life and smoke now, from the CDC's yearly phone survey of more than 400,000 adults.",
+ "why_it_varies": "Smoking is more common where incomes and education levels are lower, tobacco taxes are low and smoke-free laws are weaker. It has fallen in every state over the past two decades."
+}

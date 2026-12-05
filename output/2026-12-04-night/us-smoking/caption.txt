@@ -1,0 +1,13 @@
+Where do the most adults smoke?
+
+This map shows the share of adults who have smoked at least 100 cigarettes in their life and smoke now, from the CDC's yearly phone survey of more than 400,000 adults.
+
+West Virginia has the highest rate at 17.8%, followed by Louisiana at 15.7% and Kentucky at 15.2%. Utah has the lowest at 5.7%, followed by New Jersey at 7.1%. The median state is at 10.6%.
+
+Smoking is more common where incomes and education levels are lower, tobacco taxes are low and smoke-free laws are weaker. It has fallen in every state over the past two decades.
+
+Where does your state fall on the map?
+
+Source: CDC BRFSS, Adults who currently smoke cigarettes, % (2024-2025)
+
+#smoking #publichealth #usmap #datavisualization #cdc #statistics
