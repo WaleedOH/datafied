@@ -1,0 +1,13 @@
+Which countries publish the most AI research?
+
+This ranking counts the scholarly articles on artificial intelligence published in a year by authors in each country, as compiled by Georgetown University's CSET.
+
+China leads the 153 countries compared with 116,434 articles in 2024. India follows with 52,054 and the United States with 50,810, while the United Kingdom is fourth with 15,494. At the other end, Burundi, Djibouti, Equatorial Guinea, Nicaragua and South Sudan each recorded 1 (Equatorial Guinea's figure is from 2023).
+
+Output follows the size of a country's research system, meaning its number of universities, researchers and research funding, so large countries publish the most in total even if smaller ones publish more per person.
+
+Where does your country rank?
+
+Source: Our World in Data (CSET), Scholarly articles on artificial intelligence published in a year (2023-2024)
+
+#artificialintelligence #airesearch #science #research #dataviz #datafied

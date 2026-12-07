@@ -1,0 +1,68 @@
+{
+ "question": "How long can AI agents work on their own?",
+ "measure": "METR time horizon: hours of skilled human work in tasks a model completes half the time (log scale)",
+ "unit": "hours",
+ "source": "METR via Epoch AI, METR time horizon: hours of skilled human work in tasks a model completes half the time (log scale) (up to Apr 2026)",
+ "format": "records",
+ "data_as_of": "2026-04-07",
+ "included": "Each dot is a model measured by METR; the line steps up at each new record",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "records": [
+  {
+   "model": "Gemini 3 Pro Preview",
+   "value": "3.7",
+   "year": 2025
+  },
+  {
+   "model": "Claude Opus 4.5 (16k thinking)",
+   "value": "4.8",
+   "year": 2025
+  },
+  {
+   "model": "Claude Opus 4.5",
+   "value": "4.9",
+   "year": 2025
+  },
+  {
+   "model": "GPT-5.2",
+   "value": "5.9",
+   "year": 2025
+  },
+  {
+   "model": "Claude Opus 4.6",
+   "value": "12.0",
+   "year": 2026
+  },
+  {
+   "model": "Claude Mythos Preview (Early)",
+   "value": "17.4",
+   "year": 2026
+  }
+ ],
+ "record_count": 24,
+ "first_record": {
+  "model": "gpt2-xl",
+  "value": "0.00",
+  "year": 2019
+ },
+ "current_record": {
+  "model": "Claude Mythos Preview (Early)",
+  "value": "17.4",
+  "year": 2026
+ },
+ "growth": "19,428 times the first record",
+ "scale": "logarithmic: each gridline is ten times the one below",
+ "cover": {
+  "country": "Claude Mythos Preview (Early)",
+  "value": "17.4"
+ },
+ "preview": [
+  "GPT-5.2 5.9",
+  "Claude Opus 4.6 12.0",
+  "Claude Mythos Preview (Early) 17.4"
+ ],
+ "what_it_measures": "METR's time horizon: the length of software tasks, measured by how long they take skilled humans, that a model completes successfully half the time. Each step is a new record. The scale is logarithmic.",
+ "why_it_varies": "Longer horizons need a model that can plan, use tools and fix its own mistakes over many steps. METR has found this length growing exponentially in recent years."
+}

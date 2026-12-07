@@ -1,0 +1,116 @@
+{
+ "question": "Which countries publish the most AI research?",
+ "measure": "Scholarly articles on artificial intelligence published in a year",
+ "unit": "Scholarly articles on artificial intelligence published in a year",
+ "source": "Our World in Data (CSET), Scholarly articles on artificial intelligence published in a year (2023-2024)",
+ "countries_compared": 153,
+ "entities": "countries",
+ "entity": "country",
+ "included": "Countries with at least 1\u00a0million people, with recent data",
+ "world_figure": {
+  "label": "World average",
+  "value": "423,018",
+  "year": 2024
+ },
+ "format": "ranking",
+ "highest_10": [
+  {
+   "rank": 1,
+   "country": "China",
+   "value": "116,434",
+   "year": 2024
+  },
+  {
+   "rank": 2,
+   "country": "India",
+   "value": "52,054",
+   "year": 2024
+  },
+  {
+   "rank": 3,
+   "country": "United States",
+   "value": "50,810",
+   "year": 2024
+  },
+  {
+   "rank": 4,
+   "country": "United Kingdom",
+   "value": "15,494",
+   "year": 2024
+  },
+  {
+   "rank": 5,
+   "country": "Germany",
+   "value": "12,793",
+   "year": 2024
+  },
+  {
+   "rank": 6,
+   "country": "Japan",
+   "value": "10,873",
+   "year": 2024
+  },
+  {
+   "rank": 7,
+   "country": "South Korea",
+   "value": "10,265",
+   "year": 2024
+  },
+  {
+   "rank": 8,
+   "country": "Italy",
+   "value": "9,123",
+   "year": 2024
+  },
+  {
+   "rank": 9,
+   "country": "Canada",
+   "value": "8,444",
+   "year": 2024
+  },
+  {
+   "rank": 10,
+   "country": "France",
+   "value": "7,681",
+   "year": 2024
+  }
+ ],
+ "lowest_5": [
+  {
+   "rank": 149,
+   "country": "Burundi",
+   "value": "1",
+   "year": 2024
+  },
+  {
+   "rank": 149,
+   "country": "Djibouti",
+   "value": "1",
+   "year": 2024
+  },
+  {
+   "rank": 149,
+   "country": "Equatorial Guinea",
+   "value": "1",
+   "year": 2023
+  },
+  {
+   "rank": 149,
+   "country": "Nicaragua",
+   "value": "1",
+   "year": 2024
+  },
+  {
+   "rank": 149,
+   "country": "South Sudan",
+   "value": "1",
+   "year": 2024
+  }
+ ],
+ "cover": {
+  "country": "China",
+  "value": "116,434"
+ },
+ "what_it_measures": "The number of scholarly articles on artificial intelligence published in a year by authors in each country, compiled by Georgetown University's CSET.",
+ "why_it_varies": "Output follows the size of a country's research system: the number of universities, researchers and research funding. Large countries publish the most in total, even if smaller ones publish more per person."
+}

@@ -1,0 +1,13 @@
+Are open AI models catching up?
+
+The Epoch Capabilities Index (ECI) is one score per model that Epoch AI fits from results on dozens of benchmarks, so models tested in different ways can be compared on one scale. Higher means more capable, and there is no fixed maximum. Open-weight models can be downloaded and run by anyone. Closed models are only available through the developer's app or API.
+
+The best open-weight model scored 101.9 when the line starts in Feb 2023. The best closed model scored 121.6 when its line starts in Mar 2023. As of Nov 2026, the best closed model is at 172.9 and the best open-weight model is at 160.9, a gap of +12.0 ECI points.
+
+Closed models usually come from the labs with the most compute, and open models tend to follow a few months behind as other labs learn and share methods.
+
+Do you expect the gap to shrink or grow next year?
+
+Source: Epoch AI, Best Epoch Capabilities Index score so far: closed models vs models anyone can download (up to Nov 2026)
+
+#artificialintelligence #opensource #llm #machinelearning #aibenchmarks #dataviz

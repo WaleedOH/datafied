@@ -1,0 +1,13 @@
+How long can AI agents work on their own?
+
+This chart uses METR's time horizon: the length of software tasks a model completes successfully half the time, measured by how long those tasks take skilled humans.
+
+The first record, gpt2-xl in 2019, stood at 0.00 hours. After 24 records, the current one is 17.4 hours, set by Claude Mythos Preview (Early) in 2026. That is 19,428 times the first record. The latest steps were GPT-5.2 at 5.9 hours in 2025, then Claude Opus 4.6 at 12.0 hours in 2026. The scale is logarithmic, so each gridline is ten times the one below.
+
+A longer horizon needs a model that can plan, use tools and fix its own mistakes over many steps, and METR has found this length growing exponentially in recent years.
+
+What do you expect the next record to be?
+
+Source: METR via Epoch AI, METR time horizon: hours of skilled human work in tasks a model completes half the time (log scale) (up to Apr 2026)
+
+#ai #aiagents #machinelearning #metr #dataviz #datafied

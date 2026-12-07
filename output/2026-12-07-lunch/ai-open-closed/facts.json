@@ -1,0 +1,39 @@
+{
+ "question": "Are open AI models catching up?",
+ "measure": "Best Epoch Capabilities Index score so far: closed models vs models anyone can download",
+ "unit": "ECI points",
+ "source": "Epoch AI, Best Epoch Capabilities Index score so far: closed models vs models anyone can download (up to Nov 2026)",
+ "format": "race",
+ "data_as_of": "2026-11-20",
+ "included": "Best Epoch Capabilities Index score released so far, each month",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "lines": [
+  {
+   "name": "Closed models",
+   "first_value": "121.6",
+   "line_starts": "Mar 2023",
+   "latest": "172.9"
+  },
+  {
+   "name": "Open-weight models",
+   "first_value": "101.9",
+   "line_starts": "Feb 2023",
+   "latest": "160.9"
+  }
+ ],
+ "note": "Each line starts at the first month that group released a scored model; lines may start at different times.",
+ "leader": "Closed models",
+ "gap_to_second": "+12.0",
+ "cover": {
+  "country": "Closed models",
+  "value": "172.9"
+ },
+ "preview": [
+  "Closed models 172.9",
+  "Open-weight models 160.9"
+ ],
+ "what_it_measures": "The Epoch Capabilities Index (ECI) is a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher is more capable; the scale has no fixed maximum. Open-weight models can be downloaded and run by anyone; closed models are only available through the developer's app or API.",
+ "why_it_varies": "Closed models usually come from the labs with the most compute. Open models tend to follow a few months behind as other labs learn and share methods."
+}
