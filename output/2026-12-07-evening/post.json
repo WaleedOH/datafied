@@ -1,0 +1,9 @@
+{
+ "topic": "ai-job-postings",
+ "format": "leaders",
+ "scope": "world",
+ "dir": "output/2026-12-07-evening/ai-job-postings",
+ "caption": "Where do the most job ads ask for AI skills?\n\nThis ranking shows the share of all online job postings that ask for AI skills such as machine learning, based on job listings data from Lightcast published in Stanford's AI Index, out of 22 countries with job-posting data.\n\nSingapore leads at 4.7%, followed by Hong Kong at 3.5% and Luxembourg at 3.4%. Poland and the United Arab Emirates share sixth place at 2.9%, the United States is ninth at 2.6%, and Chile is tenth at 2.4%.\n\nShares tend to be higher in economies with large technology, finance and research sectors, and countries with fewer technology jobs show lower shares even when AI use is growing.\n\nWhere does your country stand?\n\nSource: Our World in Data (Lightcast, AI Index), Share of all job postings that require AI skills, % (2025)\n\n#ai #jobs #labormarket #machinelearning #datavisualization #ranking",
+ "slides": 4,
+ "reel": "output/2026-12-07-evening/ai-job-postings/reel.mp4"
+}

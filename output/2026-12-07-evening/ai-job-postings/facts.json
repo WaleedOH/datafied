@@ -1,0 +1,71 @@
+{
+ "question": "Where do the most job ads ask for AI skills?",
+ "measure": "Share of all job postings that require AI skills, %",
+ "unit": "%",
+ "source": "Our World in Data (Lightcast, AI Index), Share of all job postings that require AI skills, % (2025)",
+ "format": "leaders",
+ "data_as_of": "2025-12-31",
+ "included": "Out of 22 countries with job-posting data",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "Singapore",
+   "value": "4.7%"
+  },
+  {
+   "rank": 2,
+   "name": "Hong Kong",
+   "value": "3.5%"
+  },
+  {
+   "rank": 3,
+   "name": "Luxembourg",
+   "value": "3.4%"
+  },
+  {
+   "rank": 4,
+   "name": "Spain",
+   "value": "3.3%"
+  },
+  {
+   "rank": 5,
+   "name": "Canada",
+   "value": "3.0%"
+  },
+  {
+   "rank": 6,
+   "name": "Poland",
+   "value": "2.9%"
+  },
+  {
+   "rank": 6,
+   "name": "United Arab Emirates",
+   "value": "2.9%"
+  },
+  {
+   "rank": 8,
+   "name": "Sweden",
+   "value": "2.8%"
+  },
+  {
+   "rank": 9,
+   "name": "United States",
+   "value": "2.6%"
+  },
+  {
+   "rank": 10,
+   "name": "Chile",
+   "value": "2.4%"
+  }
+ ],
+ "flags": null,
+ "cover": {
+  "country": "Singapore",
+  "value": "4.7%"
+ },
+ "what_it_measures": "The share of all online job postings that ask for AI skills such as machine learning, from the job listings data company Lightcast, published in Stanford's AI Index.",
+ "why_it_varies": "It is higher in economies with large technology, finance and research sectors. Countries with fewer technology jobs show lower shares even when AI use is growing."
+}

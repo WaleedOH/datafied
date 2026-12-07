@@ -1,0 +1,75 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2025-12-31",
+ "latest_year": 2025,
+ "source_name": "Our World in Data (Lightcast, AI Index)",
+ "indicator_name": "Share of all job postings that require AI skills, %",
+ "count_line": "Out of 22 countries with job-posting data",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Singapore",
+   "value": 4.688576,
+   "iso2": "sg",
+   "sub": null
+  },
+  {
+   "label": "Hong Kong",
+   "value": 3.4755673,
+   "iso2": "hk",
+   "sub": null
+  },
+  {
+   "label": "Luxembourg",
+   "value": 3.4337115,
+   "iso2": "lu",
+   "sub": null
+  },
+  {
+   "label": "Spain",
+   "value": 3.3149037,
+   "iso2": "es",
+   "sub": null
+  },
+  {
+   "label": "Canada",
+   "value": 3.0013,
+   "iso2": "ca",
+   "sub": null
+  },
+  {
+   "label": "Poland",
+   "value": 2.9166508,
+   "iso2": "pl",
+   "sub": null
+  },
+  {
+   "label": "United Arab Emirates",
+   "value": 2.8717885,
+   "iso2": "ae",
+   "sub": null
+  },
+  {
+   "label": "Sweden",
+   "value": 2.7679513,
+   "iso2": "se",
+   "sub": null
+  },
+  {
+   "label": "United States",
+   "value": 2.5554,
+   "iso2": "us",
+   "sub": null
+  },
+  {
+   "label": "Chile",
+   "value": 2.4124293,
+   "iso2": "cl",
+   "sub": null
+  }
+ ],
+ "period": "2025",
+ "total": 10
+}
