@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-11-10",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Remote Labor Index: share of real freelance projects completed to a standard a client would accept, %",
+ "count_line": "Best result of each of 19 models tested",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Claude Fable 5.2",
+   "value": 41.25,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "Claude Opus 5.5",
+   "value": 21.25,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "GPT-6 Astra",
+   "value": 20.83,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "Gemini 4 Carbon",
+   "value": 20.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "Claude Fable 5.1",
+   "value": 17.92,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "Gemini 4 Argon",
+   "value": 17.08,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Oct 2026"
+  },
+  {
+   "label": "Claude Fable 5",
+   "value": 16.1,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Jun 2026"
+  },
+  {
+   "label": "DeepSeek V4.1 Flash",
+   "value": 9.58,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "DeepSeek, Sep 2026"
+  },
+  {
+   "label": "Claude Opus 4.8",
+   "value": 8.33,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, May 2026"
+  },
+  {
+   "label": "GPT-5.5",
+   "value": 6.25,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Apr 2026"
+  }
+ ],
+ "period": "up to Nov 2026",
+ "total": 10
+}

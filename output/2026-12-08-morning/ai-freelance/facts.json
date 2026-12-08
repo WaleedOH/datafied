@@ -1,0 +1,91 @@
+{
+ "question": "How much real freelance work can AI do?",
+ "measure": "Remote Labor Index: share of real freelance projects completed to a standard a client would accept, %",
+ "unit": "%",
+ "source": "Epoch AI, Remote Labor Index: share of real freelance projects completed to a standard a client would accept, % (up to Nov 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-11-10",
+ "included": "Best result of each of 19 models tested",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "Claude Fable 5.2",
+   "value": "41.2%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Claude Opus 5.5",
+   "value": "21.2%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "GPT-6 Astra",
+   "value": "20.8%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Gemini 4 Carbon",
+   "value": "20.0%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Claude Fable 5.1",
+   "value": "17.9%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "Gemini 4 Argon",
+   "value": "17.1%",
+   "detail": "Google, Oct 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "Claude Fable 5",
+   "value": "16.1%",
+   "detail": "Anthropic, Jun 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "DeepSeek V4.1 Flash",
+   "value": "9.6%",
+   "detail": "DeepSeek, Sep 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 9,
+   "name": "Claude Opus 4.8",
+   "value": "8.3%",
+   "detail": "Anthropic, May 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "GPT-5.5",
+   "value": "6.2%",
+   "detail": "OpenAI, Apr 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "Claude Fable 5.2",
+  "value": "41.2%"
+ },
+ "what_it_measures": "The share of real freelance projects, of the kind posted on online work marketplaces, that a model completed to a standard a paying client would accept (the Remote Labor Index).",
+ "why_it_varies": "Real projects combine many skills and file types and are judged as a whole, so even strong models complete only part of them. It is one of the closest measures of AI doing whole jobs."
+}

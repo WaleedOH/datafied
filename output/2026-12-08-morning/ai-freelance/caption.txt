@@ -1,0 +1,13 @@
+How much real freelance work can AI do?
+
+The Remote Labor Index measures the share of real freelance projects, of the kind posted on online work marketplaces, that a model completed to a standard a paying client would accept.
+
+Claude Fable 5.2 from Anthropic leads with 41.2%, ahead of Claude Opus 5.5 at 21.2% and GPT-6 Astra at 20.8%. Gemini 4 Carbon is fourth at 20.0%, and DeepSeek V4.1 Flash is the highest-ranked model from outside the United States at 9.6%. The list shows the best result of each of 19 models tested, up to Nov 2026.
+
+Real projects combine many skills and file types and are judged as a whole, so even strong models complete only part of them.
+
+What share do you expect the top model to reach next year?
+
+Source: Epoch AI, Remote Labor Index: share of real freelance projects completed to a standard a client would accept, % (up to Nov 2026)
+
+#ai #artificialintelligence #futureofwork #freelancing #dataviz #benchmarks
