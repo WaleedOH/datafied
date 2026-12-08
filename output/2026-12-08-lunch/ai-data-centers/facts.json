@@ -1,0 +1,66 @@
+{
+ "question": "Where do data centers use the most electricity?",
+ "measure": "Data centers' share of all electricity demand, %",
+ "unit": "%",
+ "source": "Our World in Data (IEA), Data centers' share of all electricity demand, % (2025)",
+ "format": "leaders",
+ "data_as_of": "2025-12-31",
+ "included": "IEA regions, plus the US and China",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "United States",
+   "value": "4.9%"
+  },
+  {
+   "rank": 2,
+   "name": "North America",
+   "value": "4.1%"
+  },
+  {
+   "rank": 3,
+   "name": "Europe",
+   "value": "1.9%"
+  },
+  {
+   "rank": 4,
+   "name": "China",
+   "value": "1.1%"
+  },
+  {
+   "rank": 4,
+   "name": "Asia Pacific",
+   "value": "1.1%"
+  },
+  {
+   "rank": 6,
+   "name": "World excl. United States and China",
+   "value": "0.9%"
+  },
+  {
+   "rank": 7,
+   "name": "Middle East",
+   "value": "0.3%"
+  },
+  {
+   "rank": 8,
+   "name": "Africa",
+   "value": "0.2%"
+  },
+  {
+   "rank": 9,
+   "name": "Central and South America",
+   "value": "0.1%"
+  }
+ ],
+ "flags": null,
+ "cover": {
+  "country": "United States",
+  "value": "4.9%"
+ },
+ "what_it_measures": "The share of all electricity used in each region that goes to data centers, which run AI, cloud services and the internet, as estimated by the International Energy Agency.",
+ "why_it_varies": "It is highest where many large data centers cluster, as in the US, and lower where total electricity demand is large from industry and homes. AI is the fastest-growing part of data center demand."
+}

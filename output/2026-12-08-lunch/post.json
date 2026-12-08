@@ -1,0 +1,9 @@
+{
+ "topic": "ai-data-centers",
+ "format": "leaders",
+ "scope": "world",
+ "dir": "output/2026-12-08-lunch/ai-data-centers",
+ "caption": "Where do data centers use the most electricity?\n\nThis is the share of all electricity used in each region that goes to data centers, which run AI, cloud services and the internet, as estimated by the International Energy Agency.\n\nThe United States leads at 4.9%, followed by North America at 4.1% and Europe at 1.9%. China and Asia Pacific each stand at 1.1%, and the world excluding the United States and China is at 0.9%. Central and South America has the lowest share at 0.1%.\n\nThe share is highest where many large data centers cluster, as in the US, and lower where total electricity demand is large from industry and homes. AI is the fastest-growing part of data center demand.\n\nWhere do you expect your region to be in a few years?\n\nSource: Our World in Data (IEA), Data centers' share of all electricity demand, % (2025)\n\n#datacenters #electricity #energy #artificialintelligence #data #dataviz",
+ "slides": 4,
+ "reel": "output/2026-12-08-lunch/ai-data-centers/reel.mp4"
+}

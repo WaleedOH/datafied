@@ -1,0 +1,69 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2025-12-31",
+ "latest_year": 2025,
+ "source_name": "Our World in Data (IEA)",
+ "indicator_name": "Data centers' share of all electricity demand, %",
+ "count_line": "IEA regions, plus the US and China",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "United States",
+   "value": 4.9384785,
+   "iso2": "us",
+   "sub": null
+  },
+  {
+   "label": "North America",
+   "value": 4.1349845,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Europe",
+   "value": 1.8701056,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "China",
+   "value": 1.1075455,
+   "iso2": "cn",
+   "sub": null
+  },
+  {
+   "label": "Asia Pacific",
+   "value": 1.0674341,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "World excl. United States and China",
+   "value": 0.8636905,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Middle East",
+   "value": 0.28470466,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Africa",
+   "value": 0.24995314,
+   "iso2": null,
+   "sub": null
+  },
+  {
+   "label": "Central and South America",
+   "value": 0.11527643,
+   "iso2": null,
+   "sub": null
+  }
+ ],
+ "period": "2025",
+ "total": 9
+}
