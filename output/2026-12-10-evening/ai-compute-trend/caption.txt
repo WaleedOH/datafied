@@ -1,0 +1,13 @@
+How fast is the computing power behind AI growing?
+
+This chart tracks the training compute of the most compute-intensive notable AI model released each year, measured in FLOP (single arithmetic steps) on a logarithmic scale, where each gridline is ten times the one below.
+
+In 2012, Unsupervised High-level Feature Learner (Google) used 6.0 × 10¹⁷ FLOP. By 2020, GPT-3 175B (davinci) (OpenAI) used 3.1 × 10²³, and in 2026 GPT-6 Astra (OpenAI) reached 9.4 × 10²⁶. That is 1,566,666,667 times the 2012 level.
+
+Developers found that larger models trained on more data with more compute perform better, so spending on chips and electricity has risen every year, while better chips have made each operation cheaper.
+
+What do you expect the next step on this line to look like?
+
+Source: Epoch AI, Training compute of the largest notable AI model each year, in FLOP (log scale) (2012-2026)
+
+#artificialintelligence #machinelearning #aicompute #datavisualization #technology #datafied

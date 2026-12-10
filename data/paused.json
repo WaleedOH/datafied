@@ -1,4 +1,4 @@
 {
- "until": "2026-12-07T09:00",
- "reason": "Instagram blocked publishing on 2026-12-04 and 05 (anti-spam). Resting the account; resumes at 3 posts a day."
+ "until": "2026-12-10T13:01",
+ "reason": "Instagram blocked publishing: POST 17841473147771449/media_publish failed (403): {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg"
 }
