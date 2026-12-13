@@ -1,0 +1,55 @@
+{
+ "story": true,
+ "kind": "trend",
+ "as_of": "2025-12-31",
+ "latest_year": 2025,
+ "source_name": "Epoch AI",
+ "indicator_name": "Share of notable AI models released with open weights, %",
+ "count_line": "Share of each year's notable models whose weights anyone can download",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "points": [
+  [
+   2016,
+   36.666666666666664
+  ],
+  [
+   2017,
+   3.8461538461538463
+  ],
+  [
+   2018,
+   30.0
+  ],
+  [
+   2019,
+   45.588235294117645
+  ],
+  [
+   2020,
+   56.0
+  ],
+  [
+   2021,
+   51.89873417721519
+  ],
+  [
+   2022,
+   45.55555555555556
+  ],
+  [
+   2023,
+   49.57983193277311
+  ],
+  [
+   2024,
+   39.39393939393939
+  ],
+  [
+   2025,
+   42.34234234234234
+  ]
+ ],
+ "labels": {},
+ "total": 10
+}

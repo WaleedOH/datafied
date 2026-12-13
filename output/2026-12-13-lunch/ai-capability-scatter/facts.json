@@ -1,0 +1,40 @@
+{
+ "question": "Where does every new AI model land?",
+ "measure": "Epoch Capabilities Index of each model by release date, by the developer's country",
+ "unit": "ECI points",
+ "source": "Epoch AI, Epoch Capabilities Index of each model by release date, by the developer's country (up to Dec 2026)",
+ "format": "scatter",
+ "data_as_of": "2026-12-08",
+ "included": "225 models released since January 2024, by the developer's country",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "models_plotted": 225,
+ "groups": {
+  "United States": 146,
+  "China": 64,
+  "Elsewhere": 15
+ },
+ "called_out": [
+  {
+   "model": "Claude Fable 5.2",
+   "value": "172.3",
+   "year": 2026
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "value": "160.9",
+   "year": 2026
+  }
+ ],
+ "cover": {
+  "country": "Claude Fable 5.2",
+  "value": "172.3"
+ },
+ "preview": [
+  "Claude Fable 5.2 172.3",
+  "Kimi K3.1 Pro 160.9"
+ ],
+ "what_it_measures": "The Epoch Capabilities Index (ECI) is a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher is more capable; the scale has no fixed maximum. Each dot is one model, placed by its release date and its score, and coloured by where its developer is based.",
+ "why_it_varies": "Many models are released each month at very different sizes and prices, so scores spread widely. The upper edge of the cloud is the frontier."
+}

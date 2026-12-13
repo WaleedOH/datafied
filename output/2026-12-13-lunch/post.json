@@ -1,0 +1,8 @@
+{
+ "topic": "ai-open-share",
+ "format": "trend",
+ "scope": "world",
+ "dir": "output/2026-12-13-lunch/ai-open-share",
+ "caption": "How many new AI models can anyone download?\n\nThis chart tracks the share of each year's notable AI models whose trained weights anyone can download, under any license.\n\nIn 2016, 36.7% of notable models were released with open weights. The share fell to its lowest point of 3.8% in 2017, then peaked at 56.0% in 2020. By 2025 it stood at 42.3%, a change of +5.7 pts since 2016.\n\nSome developers release weights to attract researchers and users or to build a platform, while others keep them closed to protect their investment or to limit misuse.\n\nWhere do you expect this share to go next?\n\nSource: Epoch AI, Share of notable AI models released with open weights, % (2016-2025)\n\n#ai #openweights #opensourceai #machinelearning #datavisualization #aimodels",
+ "slides": 5
+}

@@ -1,0 +1,13 @@
+Where does every new AI model land?
+
+Each dot is one of 225 models released since January 2024, placed by release date and by its Epoch Capabilities Index, a single score Epoch AI fits from results on dozens of benchmarks so models can be compared on one scale. Colour shows where the developer is based.
+
+146 of the models come from developers in the United States, 64 from China and 15 from elsewhere. The highest score shown is Claude Fable 5.2 at 172.3. Kimi K3.1 Pro is also called out, at 160.9.
+
+Many models are released each month at very different sizes and prices, so scores spread widely; the upper edge of the cloud is the frontier.
+
+Which models do you expect to push that edge next?
+
+Source: Epoch AI, Epoch Capabilities Index of each model by release date, by the developer's country (up to Dec 2026)
+
+#ai #artificialintelligence #machinelearning #aimodels #datavisualization #epochai
