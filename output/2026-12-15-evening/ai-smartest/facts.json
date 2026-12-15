@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models are the most capable overall?",
+ "measure": "Epoch Capabilities Index: one score per model, combining its results across dozens of benchmarks",
+ "unit": "ECI points",
+ "source": "Epoch AI, Epoch Capabilities Index: one score per model, combining its results across dozens of benchmarks (up to Dec 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-12-11",
+ "included": "Out of 271 models scored by Epoch AI",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "GPT-6.3 Astra",
+   "value": "174.9",
+   "detail": "OpenAI, Dec 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Claude Fable 5.2",
+   "value": "172.3",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "GPT-6.2 Astra",
+   "value": "170.6",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Gemini 4 Neon",
+   "value": "170.4",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "GPT-6 Astra",
+   "value": "168.3",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Gemini 4 Carbon",
+   "value": "168.3",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "GPT-6.1 Sol",
+   "value": "167.9",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "Claude Opus 5.5",
+   "value": "167.8",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "GPT-6.2 Sol",
+   "value": "167.5",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "GPT-6.1 Terra",
+   "value": "166.7",
+   "detail": "OpenAI, Oct 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "GPT-6.3 Astra",
+  "value": "174.9"
+ },
+ "what_it_measures": "The Epoch Capabilities Index (ECI) is a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher is more capable; the scale has no fixed maximum.",
+ "why_it_varies": "Scores rise with the computing power used in training, the quality of training data, and how much a model is trained to reason step by step. The top models are often close, within the index's margin of error."
+}

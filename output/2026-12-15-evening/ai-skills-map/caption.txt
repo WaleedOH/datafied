@@ -1,0 +1,13 @@
+Which AI is best at what?
+
+The chart shows the share of each test passed by the most capable model from each of five labs, across science questions, hard math, visual puzzles, trick questions, short facts and chess puzzles.
+
+Claude Fable 5.2 has the top score in 4 of 6 tests, including 95% in hard math and 94% in facts. Gemini 4 Neon leads science at 96% and chess at 83%, and the two tie on puzzles at 94%. The lowest score on the chart is Grok 4.6 in chess, at 33%.
+
+Labs train their models with different priorities and data, and while top models nearly solve some tests, such as science questions, facts and chess still separate them.
+
+Which of these scores did you not expect?
+
+Source: Epoch AI, Share of each test passed by each lab's most capable model, % (up to Nov 2026)
+
+#ai #artificialintelligence #aibenchmarks #machinelearning #dataviz #data

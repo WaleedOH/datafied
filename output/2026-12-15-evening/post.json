@@ -1,0 +1,8 @@
+{
+ "topic": "ai-smartest",
+ "format": "leaders",
+ "scope": "world",
+ "dir": "output/2026-12-15-evening/ai-smartest",
+ "caption": "Which AI models are the most capable overall?\n\nThe ranking uses the Epoch Capabilities Index, a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale.\n\nGPT-6.3 Astra from OpenAI has the highest score at 174.9 ECI points, out of 271 models scored. Claude Fable 5.2 from Anthropic is second at 172.3, followed by GPT-6.2 Astra at 170.6 and Gemini 4 Neon from Google at 170.4. GPT-6.1 Terra is tenth at 166.7.\n\nScores rise with the computing power used in training, the quality of training data, and how much a model is trained to reason step by step, and the top models are often close, within the index's margin of error.\n\nWhich result surprised you, and what do you expect next?\n\nSource: Epoch AI, Epoch Capabilities Index: one score per model, combining its results across dozens of benchmarks (up to Dec 2026)\n\n#ai #artificialintelligence #aimodels #aibenchmarks #datavisualization #data",
+ "slides": 4
+}

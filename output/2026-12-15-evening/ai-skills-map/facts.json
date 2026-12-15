@@ -1,0 +1,137 @@
+{
+ "question": "Which AI is best at what?",
+ "measure": "Share of each test passed by each lab's most capable model, %",
+ "unit": "%",
+ "source": "Epoch AI, Share of each test passed by each lab's most capable model, % (up to Nov 2026)",
+ "format": "heatmap",
+ "data_as_of": "2026-11-18",
+ "included": "Each lab's most capable model, share of each test passed",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "models": [
+  {
+   "model": "Claude Fable 5.2",
+   "lab": "Anthropic",
+   "scores": {
+    "Science": "94%",
+    "Hard math": "95%",
+    "Puzzles": "94%",
+    "Trick questions": "95%",
+    "Facts": "94%",
+    "Chess": "79%"
+   }
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "lab": "Google",
+   "scores": {
+    "Science": "96%",
+    "Hard math": "91%",
+    "Puzzles": "94%",
+    "Trick questions": "94%",
+    "Facts": "75%",
+    "Chess": "83%"
+   }
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1017",
+   "lab": "DeepSeek",
+   "scores": {
+    "Science": "93%",
+    "Hard math": "71%",
+    "Puzzles": "78%",
+    "Trick questions": "n/a",
+    "Facts": "42%",
+    "Chess": "46%"
+   }
+  },
+  {
+   "model": "Grok 4.6",
+   "lab": "xAI",
+   "scores": {
+    "Science": "94%",
+    "Hard math": "66%",
+    "Puzzles": "67%",
+    "Trick questions": "76%",
+    "Facts": "49%",
+    "Chess": "33%"
+   }
+  },
+  {
+   "model": "GLM-5.3",
+   "lab": "Z.ai (Zhipu AI)",
+   "scores": {
+    "Science": "91%",
+    "Hard math": "69%",
+    "Puzzles": "n/a",
+    "Trick questions": "66%",
+    "Facts": "41%",
+    "Chess": "37%"
+   }
+  }
+ ],
+ "skills": {
+  "Science": "GPQA diamond",
+  "Hard math": "FrontierMath-Tiers-1-3-v2-Private",
+  "Puzzles": "ARC-AGI-2",
+  "Trick questions": "SimpleBench",
+  "Facts": "SimpleQA Verified",
+  "Chess": "Chess Puzzles"
+ },
+ "best_per_skill": {
+  "Science": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "96%"
+  },
+  "Hard math": {
+   "models": [
+    "Claude Fable 5.2"
+   ],
+   "score": "95%"
+  },
+  "Puzzles": {
+   "models": [
+    "Claude Fable 5.2",
+    "Gemini 4 Neon"
+   ],
+   "score": "94%"
+  },
+  "Trick questions": {
+   "models": [
+    "Claude Fable 5.2"
+   ],
+   "score": "95%"
+  },
+  "Facts": {
+   "models": [
+    "Claude Fable 5.2"
+   ],
+   "score": "94%"
+  },
+  "Chess": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "83%"
+  }
+ },
+ "note": "Brighter cells mean higher scores. Scores are rounded to whole percent; the best in each column is ringed (ties are all ringed). n/a means no score is available for that model and test.",
+ "skills_led": {
+  "Claude Fable 5.2": 4,
+  "Gemini 4 Neon": 3
+ },
+ "cover": {
+  "country": "Claude Fable 5.2",
+  "value": "4 of 6"
+ },
+ "preview": [
+  "Science: Gemini 4 Neon 96%",
+  "Hard math: Claude Fable 5.2 95%",
+  "Puzzles: Claude Fable 5.2 94%"
+ ],
+ "what_it_measures": "The share of each test passed by the most capable model of each leading lab: science questions (GPQA Diamond), hard math (FrontierMath tiers 1-3), visual puzzles (ARC-AGI-2), trick questions (SimpleBench), short facts (SimpleQA Verified) and chess puzzles. Scores are rounded to whole percent.",
+ "why_it_varies": "Labs train their models with different priorities and data, so each has strengths. Some tests, like science questions, are nearly solved by all top models, while facts and chess still separate them."
+}

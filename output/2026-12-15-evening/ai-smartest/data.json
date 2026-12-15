@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-11",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Epoch Capabilities Index: one score per model, combining its results across dozens of benchmarks",
+ "count_line": "Out of 271 models scored by Epoch AI",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "GPT-6.3 Astra",
+   "value": 174.91,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "Claude Fable 5.2",
+   "value": 172.26,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "GPT-6.2 Astra",
+   "value": 170.58,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Neon",
+   "value": 170.44,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6 Astra",
+   "value": 168.35,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "Gemini 4 Carbon",
+   "value": 168.29,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.1 Sol",
+   "value": 167.89,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "Claude Opus 5.5",
+   "value": 167.79,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "GPT-6.2 Sol",
+   "value": 167.49,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "GPT-6.1 Terra",
+   "value": 166.65,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Oct 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}
