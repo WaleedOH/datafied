@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models see through trick questions?",
+ "measure": "SimpleBench: share of common-sense trick questions answered correctly, %",
+ "unit": "%",
+ "source": "Epoch AI, SimpleBench: share of common-sense trick questions answered correctly, % (up to Dec 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-12-11",
+ "included": "Best result of each of 121 models tested",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "Claude Fable 5.2",
+   "value": "94.9%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Gemini 4 Neon",
+   "value": "94.4%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "Gemini 4 Carbon",
+   "value": "92.6%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Gemini 4 Argon",
+   "value": "91.7%",
+   "detail": "Google, Oct 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Gemini 4 Hydrogen",
+   "value": "91.7%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "Claude Opus 5.5",
+   "value": "88.4%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "Claude Fable 5.1",
+   "value": "86.6%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "GPT-6.3 Astra",
+   "value": "86.6%",
+   "detail": "OpenAI, Dec 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "GPT-6 Astra (pro, max)",
+   "value": "86.5%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "GPT-6 Astra",
+   "value": "83.6%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "Claude Fable 5.2",
+  "value": "94.9%"
+ },
+ "what_it_measures": "The share of SimpleBench questions answered correctly: multiple-choice questions about everyday situations, written to trick models with irrelevant detail. Most adults get them right.",
+ "why_it_varies": "Models can be misled by details that look important but are not. Stronger reasoning and common sense about the physical and social world raise scores."
+}

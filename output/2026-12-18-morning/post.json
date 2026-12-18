@@ -1,0 +1,8 @@
+{
+ "topic": "ai-simplebench",
+ "format": "leaders",
+ "scope": "world",
+ "dir": "output/2026-12-18-morning/ai-simplebench",
+ "caption": "Which AI models see through trick questions?\n\nSimpleBench scores the share of multiple-choice questions about everyday situations that a model answers correctly, where each question is written to trick models with irrelevant detail. Most adults get them right.\n\nClaude Fable 5.2 from Anthropic leads at 94.9%, followed by Gemini 4 Neon from Google at 94.4%. Google holds four of the top five places, with Gemini 4 Argon and Gemini 4 Hydrogen tied at 91.7%. The 10th entry, GPT-6 Astra from OpenAI, scores 83.6%, out of 121 models tested.\n\nModels can be misled by details that look important but are not, and stronger reasoning and common sense about the physical and social world raise scores.\n\nWhich result surprised you most?\n\nSource: Epoch AI, SimpleBench: share of common-sense trick questions answered correctly, % (up to Dec 2026)\n\n#ai #simplebench #aibenchmarks #llm #machinelearning #datafied",
+ "slides": 4
+}

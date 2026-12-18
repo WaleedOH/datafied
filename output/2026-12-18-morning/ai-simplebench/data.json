@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-11",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "SimpleBench: share of common-sense trick questions answered correctly, %",
+ "count_line": "Best result of each of 121 models tested",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Claude Fable 5.2",
+   "value": 94.9,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Neon",
+   "value": 94.4,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Carbon",
+   "value": 92.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Argon",
+   "value": 91.7,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Oct 2026"
+  },
+  {
+   "label": "Gemini 4 Hydrogen",
+   "value": 91.7,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "Claude Opus 5.5",
+   "value": 88.4,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "Claude Fable 5.1",
+   "value": 86.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "GPT-6.3 Astra",
+   "value": 86.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "GPT-6 Astra (pro, max)",
+   "value": 86.5,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "GPT-6 Astra",
+   "value": 83.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}
