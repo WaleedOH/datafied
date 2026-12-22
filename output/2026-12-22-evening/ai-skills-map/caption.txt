@@ -1,0 +1,13 @@
+Which AI is best at what?
+
+Each cell shows the share of a test passed by the most capable model from each leading lab, across science questions (GPQA Diamond), hard math (FrontierMath tiers 1-3), visual puzzles (ARC-AGI-2), trick questions (SimpleBench), short facts (SimpleQA Verified) and chess puzzles.
+
+Claude Fable 5.2 from Anthropic has the top score on 4 of 6 tests, including hard math at 95%, trick questions at 95% and short facts at 94%. Gemini 4 Neon from Google leads science at 96% and chess at 83%, and ties Claude Fable 5.2 on puzzles at 94%. Science scores are close for all five models, from 92% to 96%, while short facts range from 39% to 94%.
+
+Labs train their models with different priorities and data, so each has its own strengths, and some tests like science questions are nearly solved by top models while facts and chess still separate them.
+
+Which result did you expect, and which surprised you?
+
+Source: Epoch AI, Share of each test passed by each lab's most capable model, % (up to Dec 2026)
+
+#ai #artificialintelligence #aibenchmarks #llm #dataviz #machinelearning

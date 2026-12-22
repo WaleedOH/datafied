@@ -1,0 +1,13 @@
+Which AI lab is in the lead?
+
+Each line shows the best Epoch Capabilities Index (ECI) score a lab has released so far. The ECI is a single score Epoch AI fits from results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher means more capable, and the scale has no fixed maximum.
+
+OpenAI leads at 177.4 ECI points, up from 125.0 in Jan 2024, with a gap of +5.3 to second place. Anthropic follows at 172.1 and Google at 170.9. Meta AI is at 161.7, and Moonshot, whose line starts in Jul 2025 at 140.5, is at 161.1.
+
+Labs leapfrog each other as they release new models every few months, and leads at the top tend to be small and short-lived.
+
+Which lab do you expect to be in front a year from now?
+
+Source: Epoch AI, Each lab's best Epoch Capabilities Index score so far (up to Dec 2026)
+
+#ai #artificialintelligence #aibenchmarks #machinelearning #datavisualization #epochai

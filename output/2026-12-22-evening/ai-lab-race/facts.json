@@ -1,0 +1,60 @@
+{
+ "question": "Which AI lab is in the lead?",
+ "measure": "Each lab's best Epoch Capabilities Index score so far",
+ "unit": "ECI points",
+ "source": "Epoch AI, Each lab's best Epoch Capabilities Index score so far (up to Dec 2026)",
+ "format": "race",
+ "data_as_of": "2026-12-21",
+ "included": "Each lab's best Epoch Capabilities Index score so far, each month",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "lines": [
+  {
+   "name": "OpenAI",
+   "first_value": "125.0",
+   "line_starts": "Jan 2024",
+   "latest": "177.4"
+  },
+  {
+   "name": "Anthropic",
+   "first_value": "117.5",
+   "line_starts": "Jan 2024",
+   "latest": "172.1"
+  },
+  {
+   "name": "Google",
+   "first_value": "114.6",
+   "line_starts": "Jan 2024",
+   "latest": "170.9"
+  },
+  {
+   "name": "Meta AI",
+   "first_value": "104.7",
+   "line_starts": "Jan 2024",
+   "latest": "161.7"
+  },
+  {
+   "name": "Moonshot",
+   "first_value": "140.5",
+   "line_starts": "Jul 2025",
+   "latest": "161.1"
+  }
+ ],
+ "note": "Each line starts at the first month that group released a scored model; lines may start at different times.",
+ "leader": "OpenAI",
+ "gap_to_second": "+5.3",
+ "cover": {
+  "country": "OpenAI",
+  "value": "177.4"
+ },
+ "preview": [
+  "OpenAI 177.4",
+  "Anthropic 172.1",
+  "Google 170.9",
+  "Meta AI 161.7",
+  "Moonshot 161.1"
+ ],
+ "what_it_measures": "The Epoch Capabilities Index (ECI) is a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher is more capable; the scale has no fixed maximum. Each line is the best score a lab has released so far.",
+ "why_it_varies": "Labs leapfrog each other as they release new models every few months. Leads tend to be small and short-lived at the top."
+}
