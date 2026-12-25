@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-21",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "FrontierMath (tiers 1-3): share of unpublished, expert-written math problems solved, %",
+ "count_line": "Best result of each of 115 models tested",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Claude Fable 5.2",
+   "value": 95.08771929824562,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "GPT-6.3 Astra",
+   "value": 94.38596491228071,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "GPT-Ada",
+   "value": 94.38596491228071,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "GPT-6 Astra",
+   "value": 93.6842105263158,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "GPT-6.1 Sol",
+   "value": 93.6842105263158,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  },
+  {
+   "label": "GPT-6.2 Astra",
+   "value": 92.63157894736842,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "GPT-6.2 Sol",
+   "value": 92.63157894736842,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "Claude Opus 5.5",
+   "value": 91.22807017543859,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "Gemini 4 Neon",
+   "value": 91.22807017543859,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.1 Terra",
+   "value": 90.87719298245615,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Oct 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}

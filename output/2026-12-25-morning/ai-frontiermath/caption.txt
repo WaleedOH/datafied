@@ -1,0 +1,13 @@
+Which AI models solve the hardest math problems?
+
+FrontierMath tiers 1-3 measures the share of unpublished problems written by mathematicians, from hard competition level to research level, that a model solves in Epoch AI's runs.
+
+Claude Fable 5.2 from Anthropic leads with 95.1%, the best result among the 115 models tested. GPT-6.3 Astra and GPT-Ada from OpenAI share second place at 94.4%. Gemini 4 Neon from Google ties with Claude Opus 5.5 at 91.2%, and GPT-6.1 Terra completes the top 10 at 90.9%.
+
+Scores depend on a model's reasoning ability and how long it is allowed to think, and the problems were designed so answers cannot be guessed or found online.
+
+Did any of these results surprise you, and what do you expect next?
+
+Source: Epoch AI, FrontierMath (tiers 1-3): share of unpublished, expert-written math problems solved, % (up to Dec 2026)
+
+#artificialintelligence #frontiermath #mathematics #aibenchmarks #datavisualization #llm
