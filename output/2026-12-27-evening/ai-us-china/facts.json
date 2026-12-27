@@ -1,0 +1,39 @@
+{
+ "question": "Is China catching up in AI?",
+ "measure": "Best Epoch Capabilities Index score released so far: US vs China",
+ "unit": "ECI points",
+ "source": "Epoch AI, Best Epoch Capabilities Index score released so far: US vs China (up to Dec 2026)",
+ "format": "race",
+ "data_as_of": "2026-12-21",
+ "included": "Best Epoch Capabilities Index score released so far, each month",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "lines": [
+  {
+   "name": "United States",
+   "first_value": "100.7",
+   "line_starts": "Feb 2023",
+   "latest": "177.2"
+  },
+  {
+   "name": "China",
+   "first_value": "69.8",
+   "line_starts": "Jun 2023",
+   "latest": "161.1"
+  }
+ ],
+ "note": "Each line starts at the first month that group released a scored model; lines may start at different times.",
+ "leader": "United States",
+ "gap_to_second": "+16.2",
+ "cover": {
+  "country": "United States",
+  "value": "177.2"
+ },
+ "preview": [
+  "United States 177.2",
+  "China 161.1"
+ ],
+ "what_it_measures": "The Epoch Capabilities Index (ECI) is a single score per model that Epoch AI fits from its results on dozens of benchmarks, so models tested on different benchmarks can be compared on one scale. Higher is more capable; the scale has no fixed maximum. Each line is the best score released so far by developers based in that country.",
+ "why_it_varies": "US labs have had more advanced chips and larger training runs. Chinese labs have narrowed gaps by training efficiently and releasing many open models, under limits on chip exports."
+}
