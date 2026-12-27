@@ -1,0 +1,523 @@
+{
+ "date": "2026-12-27",
+ "slot": "lunch",
+ "kind": "ai",
+ "reel": false,
+ "scope": null,
+ "candidates": {
+  "ai-skills-map": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "4 rows (minimum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-01 (26 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "92% of cells have a result (minimum 80%)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "model names are unique"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "heatmap": []
+   }
+  },
+  "ai-simplebench": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (6 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-frontiermath": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (6 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-open-share": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 years (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (361 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-open-closed": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "2 series (minimum 2)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (6 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "every series has at least 6 points and a unique name"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "race": []
+   }
+  },
+  "ai-research": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "153 countries with recent data (minimum 80)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "latest data year 2024 (2 years old, maximum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "top and bottom lists do not overlap"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "no year-over-year change above 80%"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no independent source for this indicator"
+    }
+   ],
+   "formats": {
+    "ranking": [],
+    "map": [
+     {
+      "layer": "map",
+      "passed": true,
+      "detail": "153 of 153 countries on the map"
+     }
+    ],
+    "distribution": [
+     {
+      "layer": "distribution",
+      "passed": true,
+      "detail": "every country falls in a bar"
+     }
+    ],
+    "giants": [
+     {
+      "layer": "giants",
+      "passed": true,
+      "detail": "10 of the 10 most populous countries have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ],
+    "us_peers": [
+     {
+      "layer": "us_peers",
+      "passed": true,
+      "detail": "US has; 9 of 9 peers have data"
+     },
+     {
+      "layer": "history",
+      "passed": true,
+      "detail": "no year-over-year change above 80%"
+     },
+     {
+      "layer": "second-source",
+      "passed": true,
+      "detail": "skipped: no independent source for this indicator"
+     }
+    ]
+   }
+  },
+  "ai-capability-scatter": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "244 points (minimum 30)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (6 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "each record is higher than the one before"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "scatter": []
+   }
+  },
+  "ai-smartest": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (6 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "ai-open-closed",
+   "format": "race",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "1036 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": false,
+    "issues": [
+     "Slide 2: the end label for the blue line is cut off at the right edge of the image. It reads \"Open-weight mode\" instead of \"Open-weight models\". The chart area or label needs more right margin, or the label needs to wrap."
+    ]
+   },
+   "result": "rejected by reviewer"
+  },
+  {
+   "topic": "ai-skills-map",
+   "format": "heatmap",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "1031 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": false,
+    "issues": [
+     "Slide 2 headline 'Six skills, six labs' is wrong: the fact sheet and the heatmap have only four labs/models (Google, DeepSeek, xAI, Amazon). It should say four labs.",
+     "The caption says 'Facts and chess show the widest spread', but the fact sheet does not support this. The spreads are: chess 83%\u221233% = 50 points, puzzles 94%\u221255% = 39 points, facts 75%\u221239% = 36 points. Puzzles has a wider spread than facts, so the claim overstates the data. Say 'chess and puzzles', or rephrase without the claim."
+    ]
+   },
+   "result": "rejected by reviewer"
+  },
+  {
+   "topic": "ai-simplebench",
+   "format": "leaders",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "877 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": false,
+    "issues": [
+     "Caption claims more than the data shows and contradicts itself: \"Anthropic and Google hold the top nine places\" is false. The fact sheet ranks GPT-6.3 Astra (OpenAI) joint 9th at 86.6%, tied with Claude Fable 5.1, and the very next caption sentence says so. Only the top eight places are held solely by Anthropic and Google. Rewrite as \"Anthropic and Google hold the top eight places\" or drop the sentence."
+    ]
+   },
+   "result": "rejected by reviewer"
+  }
+ ],
+ "editor": {
+  "topic": "ai-open-closed",
+  "format": "race",
+  "reason": "The question of whether free, downloadable AI is catching up with the closed models from big labs is easy for anyone to follow, and the data is fresh (2026-12-21). It also moves away from compute into the \"race\" group, and two lines closing in over time show the gap more clearly than another top-10 bar chart would."
+ },
+ "post": null,
+ "failure": "no candidate passed caption checks and review"
+}

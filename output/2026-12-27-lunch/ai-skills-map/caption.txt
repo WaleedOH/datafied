@@ -1,0 +1,13 @@
+Which AI is best at what?
+
+Each cell shows the share of a test passed by the most capable model from each leading lab: science questions (GPQA Diamond), hard math (FrontierMath tiers 1-3), visual puzzles (ARC-AGI-2), trick questions (SimpleBench), short facts (SimpleQA Verified) and chess puzzles.
+
+Google's Gemini 4 Neon has the top score on 6 of 6 tests in this set, from 96% on science to 75% on facts. On science, all four models score between 92% and 96%. Facts and chess show the widest spread, with Amazon Ergo at 39% on facts and Grok 4.6 at 33% on chess.
+
+Labs train their models with different priorities and data, so each has strengths, and while science questions are nearly solved by all top models, facts and chess still separate them.
+
+Which result surprised you, and which test do you expect the other labs to close the gap on next?
+
+Source: Epoch AI, Share of each test passed by each lab's most capable model, % (up to Dec 2026)
+
+#ai #artificialintelligence #aibenchmarks #llm #datavisualization #machinelearning

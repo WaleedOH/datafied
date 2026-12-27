@@ -1,0 +1,123 @@
+{
+ "question": "Which AI is best at what?",
+ "measure": "Share of each test passed by each lab's most capable model, %",
+ "unit": "%",
+ "source": "Epoch AI, Share of each test passed by each lab's most capable model, % (up to Dec 2026)",
+ "format": "heatmap",
+ "data_as_of": "2026-12-01",
+ "included": "Each lab's most capable model, share of each test passed",
+ "world_figure": null,
+ "entities": "entries",
+ "entity": "entry",
+ "models": [
+  {
+   "model": "Gemini 4 Neon",
+   "lab": "Google",
+   "scores": {
+    "Science": "96%",
+    "Hard math": "91%",
+    "Puzzles": "94%",
+    "Trick questions": "94%",
+    "Facts": "75%",
+    "Chess": "83%"
+   }
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1017",
+   "lab": "DeepSeek",
+   "scores": {
+    "Science": "93%",
+    "Hard math": "71%",
+    "Puzzles": "78%",
+    "Trick questions": "n/a",
+    "Facts": "42%",
+    "Chess": "46%"
+   }
+  },
+  {
+   "model": "Grok 4.6",
+   "lab": "xAI",
+   "scores": {
+    "Science": "94%",
+    "Hard math": "66%",
+    "Puzzles": "67%",
+    "Trick questions": "76%",
+    "Facts": "49%",
+    "Chess": "33%"
+   }
+  },
+  {
+   "model": "Amazon Ergo",
+   "lab": "Amazon",
+   "scores": {
+    "Science": "92%",
+    "Hard math": "70%",
+    "Puzzles": "55%",
+    "Trick questions": "n/a",
+    "Facts": "39%",
+    "Chess": "40%"
+   }
+  }
+ ],
+ "skills": {
+  "Science": "GPQA diamond",
+  "Hard math": "FrontierMath-Tiers-1-3-v2-Private",
+  "Puzzles": "ARC-AGI-2",
+  "Trick questions": "SimpleBench",
+  "Facts": "SimpleQA Verified",
+  "Chess": "Chess Puzzles"
+ },
+ "best_per_skill": {
+  "Science": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "96%"
+  },
+  "Hard math": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "91%"
+  },
+  "Puzzles": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "94%"
+  },
+  "Trick questions": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "94%"
+  },
+  "Facts": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "75%"
+  },
+  "Chess": {
+   "models": [
+    "Gemini 4 Neon"
+   ],
+   "score": "83%"
+  }
+ },
+ "note": "Brighter cells mean higher scores. Scores are rounded to whole percent; the best in each column is ringed (ties are all ringed). n/a means no score is available for that model and test.",
+ "skills_led": {
+  "Gemini 4 Neon": 6
+ },
+ "cover": {
+  "country": "Gemini 4 Neon",
+  "value": "6 of 6"
+ },
+ "preview": [
+  "Science: Gemini 4 Neon 96%",
+  "Hard math: Gemini 4 Neon 91%",
+  "Puzzles: Gemini 4 Neon 94%"
+ ],
+ "what_it_measures": "The share of each test passed by the most capable model of each leading lab: science questions (GPQA Diamond), hard math (FrontierMath tiers 1-3), visual puzzles (ARC-AGI-2), trick questions (SimpleBench), short facts (SimpleQA Verified) and chess puzzles. Scores are rounded to whole percent.",
+ "why_it_varies": "Labs train their models with different priorities and data, so each has strengths. Some tests, like science questions, are nearly solved by all top models, while facts and chess still separate them."
+}
