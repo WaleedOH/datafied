@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-14",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "APEX-Agents: score on long, multi-step tasks from professional jobs, %",
+ "count_line": "Best result of each of 71 models tested",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "Gemini 4 Carbon",
+   "value": 90.4,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.3 Astra",
+   "value": 88.9,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "Gemini 4 Neon",
+   "value": 88.9,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "Claude Fable 5.2",
+   "value": 87.6,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Argon",
+   "value": 87.4,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Oct 2026"
+  },
+  {
+   "label": "Gemini 4 Hydrogen",
+   "value": 84.0,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.2 Astra",
+   "value": 83.9,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "Claude Sonnet 5.5",
+   "value": 83.7,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  },
+  {
+   "label": "DeepSeek V4.1 Flash 1214",
+   "value": 83.1,
+   "iso2": "cn",
+   "country": "China",
+   "sub": "DeepSeek, Dec 2026"
+  },
+  {
+   "label": "Claude Opus 5.5",
+   "value": 81.3,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Sep 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}

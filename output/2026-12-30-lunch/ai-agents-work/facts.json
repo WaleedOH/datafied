@@ -1,0 +1,91 @@
+{
+ "question": "Which AI agents handle professional work best?",
+ "measure": "APEX-Agents: score on long, multi-step tasks from professional jobs, %",
+ "unit": "%",
+ "source": "Epoch AI, APEX-Agents: score on long, multi-step tasks from professional jobs, % (up to Dec 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-12-14",
+ "included": "Best result of each of 71 models tested",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "Gemini 4 Carbon",
+   "value": "90.4%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "GPT-6.3 Astra",
+   "value": "88.9%",
+   "detail": "OpenAI, Dec 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 2,
+   "name": "Gemini 4 Neon",
+   "value": "88.9%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 4,
+   "name": "Claude Fable 5.2",
+   "value": "87.6%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Gemini 4 Argon",
+   "value": "87.4%",
+   "detail": "Google, Oct 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 6,
+   "name": "Gemini 4 Hydrogen",
+   "value": "84.0%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "GPT-6.2 Astra",
+   "value": "83.9%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "Claude Sonnet 5.5",
+   "value": "83.7%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "DeepSeek V4.1 Flash 1214",
+   "value": "83.1%",
+   "detail": "DeepSeek, Dec 2026",
+   "flag_shown": "China"
+  },
+  {
+   "rank": 10,
+   "name": "Claude Opus 5.5",
+   "value": "81.3%",
+   "detail": "Anthropic, Sep 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "Gemini 4 Carbon",
+  "value": "90.4%"
+ },
+ "what_it_measures": "The score on APEX-Agents: long, multi-step tasks drawn from professional jobs, which a model carries out as an agent using tools and files.",
+ "why_it_varies": "Agent tasks need planning, using tools correctly and checking work over many steps. A single mistake can fail a whole task, so reliability matters as much as knowledge."
+}

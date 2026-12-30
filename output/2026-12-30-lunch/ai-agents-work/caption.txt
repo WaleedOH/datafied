@@ -1,0 +1,13 @@
+Which AI agents handle professional work best?
+
+The ranking is based on APEX-Agents, a test of long, multi-step tasks drawn from professional jobs, which a model carries out as an agent using tools and files.
+
+Gemini 4 Carbon from Google leads with 90.4%. GPT-6.3 Astra from OpenAI and Gemini 4 Neon from Google share second place at 88.9%, followed by Claude Fable 5.2 from Anthropic at 87.6%. DeepSeek V4.1 Flash 1214 is the only entry in the top 10 from a developer based in China, at 83.1%.
+
+Agent tasks need planning, correct use of tools and checking work over many steps, and a single mistake can fail a whole task, so reliability matters as much as knowledge.
+
+Which result surprised you, and what do you expect next?
+
+Source: Epoch AI, APEX-Agents: score on long, multi-step tasks from professional jobs, % (up to Dec 2026)
+
+#ai #aiagents #benchmarks #artificialintelligence #datavisualization #llm
