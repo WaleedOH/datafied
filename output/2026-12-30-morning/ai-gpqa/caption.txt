@@ -1,0 +1,13 @@
+Which AI models answer PhD-level science questions best?
+
+The ranking shows the share of GPQA Diamond questions each model answers correctly. The test has 198 multiple-choice questions in biology, chemistry and physics, written by PhD experts to be hard to look up. Scores come from Epoch AI's own runs, using each model's best setting.
+
+GPT-6.2 Astra from OpenAI and Gemini 4 Hydrogen from Google share first place at 96.8%. OpenAI and Google hold nine of the top 10 places. Claude Fable 5.2 (with fallback, max) from Anthropic is ninth at 96.0%, and GPT-6 Astra is tenth at 95.8%.
+
+Scores rise with model scale, training data and how long a model is allowed to reason before answering, and differences this close to the top can fall within the margin of error.
+
+Which result surprised you, and where do you expect the top score to go next?
+
+Source: Epoch AI, GPQA Diamond: share of 198 graduate-level biology, chemistry and physics questions answered correctly, % (up to Dec 2026)
+
+#ai #artificialintelligence #gpqa #aibenchmarks #science #datavisualization

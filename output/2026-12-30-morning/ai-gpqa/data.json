@@ -1,0 +1,85 @@
+{
+ "story": true,
+ "kind": "leaders",
+ "as_of": "2026-12-22",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "GPQA Diamond: share of 198 graduate-level biology, chemistry and physics questions answered correctly, %",
+ "count_line": "Best result of each of 289 models tested",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "items": [
+  {
+   "label": "GPT-6.2 Astra",
+   "value": 96.84343434343434,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "Gemini 4 Hydrogen",
+   "value": 96.78030303030303,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.3 Astra",
+   "value": 96.52777777777779,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "Gemini 4 Carbon",
+   "value": 96.52777777777779,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-Ada",
+   "value": 96.40151515151516,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Dec 2026"
+  },
+  {
+   "label": "Gemini 4 Argon",
+   "value": 96.40151515151516,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Oct 2026"
+  },
+  {
+   "label": "Gemini 4 Neon",
+   "value": 96.27525252525253,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Google, Nov 2026"
+  },
+  {
+   "label": "GPT-6.2 Sol",
+   "value": 96.21212121212122,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Nov 2026"
+  },
+  {
+   "label": "Claude Fable 5.2 (with fallback, max)",
+   "value": 96.02272727272727,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "Anthropic, Nov 2026"
+  },
+  {
+   "label": "GPT-6 Astra",
+   "value": 95.77020202020202,
+   "iso2": "us",
+   "country": "United States",
+   "sub": "OpenAI, Sep 2026"
+  }
+ ],
+ "period": "up to Dec 2026",
+ "total": 10
+}

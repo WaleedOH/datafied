@@ -1,0 +1,91 @@
+{
+ "question": "Which AI models answer PhD-level science questions best?",
+ "measure": "GPQA Diamond: share of 198 graduate-level biology, chemistry and physics questions answered correctly, %",
+ "unit": "%",
+ "source": "Epoch AI, GPQA Diamond: share of 198 graduate-level biology, chemistry and physics questions answered correctly, % (up to Dec 2026)",
+ "format": "leaders",
+ "data_as_of": "2026-12-22",
+ "included": "Best result of each of 289 models tested",
+ "entities": "entries",
+ "entity": "entry",
+ "world_figure": null,
+ "top": [
+  {
+   "rank": 1,
+   "name": "GPT-6.2 Astra",
+   "value": "96.8%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 1,
+   "name": "Gemini 4 Hydrogen",
+   "value": "96.8%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "GPT-6.3 Astra",
+   "value": "96.5%",
+   "detail": "OpenAI, Dec 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 3,
+   "name": "Gemini 4 Carbon",
+   "value": "96.5%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "GPT-Ada",
+   "value": "96.4%",
+   "detail": "OpenAI, Dec 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 5,
+   "name": "Gemini 4 Argon",
+   "value": "96.4%",
+   "detail": "Google, Oct 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 7,
+   "name": "Gemini 4 Neon",
+   "value": "96.3%",
+   "detail": "Google, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 8,
+   "name": "GPT-6.2 Sol",
+   "value": "96.2%",
+   "detail": "OpenAI, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 9,
+   "name": "Claude Fable 5.2 (with fallback, max)",
+   "value": "96.0%",
+   "detail": "Anthropic, Nov 2026",
+   "flag_shown": "United States"
+  },
+  {
+   "rank": 10,
+   "name": "GPT-6 Astra",
+   "value": "95.8%",
+   "detail": "OpenAI, Sep 2026",
+   "flag_shown": "United States"
+  }
+ ],
+ "flags": "Each flag is the country where the developer or owner is based (from the source)",
+ "cover": {
+  "country": "GPT-6.2 Astra",
+  "value": "96.8%"
+ },
+ "what_it_measures": "The share of questions in GPQA Diamond a model answers correctly. The test has 198 multiple-choice questions in biology, chemistry and physics written by PhD experts to be hard to look up. Scores are from Epoch AI's own runs, best setting per model.",
+ "why_it_varies": "Scores rise with model scale, training data and how long a model is allowed to reason before answering. Results near the top are close, and small differences can be within the margin of error."
+}

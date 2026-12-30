@@ -1,0 +1,13 @@
+Where does every new AI model land?
+
+Each dot is one model, placed by its release date and its score on the Epoch Capabilities Index, a single score Epoch AI fits from results on dozens of benchmarks so models tested on different benchmarks can be compared on one scale. Higher means more capable, and the scale has no fixed maximum.
+
+The chart plots 244 models released since January 2024: 153 from developers in the United States, 72 from China and 19 from elsewhere. GPT-Ada has the highest score at 177.7. Kimi K3.1 Pro is also called out, at 161.2.
+
+Scores spread widely because many models come out each month at very different sizes and prices, and the upper edge of the cloud marks the frontier.
+
+Which models do you expect to push that edge next?
+
+Source: Epoch AI, Epoch Capabilities Index of each model by release date, by the developer's country (up to Dec 2026)
+
+#ai #artificialintelligence #aimodels #machinelearning #datavisualization #epochai
