@@ -1,0 +1,386 @@
+{
+ "date": "2027-01-01",
+ "slot": "evening",
+ "kind": "ai",
+ "reel": false,
+ "scope": null,
+ "candidates": {
+  "ai-smartest": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (11 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-simpleqa": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-22 (10 days old, maximum 240)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-gpqa": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-22 (10 days old, maximum 120)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-lab-race": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "5 series (minimum 3)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (11 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "every series has at least 6 points and a unique name"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "race": []
+   }
+  },
+  "ai-frontier-records": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "26 records (minimum 5)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (11 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "each record is higher than the one before"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "records": []
+   }
+  },
+  "ai-models-per-year": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "17 years (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-31 (1 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-skills-map": {
+   "passed": false,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": false,
+     "detail": "3 rows (minimum 4)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-01 (31 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "94% of cells have a result (minimum 80%)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "model names are unique"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "heatmap": []
+   }
+  },
+  "ai-labs": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-31 (1 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "ai-simpleqa",
+   "format": "leaders",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "890 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "ai-simpleqa",
+  "format": "leaders",
+  "reason": "Whether AI gets facts right is something everyone has wondered about. The data is fresh (2026-12-22) and is a benchmark story, not compute like the last post. The gap from 94% at the top to under 80% by third place makes a top-10 bar chart easy to read at a glance."
+ },
+ "post": {
+  "topic": "ai-simpleqa",
+  "format": "leaders",
+  "scope": "world",
+  "dir": "output/2027-01-01-evening/ai-simpleqa",
+  "caption": "Which AI models get the most facts right?\n\nThis ranking shows the share of short factual questions each model answers correctly without searching the web, on the SimpleQA Verified test run by Epoch AI.\n\nClaude Fable 5.2 from Anthropic leads with 94.0%, ahead of Claude Opus 5.6 at 89.1%. GPT-Ada from OpenAI is third at 78.9%, and GPT-6.1 Sol rounds out the top 10 at 73.9%. OpenAI has five models on the list, Google has three and Anthropic has two, out of 121 models tested.\n\nScores mostly reflect how much factual knowledge a model absorbed in training and how well it avoids guessing, and larger models tend to know more.\n\nWhich result surprised you, and which model do you expect to lead next?\n\nSource: Epoch AI, SimpleQA Verified: share of short factual questions answered correctly, % (up to Dec 2026)\n\n#ai #artificialintelligence #llm #benchmarks #machinelearning #datavisualization",
+  "slides": 4
+ },
+ "failure": null
+}

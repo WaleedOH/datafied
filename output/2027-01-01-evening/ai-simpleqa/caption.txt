@@ -1,0 +1,13 @@
+Which AI models get the most facts right?
+
+This ranking shows the share of short factual questions each model answers correctly without searching the web, on the SimpleQA Verified test run by Epoch AI.
+
+Claude Fable 5.2 from Anthropic leads with 94.0%, ahead of Claude Opus 5.6 at 89.1%. GPT-Ada from OpenAI is third at 78.9%, and GPT-6.1 Sol rounds out the top 10 at 73.9%. OpenAI has five models on the list, Google has three and Anthropic has two, out of 121 models tested.
+
+Scores mostly reflect how much factual knowledge a model absorbed in training and how well it avoids guessing, and larger models tend to know more.
+
+Which result surprised you, and which model do you expect to lead next?
+
+Source: Epoch AI, SimpleQA Verified: share of short factual questions answered correctly, % (up to Dec 2026)
+
+#ai #artificialintelligence #llm #benchmarks #machinelearning #datavisualization
