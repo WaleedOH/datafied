@@ -1,0 +1,376 @@
+{
+ "date": "2027-01-02",
+ "slot": "morning",
+ "kind": "ai",
+ "reel": false,
+ "scope": null,
+ "candidates": {
+  "ai-capability-scatter": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "244 points (minimum 30)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (12 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "each record is higher than the one before"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "scatter": []
+   }
+  },
+  "ai-lab-race": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "5 series (minimum 3)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (12 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "every series has at least 6 points and a unique name"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "race": []
+   }
+  },
+  "ai-open-share": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "11 years (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-31 (2 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-smartest": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (12 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-lab-share": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "6 slices (minimum 3)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-21 (12 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "every slice is positive"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "donut": []
+   }
+  },
+  "ai-data-centers": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "9 items (minimum 6)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2025-12-31 (367 days old, maximum 800)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Our World in Data (IEA) only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  },
+  "ai-models-per-year": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "17 years (minimum 10)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-31 (2 days old, maximum 400)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "years are unique and in order"
+    },
+    {
+     "layer": "history",
+     "passed": true,
+     "detail": "skipped: steep growth is expected for this measure"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "trend": []
+   }
+  },
+  "ai-biggest-models": {
+   "passed": true,
+   "checks": [
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "10 items (minimum 8)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "newest data from 2026-12-31 (2 days old, maximum 60)"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "all values inside plausible range"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "names are unique and present"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "items are in descending order"
+    },
+    {
+     "layer": "source",
+     "passed": true,
+     "detail": "1 entries tied at the top (maximum 3: otherwise the test no longer separates them)"
+    },
+    {
+     "layer": "second-source",
+     "passed": true,
+     "detail": "skipped: no second source is checked for this measure (Epoch AI only)"
+    }
+   ],
+   "formats": {
+    "leaders": []
+   }
+  }
+ },
+ "attempts": [
+  {
+   "topic": "ai-models-per-year",
+   "format": "trend",
+   "caption_origin": "writer",
+   "caption_checks": [
+    {
+     "layer": "caption-numbers",
+     "passed": true,
+     "detail": "every number in the caption matches the fact sheet"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no banned phrases"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "0 emoji (maximum 1)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "6 hashtags (allowed 3-6)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "727 characters (maximum 1600)"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "no exclamation marks or em dashes"
+    },
+    {
+     "layer": "style",
+     "passed": true,
+     "detail": "source line present"
+    }
+   ],
+   "review": {
+    "approved": true,
+    "issues": []
+   },
+   "result": "approved"
+  }
+ ],
+ "editor": {
+  "topic": "ai-models-per-year",
+  "format": "trend",
+  "reason": "It moves away from the last post's benchmark theme and uses the freshest data (to 2026-12-31), and a general audience can take in at a glance how notable AI releases grew twelvefold, from 10 in 2010 to 121 in 2026."
+ },
+ "post": {
+  "topic": "ai-models-per-year",
+  "format": "trend",
+  "scope": "world",
+  "dir": "output/2027-01-02-morning/ai-models-per-year",
+  "caption": "How many notable AI models come out each year?\n\nThis counts the AI models released each year that Epoch AI treats as notable: state of the art, highly cited, historically important or widely used.\n\nIn 2010 the count was 10. It reached 29 in 2015, 50 in 2020 and 111 in 2025. The 2026 figure of 121 is the highest in the series, a change of +111 since 2010.\n\nThe count rose as deep learning took off after 2012 and as more companies entered the field, and it reflects Epoch's notability criteria, not every model ever built.\n\nWhere do you expect the count to go next?\n\nSource: Epoch AI, Notable AI models released per year, worldwide (2010-2026)\n\n#ai #artificialintelligence #machinelearning #datavisualization #data #technology",
+  "slides": 5
+ },
+ "failure": null
+}

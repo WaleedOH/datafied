@@ -1,0 +1,83 @@
+{
+ "story": true,
+ "kind": "trend",
+ "as_of": "2026-12-31",
+ "latest_year": 2026,
+ "source_name": "Epoch AI",
+ "indicator_name": "Notable AI models released per year, worldwide",
+ "count_line": "Notable AI models released each year, worldwide",
+ "noun": "entries",
+ "unit_noun": "entry",
+ "points": [
+  [
+   2010,
+   10.0
+  ],
+  [
+   2011,
+   11.0
+  ],
+  [
+   2012,
+   13.0
+  ],
+  [
+   2013,
+   19.0
+  ],
+  [
+   2014,
+   33.0
+  ],
+  [
+   2015,
+   29.0
+  ],
+  [
+   2016,
+   49.0
+  ],
+  [
+   2017,
+   55.0
+  ],
+  [
+   2018,
+   37.0
+  ],
+  [
+   2019,
+   68.0
+  ],
+  [
+   2020,
+   50.0
+  ],
+  [
+   2021,
+   79.0
+  ],
+  [
+   2022,
+   91.0
+  ],
+  [
+   2023,
+   119.0
+  ],
+  [
+   2024,
+   99.0
+  ],
+  [
+   2025,
+   111.0
+  ],
+  [
+   2026,
+   121.0
+  ]
+ ],
+ "labels": {},
+ "total": 17
+}

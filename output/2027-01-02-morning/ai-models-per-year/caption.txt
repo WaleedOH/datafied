@@ -1,0 +1,13 @@
+How many notable AI models come out each year?
+
+This counts the AI models released each year that Epoch AI treats as notable: state of the art, highly cited, historically important or widely used.
+
+In 2010 the count was 10. It reached 29 in 2015, 50 in 2020 and 111 in 2025. The 2026 figure of 121 is the highest in the series, a change of +111 since 2010.
+
+The count rose as deep learning took off after 2012 and as more companies entered the field, and it reflects Epoch's notability criteria, not every model ever built.
+
+Where do you expect the count to go next?
+
+Source: Epoch AI, Notable AI models released per year, worldwide (2010-2026)
+
+#ai #artificialintelligence #machinelearning #datavisualization #data #technology

@@ -1,0 +1,57 @@
+{
+ "question": "How many notable AI models come out each year?",
+ "measure": "Notable AI models released per year, worldwide",
+ "unit": "Notable AI models released per year, worldwide",
+ "source": "Epoch AI, Notable AI models released per year, worldwide (2010-2026)",
+ "format": "trend",
+ "period": "2010 to 2026",
+ "included": "Notable AI models released each year, worldwide",
+ "world_figure": null,
+ "entities": "years",
+ "entity": "year",
+ "first": {
+  "year": 2010,
+  "value": "10"
+ },
+ "latest": {
+  "year": 2026,
+  "value": "121"
+ },
+ "highest": {
+  "year": 2026,
+  "value": "121"
+ },
+ "lowest": {
+  "year": 2010,
+  "value": "10"
+ },
+ "milestones": [
+  {
+   "year": 2010,
+   "value": "10"
+  },
+  {
+   "year": 2015,
+   "value": "29"
+  },
+  {
+   "year": 2020,
+   "value": "50"
+  },
+  {
+   "year": 2025,
+   "value": "111"
+  },
+  {
+   "year": 2026,
+   "value": "121"
+  }
+ ],
+ "change": "+111",
+ "cover": {
+  "country": "Notable models",
+  "value": "121"
+ },
+ "what_it_measures": "How many AI models released each year Epoch AI counts as notable: state of the art, highly cited, historically important or widely used.",
+ "why_it_varies": "The count rose as deep learning took off after 2012 and as more companies entered the field. It reflects Epoch's notability criteria, not every model ever built."
+}
